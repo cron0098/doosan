@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>두산에너빌리티 · EPC AI 사업관리</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   SNOW UI × DOOSAN ENERBILITY  —  Light / Dark Dual Theme
+   Primary  : #E8000D  (Doosan Red)
+   Navy     : #0A2463  (Doosan Navy)
+═══════════════════════════════════════════════════════════ */
+
+/* ── LIGHT ── */
+:root, [data-theme="light"] {
+  --bg:            #F4F6FA;
+  --surface:       #FFFFFF;
+  --surface-2:     #F0F2F8;
+  --surface-3:     #E8EBF4;
+  --sidebar-bg:    #FFFFFF;
+  --topbar-bg:     #FFFFFF;
+  --border:        #E4E7F0;
+  --border-strong: #CDD2E4;
+  --text-1:        #111827;
+  --text-2:        #4B5563;
+  --text-3:        #9CA3AF;
+  --text-4:        #D1D5DB;
+  --shadow-xs: 0 1px 2px rgba(16,24,40,.05);
+  --shadow-sm: 0 1px 3px rgba(16,24,40,.08),0 1px 2px rgba(16,24,40,.04);
+  --shadow-md: 0 4px 8px rgba(16,24,40,.08),0 2px 4px rgba(16,24,40,.04);
+  --shadow-lg: 0 12px 28px rgba(16,24,40,.10),0 4px 8px rgba(16,24,40,.05);
+  --toggle-bg: #E4E7F0;
+  --toggle-knob: #FFFFFF;
+
+  /* status */
+  --s-success: #12B76A; --s-success-bg: #ECFDF5; --s-success-border: #A7F3D0;
+  --s-warning: #F59E0B; --s-warning-bg: #FFFBEB; --s-warning-border: #FDE68A;
+  --s-danger:  #EF4444; --s-danger-bg:  #FEF2F2; --s-danger-border:  #FECACA;
+  --s-info:    #3B82F6; --s-info-bg:    #EFF6FF; --s-info-border:    #BFDBFE;
+  --s-purple:  #8B5CF6; --s-purple-bg:  #F5F3FF; --s-purple-border:  #DDD6FE;
+
+  /* doosan */
+  --primary:       #E8000D;
+  --primary-light: #FFF0F0;
+  --primary-mid:   #FFCDD0;
+  --primary-dark:  #B20009;
+  --navy:          #0A2463;
+  --navy-light:    #EEF2FC;
+  --navy-mid:      #C5D3F0;
+
+  /* chart colors */
+  --c1:#3B82F6; --c2:#F59E0B; --c3:#12B76A; --c4:#8B5CF6; --c5:#E8000D;
+}
+
+/* ── DARK ── */
+[data-theme="dark"] {
+  --bg:            #0F1117;
+  --surface:       #1A1D27;
+  --surface-2:     #222535;
+  --surface-3:     #2A2E42;
+  --sidebar-bg:    #141720;
+  --topbar-bg:     #1A1D27;
+  --border:        #2C3150;
+  --border-strong: #3A4070;
+  --text-1:        #F0F2FF;
+  --text-2:        #9AA3CC;
+  --text-3:        #5A6490;
+  --text-4:        #3A4070;
+  --shadow-xs: 0 1px 2px rgba(0,0,0,.3);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.2);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.35),0 2px 4px rgba(0,0,0,.2);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,.5),0 4px 8px rgba(0,0,0,.3);
+  --toggle-bg: #3A4070;
+  --toggle-knob: #F0F2FF;
+
+  --s-success: #10D48E; --s-success-bg: rgba(16,212,142,.12); --s-success-border: rgba(16,212,142,.25);
+  --s-warning: #FBB040; --s-warning-bg: rgba(251,176,64,.12);  --s-warning-border: rgba(251,176,64,.25);
+  --s-danger:  #FF5252; --s-danger-bg:  rgba(255,82,82,.12);   --s-danger-border:  rgba(255,82,82,.25);
+  --s-info:    #60A5FA; --s-info-bg:    rgba(96,165,250,.12);  --s-info-border:    rgba(96,165,250,.25);
+  --s-purple:  #A78BFA; --s-purple-bg:  rgba(167,139,250,.12); --s-purple-border:  rgba(167,139,250,.25);
+
+  --primary:       #FF2D35;
+  --primary-light: rgba(255,45,53,.12);
+  --primary-mid:   rgba(255,45,53,.25);
+  --primary-dark:  #CC0009;
+  --navy:          #6B8FD6;
+  --navy-light:    rgba(107,143,214,.12);
+  --navy-mid:      rgba(107,143,214,.25);
+
+  --c1:#60A5FA; --c2:#FBB040; --c3:#10D48E; --c4:#A78BFA; --c5:#FF5252;
+}
+
+/* ── TRANSITION ── */
+*, *::before, *::after {
+  margin:0; padding:0; box-sizing:border-box;
+  transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s;
+}
+
+html, body {
+  font-family: 'Plus Jakarta Sans','Noto Sans KR',sans-serif;
+  background: var(--bg);
+  color: var(--text-1);
+  height:100vh; overflow:hidden;
+  font-size:14px;
+  -webkit-font-smoothing:antialiased;
+}
+#app { display:flex; height:100vh; overflow:hidden; }
+
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--border-strong); border-radius:10px; }
+
+/* ═══ SIDEBAR ═══ */
+.sidebar {
+  width:240px; min-width:240px; height:100vh;
+  background:var(--sidebar-bg);
+  border-right:1px solid var(--border);
+  display:flex; flex-direction:column;
+  overflow-y:auto; overflow-x:hidden; z-index:30;
+}
+.sb-logo {
+  height:60px; padding:0 18px;
+  display:flex; align-items:center; gap:10px;
+  border-bottom:1px solid var(--border); flex-shrink:0;
+}
+.sb-logo-mark {
+  width:36px; height:36px; border-radius:8px;
+  background:var(--primary);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; box-shadow:0 2px 8px rgba(232,0,13,.3);
+}
+.sb-logo-mark svg { width:20px; height:20px; }
+.sb-logo-name { font-size:13px; font-weight:800; color:var(--text-1); line-height:1.2; }
+.sb-logo-sub  { font-size:10.5px; color:var(--text-3); margin-top:1px; font-family:'Noto Sans KR',sans-serif; }
+
+.sb-section { padding:16px 10px 4px; }
+.sb-section-label { font-size:10px; font-weight:700; color:var(--text-3); letter-spacing:1px; text-transform:uppercase; padding:0 8px; margin-bottom:2px; }
+
+.sb-item {
+  display:flex; align-items:center; gap:8px;
+  padding:8px 8px; border-radius:7px; cursor:pointer;
+  font-size:13px; font-weight:500; color:var(--text-2);
+  margin-bottom:1px; font-family:'Noto Sans KR',sans-serif;
+  transition:all .15s;
+}
+.sb-item:hover { background:var(--surface-2); color:var(--text-1); }
+.sb-item.active { background:var(--primary-light); color:var(--primary); font-weight:700; }
+.sb-icon { font-size:15px; color:var(--text-3); flex-shrink:0; width:18px; text-align:center; }
+.sb-item.active .sb-icon { color:var(--primary); }
+.sb-item:hover .sb-icon { color:var(--text-2); }
+.sb-badge {
+  margin-left:auto; font-size:10.5px; font-weight:700;
+  padding:1px 7px; border-radius:20px; min-width:22px; text-align:center;
+  background:var(--s-danger-bg); color:var(--s-danger);
+}
+.sb-badge.blue   { background:var(--s-info-bg);    color:var(--s-info); }
+.sb-badge.green  { background:var(--s-success-bg); color:var(--s-success); }
+.sb-divider { height:1px; background:var(--border); margin:8px 18px; }
+.sb-footer { margin-top:auto; padding:12px 14px; border-top:1px solid var(--border); }
+.sb-user {
+  display:flex; align-items:center; gap:9px;
+  padding:7px 6px; border-radius:8px; cursor:pointer;
+}
+.sb-user:hover { background:var(--surface-2); }
+.sb-avatar {
+  width:32px; height:32px; border-radius:50%;
+  background:var(--primary);
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:800; color:#fff; flex-shrink:0;
+}
+.sb-user-name { font-size:13px; font-weight:700; color:var(--text-1); }
+.sb-user-role { font-size:10.5px; color:var(--text-3); font-family:'Noto Sans KR',sans-serif; }
+.live-chip {
+  display:inline-flex; align-items:center; gap:4px;
+  background:var(--s-success-bg); border:1px solid var(--s-success-border);
+  color:var(--s-success); font-size:9.5px; font-weight:700;
+  padding:2px 7px; border-radius:20px; margin-left:auto;
+}
+.live-dot { width:5px; height:5px; background:var(--s-success); border-radius:50%; animation:livepulse 1.5s infinite; }
+@keyframes livepulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+/* ═══ TOPBAR ═══ */
+.topbar {
+  height:60px; background:var(--topbar-bg);
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; padding:0 24px; gap:10px;
+  flex-shrink:0; box-shadow:var(--shadow-xs);
+}
+.tb-breadcrumb { flex:1; display:flex; align-items:center; gap:6px; }
+.tb-bc-parent { font-size:13px; color:var(--text-3); }
+.tb-bc-sep    { color:var(--text-4); }
+.tb-bc-cur    { font-size:14px; font-weight:800; color:var(--text-1); }
+.tb-search {
+  display:flex; align-items:center; gap:7px;
+  background:var(--surface-2); border:1.5px solid var(--border);
+  border-radius:9px; padding:7px 13px; width:240px;
+  transition:border-color .15s, box-shadow .15s;
+}
+.tb-search:focus-within { border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-light); background:var(--surface); }
+.tb-search-ico { font-size:13px; color:var(--text-3); flex-shrink:0; }
+.tb-search input { background:none; border:none; outline:none; font-family:'Noto Sans KR',sans-serif; font-size:12.5px; color:var(--text-1); width:100%; }
+.tb-search input::placeholder { color:var(--text-3); }
+
+/* Theme toggle */
+.theme-toggle {
+  width:46px; height:24px;
+  background:var(--toggle-bg);
+  border-radius:12px; cursor:pointer;
+  position:relative; flex-shrink:0;
+  transition:background .25s;
+  border:1px solid var(--border-strong);
+}
+[data-theme="dark"] .theme-toggle { background:var(--navy); border-color:var(--navy-mid); }
+.theme-toggle-knob {
+  width:18px; height:18px;
+  background:var(--toggle-knob);
+  border-radius:50%;
+  position:absolute; top:2px; left:2px;
+  transition:transform .25s, box-shadow .25s;
+  box-shadow:0 1px 3px rgba(0,0,0,.2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:10px;
+}
+[data-theme="dark"] .theme-toggle-knob { transform:translateX(22px); }
+.theme-toggle-icons {
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 5px; font-size:9px; pointer-events:none;
+}
+
+.tb-btn {
+  display:flex; align-items:center; gap:5px;
+  padding:7px 14px; border-radius:8px;
+  font-size:12.5px; font-weight:600;
+  cursor:pointer; border:none;
+  font-family:'Noto Sans KR',sans-serif;
+  white-space:nowrap; transition:all .15s;
+}
+.btn-ghost {
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  color:var(--text-2);
+}
+.btn-ghost:hover { border-color:var(--border-strong); color:var(--text-1); background:var(--surface-2); }
+.btn-primary {
+  background:var(--primary); color:#fff;
+  box-shadow:0 1px 4px rgba(232,0,13,.3);
+}
+.btn-primary:hover { background:var(--primary-dark); transform:translateY(-1px); box-shadow:0 4px 14px rgba(232,0,13,.35); }
+.tb-icon-btn {
+  width:36px; height:36px; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:16px; color:var(--text-2);
+  background:var(--surface); border:1.5px solid var(--border);
+  transition:all .15s; position:relative;
+}
+.tb-icon-btn:hover { background:var(--surface-2); color:var(--text-1); }
+.notif-pip {
+  position:absolute; top:6px; right:6px;
+  width:7px; height:7px;
+  background:var(--primary); border-radius:50%;
+  border:2px solid var(--surface);
+}
+
+/* ═══ LAYOUT ═══ */
+.main { flex:1; display:flex; flex-direction:column; overflow:hidden; min-width:0; }
+.page-area { flex:1; overflow-y:auto; padding:22px; }
+
+.page-enter { animation:fadeUp .2s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+
+/* ═══ CARD ═══ */
+.card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+.card-header {
+  padding:15px 20px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.card-header-left { display:flex; align-items:center; gap:8px; }
+.card-title    { font-size:14px; font-weight:800; color:var(--text-1); }
+.card-subtitle { font-size:11.5px; color:var(--text-3); margin-top:1px; font-family:'Noto Sans KR',sans-serif; }
+.card-action   { font-size:12px; font-weight:700; color:var(--primary); cursor:pointer; }
+.card-action:hover { color:var(--primary-dark); }
+.card-body { padding:16px 20px; }
+
+.status-dot { width:8px; height:8px; border-radius:50%; }
+.dot-red    { background:var(--primary); box-shadow:0 0 0 3px var(--primary-light); }
+.dot-green  { background:var(--s-success); box-shadow:0 0 0 3px var(--s-success-bg); }
+.dot-blue   { background:var(--s-info);    box-shadow:0 0 0 3px var(--s-info-bg); }
+.dot-yellow { background:var(--s-warning); box-shadow:0 0 0 3px var(--s-warning-bg); }
+
+/* ═══ PAGE HEADER ═══ */
+.ph { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:18px; }
+.ph-title { font-size:22px; font-weight:800; color:var(--text-1); line-height:1; }
+.ph-title em { color:var(--primary); font-style:normal; }
+.ph-sub { font-size:12.5px; color:var(--text-3); margin-top:4px; font-family:'Noto Sans KR',sans-serif; }
+.ph-actions { display:flex; gap:7px; }
+
+/* ═══ ALERT ═══ */
+.alert-banner {
+  display:flex; align-items:center; gap:10px;
+  background:var(--s-danger-bg); border:1px solid var(--s-danger-border);
+  border-left:3px solid var(--primary);
+  border-radius:10px; padding:11px 15px; margin-bottom:18px;
+  font-size:13px; font-family:'Noto Sans KR',sans-serif;
+}
+.alert-banner strong { color:var(--s-danger); font-weight:700; }
+.alert-link { margin-left:auto; font-size:12px; font-weight:700; color:var(--primary); cursor:pointer; white-space:nowrap; }
+.alert-link:hover { color:var(--primary-dark); }
+
+/* ═══ KPI GRID ═══ */
+.kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:18px; }
+.kpi-card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:14px; padding:18px 20px;
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow .2s, transform .2s; cursor:default;
+}
+.kpi-card:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); }
+.kpi-card-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.kpi-icon { width:40px; height:40px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:19px; }
+.ic-red    { background:var(--primary-light); }
+.ic-yellow { background:var(--s-warning-bg); }
+.ic-blue   { background:var(--s-info-bg); }
+.ic-green  { background:var(--s-success-bg); }
+.kpi-trend {
+  font-size:11px; font-weight:700;
+  display:flex; align-items:center; gap:2px;
+  padding:3px 8px; border-radius:20px;
+}
+.trend-bad  { background:var(--s-danger-bg);  color:var(--s-danger); }
+.trend-good { background:var(--s-success-bg); color:var(--s-success); }
+.trend-flat { background:var(--surface-2);    color:var(--text-3); }
+.kpi-value { font-size:32px; font-weight:800; color:var(--text-1); line-height:1; margin-bottom:3px; letter-spacing:-1px; }
+.kpi-value span { font-size:16px; font-weight:600; letter-spacing:0; }
+.kpi-label { font-size:12px; color:var(--text-3); font-family:'Noto Sans KR',sans-serif; }
+.kpi-spark { height:28px; margin-top:10px; }
+.kpi-spark svg path { fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+/* ═══ GRID ═══ */
+.g2  { display:grid; grid-template-columns:1fr 1fr;   gap:14px; margin-bottom:14px; }
+.g3  { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:14px; }
+.g32 { display:grid; grid-template-columns:3fr 2fr;   gap:14px; margin-bottom:14px; }
+.g21 { display:grid; grid-template-columns:2fr 1fr;   gap:14px; margin-bottom:14px; }
+.g41 { display:grid; grid-template-columns:4fr 1fr;   gap:14px; margin-bottom:14px; }
+
+/* ═══ ISSUE ROW ═══ */
+.issue-row {
+  display:flex; align-items:center; gap:11px;
+  padding:11px 0; border-bottom:1px solid var(--border); cursor:pointer;
+}
+.issue-row:last-child { border-bottom:none; }
+.issue-row:hover { background:var(--surface-2); margin:0 -20px; padding:11px 20px; border-radius:7px; }
+.i-bar { width:3px; height:34px; border-radius:2px; flex-shrink:0; }
+.p-critical { background:var(--primary); }
+.p-high     { background:var(--s-warning); }
+.p-medium   { background:var(--s-info); }
+.p-low      { background:var(--s-success); }
+.i-body { flex:1; min-width:0; }
+.i-title { font-size:13px; font-weight:600; color:var(--text-1); margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-family:'Noto Sans KR',sans-serif; }
+.i-meta  { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+.i-who   { font-size:12px; color:var(--text-3); flex-shrink:0; display:flex; align-items:center; gap:4px; }
+.mini-avatar {
+  width:22px; height:22px; border-radius:50%;
+  background:var(--navy); display:flex; align-items:center; justify-content:center;
+  font-size:9px; font-weight:800; color:#fff;
+}
+[data-theme="dark"] .mini-avatar { background:var(--navy); }
+
+/* ═══ TAG / BADGE ═══ */
+.tag {
+  display:inline-flex; align-items:center;
+  padding:2px 9px; border-radius:20px;
+  font-size:11px; font-weight:600; white-space:nowrap;
+  font-family:'Noto Sans KR',sans-serif;
+}
+.t-red    { background:var(--primary-light);   color:var(--primary-dark); }
+.t-blue   { background:var(--navy-light);       color:var(--navy); }
+.t-yellow { background:var(--s-warning-bg);     color:#92400E; }
+.t-green  { background:var(--s-success-bg);     color:#065F46; }
+.t-gray   { background:var(--surface-2);        color:var(--text-2); }
+.t-info   { background:var(--s-info-bg);        color:#1E40AF; }
+.t-purple { background:var(--s-purple-bg);      color:#5B21B6; }
+[data-theme="dark"] .t-yellow { color:#FBB040; }
+[data-theme="dark"] .t-green  { color:var(--s-success); }
+[data-theme="dark"] .t-info   { color:var(--s-info); }
+[data-theme="dark"] .t-purple { color:var(--s-purple); }
+
+.pill {
+  display:inline-flex; align-items:center; gap:3px;
+  padding:3px 10px; border-radius:20px;
+  font-size:11.5px; font-weight:600;
+  font-family:'Noto Sans KR',sans-serif;
+}
+.pl-dn   { background:var(--s-danger-bg);  color:var(--s-danger); }
+.pl-warn { background:var(--s-warning-bg); color:var(--s-warning); }
+[data-theme="dark"] .pl-warn { color:var(--s-warning); }
+.pl-ok   { background:var(--s-success-bg); color:var(--s-success); }
+.pl-info { background:var(--s-info-bg);    color:var(--s-info); }
+.pl-gray { background:var(--surface-2);    color:var(--text-2); }
+
+/* ═══ EMAIL ROW ═══ */
+.email-row {
+  display:flex; gap:10px; padding:11px 0;
+  border-bottom:1px solid var(--border); cursor:pointer;
+}
+.email-row:last-child { border-bottom:none; }
+.email-row:hover,.email-row.sel { background:var(--surface-2); margin:0 -20px; padding:11px 20px; border-radius:7px; }
+.email-row.sel { background:var(--primary-light); }
+.e-bar  { width:3px; border-radius:2px; flex-shrink:0; align-self:stretch; }
+.e-body { flex:1; min-width:0; }
+.e-from { font-size:13px; font-weight:700; color:var(--text-1); margin-bottom:2px; }
+.e-subj { font-size:12px; color:var(--text-2); margin-bottom:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-family:'Noto Sans KR',sans-serif; }
+.e-tags { display:flex; gap:4px; flex-wrap:wrap; }
+.e-time { font-size:11px; color:var(--text-3); flex-shrink:0; white-space:nowrap; }
+
+/* ═══ BAR CHART ═══ */
+.bar-chart { display:flex; align-items:flex-end; gap:8px; height:110px; padding-top:8px; }
+.bc-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; }
+.bc-bar { width:100%; border-radius:5px 5px 0 0; min-height:4px; cursor:pointer; transition:opacity .15s; }
+.bc-bar:hover { opacity:.75; }
+.bc-lbl { font-size:10.5px; color:var(--text-3); font-family:'Noto Sans KR',sans-serif; }
+.bc-val { font-size:11.5px; font-weight:700; color:var(--text-2); }
+
+/* ═══ MINI LINE CHART (SVG sparkline) ═══ */
+.mini-chart { height:60px; width:100%; }
+
+/* ═══ TIMELINE ═══ */
+.tl-item { display:flex; gap:11px; padding-bottom:14px; position:relative; }
+.tl-item:not(:last-child)::before { content:''; position:absolute; left:8px; top:18px; bottom:0; width:1px; background:var(--border); }
+.tl-dot { width:18px; height:18px; border-radius:50%; border:2px solid; flex-shrink:0; z-index:1; background:var(--surface); margin-top:1px; display:flex; align-items:center; justify-content:center; }
+.tl-dot.red    { border-color:var(--primary); }
+.tl-dot.green  { border-color:var(--s-success); }
+.tl-dot.blue   { border-color:var(--s-info); }
+.tl-dot.yellow { border-color:var(--s-warning); }
+.tl-inner { width:6px; height:6px; border-radius:50%; }
+.tl-dot.red    .tl-inner { background:var(--primary); }
+.tl-dot.green  .tl-inner { background:var(--s-success); }
+.tl-dot.blue   .tl-inner { background:var(--s-info); }
+.tl-dot.yellow .tl-inner { background:var(--s-warning); }
+.tl-body { flex:1; }
+.tl-time { font-size:11px; color:var(--text-3); margin-bottom:2px; }
+.tl-text { font-size:13px; color:var(--text-2); line-height:1.5; font-family:'Noto Sans KR',sans-serif; }
+.tl-text strong { color:var(--text-1); }
+
+/* ═══ TABS ═══ */
+.tab-bar { display:flex; border-bottom:1px solid var(--border); margin-bottom:14px; gap:2px; }
+.tab {
+  padding:8px 14px; font-size:13px; font-weight:600;
+  color:var(--text-3); cursor:pointer;
+  border-bottom:2px solid transparent; margin-bottom:-1px;
+  font-family:'Noto Sans KR',sans-serif; transition:all .15s;
+}
+.tab:hover { color:var(--text-1); }
+.tab.active { color:var(--primary); border-bottom-color:var(--primary); }
+
+/* ═══ TABLE ═══ */
+.dt { width:100%; border-collapse:collapse; }
+.dt th {
+  text-align:left; font-size:11px; font-weight:700; color:var(--text-3);
+  text-transform:uppercase; letter-spacing:.6px;
+  padding:9px 14px; background:var(--surface-2);
+  border-bottom:1px solid var(--border); white-space:nowrap;
+}
+.dt td {
+  padding:11px 14px; border-bottom:1px solid var(--border);
+  font-size:12.5px; color:var(--text-2); font-family:'Noto Sans KR',sans-serif;
+}
+.dt tr:hover td { background:var(--surface-2); color:var(--text-1); }
+.dt tr:last-child td { border-bottom:none; }
+.td-bold { color:var(--text-1) !important; font-weight:700; }
+
+/* ═══ PROGRESS ═══ */
+.prg { height:6px; background:var(--surface-2); border-radius:10px; overflow:hidden; }
+.prg-fill { height:100%; border-radius:10px; transition:width .5s ease; }
+
+/* ═══ KANBAN ═══ */
+.kanban { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.kb-col {
+  background:var(--surface-2); border:1px solid var(--border);
+  border-radius:12px; padding:10px;
+}
+.kb-col-h { display:flex; align-items:center; justify-content:space-between; margin-bottom:9px; padding:0 2px; }
+.kb-col-title { font-size:12px; font-weight:700; color:var(--text-2); display:flex; align-items:center; gap:5px; }
+.kb-cdot { width:8px; height:8px; border-radius:50%; }
+.kb-count { font-size:10.5px; font-weight:700; background:var(--surface); border:1px solid var(--border); padding:1px 7px; border-radius:20px; color:var(--text-3); }
+.kb-card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:9px; padding:11px; margin-bottom:7px;
+  cursor:pointer; box-shadow:var(--shadow-xs); transition:box-shadow .15s, transform .15s;
+}
+.kb-card:hover { box-shadow:var(--shadow-md); transform:translateY(-1px); }
+.kb-card-title { font-size:12.5px; font-weight:600; color:var(--text-1); margin-bottom:7px; line-height:1.4; font-family:'Noto Sans KR',sans-serif; }
+.kb-foot { display:flex; align-items:center; justify-content:space-between; }
+.kb-date { font-size:10.5px; color:var(--text-3); }
+.kb-add { width:100%; padding:7px; text-align:center; font-size:12px; color:var(--text-3); border:1.5px dashed var(--border-strong); border-radius:8px; cursor:pointer; transition:all .15s; }
+.kb-add:hover { border-color:var(--primary); color:var(--primary); }
+
+/* ═══ AI PANEL ═══ */
+.ai-panel { background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow-sm); overflow:hidden; margin-bottom:12px; }
+.ai-panel-head {
+  display:flex; align-items:center; gap:8px; padding:11px 15px;
+  background:linear-gradient(135deg, var(--primary-light) 0%, var(--surface) 70%);
+  border-bottom:1px solid var(--primary-mid);
+}
+[data-theme="dark"] .ai-panel-head { background:linear-gradient(135deg, var(--primary-light) 0%, var(--surface) 70%); }
+.ai-badge { background:var(--primary); color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:20px; }
+.ai-panel-title { font-size:13px; font-weight:800; color:var(--text-1); }
+.ai-panel-sub   { margin-left:auto; font-size:11px; color:var(--text-3); }
+.ai-panel-body  { padding:13px 15px; }
+.ai-fl { font-size:10.5px; font-weight:700; color:var(--text-3); text-transform:uppercase; letter-spacing:.5px; margin-bottom:3px; }
+.ai-fv { font-size:13px; color:var(--text-1); margin-bottom:10px; font-family:'Noto Sans KR',sans-serif; }
+.ai-issue-card {
+  background:var(--s-danger-bg); border:1px solid var(--s-danger-border);
+  border-left:3px solid var(--primary); border-radius:7px; padding:9px 11px; margin-bottom:7px;
+}
+.ai-issue-title { font-size:12.5px; font-weight:700; color:var(--s-danger); margin-bottom:3px; font-family:'Noto Sans KR',sans-serif; }
+.ai-issue-desc  { font-size:11.5px; color:var(--text-2); line-height:1.5; font-family:'Noto Sans KR',sans-serif; }
+.ai-todo-row {
+  display:flex; align-items:center; gap:7px;
+  padding:7px 9px; background:var(--surface-2);
+  border-radius:7px; margin-bottom:4px; cursor:pointer;
+}
+.ai-todo-row:hover { background:var(--navy-light); }
+.ai-todo-text { font-size:12.5px; color:var(--text-1); flex:1; font-family:'Noto Sans KR',sans-serif; }
+.ai-todo-text.done { text-decoration:line-through; color:var(--text-3); }
+.ai-todo-who { font-size:11px; font-weight:700; color:var(--primary); flex-shrink:0; }
+.ai-note {
+  background:var(--navy-light); border:1px solid var(--navy-mid); border-radius:7px;
+  padding:8px 11px; font-size:11.5px; color:var(--text-2); line-height:1.5;
+  font-family:'Noto Sans KR',sans-serif; margin-top:6px;
+}
+.ai-note strong { color:var(--navy); }
+[data-theme="dark"] .ai-note strong { color:var(--navy); }
+.ai-note a { color:var(--primary); cursor:pointer; font-weight:700; }
+
+/* ═══ TODO ═══ */
+.todo-row { display:flex; align-items:flex-start; gap:9px; padding:10px 0; border-bottom:1px solid var(--border); cursor:pointer; }
+.todo-row:last-child { border-bottom:none; }
+.todo-row:hover { background:var(--surface-2); margin:0 -20px; padding:10px 20px; border-radius:7px; }
+.todo-chk   { font-size:15px; flex-shrink:0; margin-top:1px; }
+.todo-title { font-size:13px; font-weight:600; color:var(--text-1); line-height:1.4; font-family:'Noto Sans KR',sans-serif; }
+.todo-title.done { text-decoration:line-through; color:var(--text-3); }
+.todo-meta { display:flex; gap:8px; margin-top:4px; align-items:center; }
+.todo-due  { font-size:11.5px; color:var(--text-3); }
+
+/* ═══ SECTION DIVIDER ═══ */
+.section-title {
+  font-size:13px; font-weight:800; color:var(--text-1);
+  margin-bottom:10px; margin-top:6px;
+  display:flex; align-items:center; gap:7px;
+  font-family:'Noto Sans KR',sans-serif;
+}
+.section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* ═══ STAT ROW ═══ */
+.stat-row { display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border); font-size:12.5px; }
+.stat-row:last-child { border-bottom:none; }
+.stat-label { color:var(--text-2); display:flex; align-items:center; gap:6px; font-family:'Noto Sans KR',sans-serif; }
+.stat-value { font-weight:700; color:var(--text-1); }
+.stat-bar-wrap { display:flex; align-items:center; gap:8px; width:140px; }
+
+/* ═══ SETTINGS ═══ */
+.setting-group { margin-bottom:20px; }
+.setting-group-title { font-size:13px; font-weight:800; color:var(--text-1); padding-bottom:10px; border-bottom:1px solid var(--border); margin-bottom:12px; }
+.setting-row { display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--border); }
+.setting-row:last-child { border-bottom:none; }
+.setting-info {}
+.setting-label { font-size:13.5px; font-weight:600; color:var(--text-1); font-family:'Noto Sans KR',sans-serif; }
+.setting-desc  { font-size:12px; color:var(--text-3); margin-top:2px; font-family:'Noto Sans KR',sans-serif; }
+
+/* Toggle switch */
+.sw { width:44px; height:24px; background:var(--border-strong); border-radius:12px; cursor:pointer; position:relative; transition:background .2s; flex-shrink:0; }
+.sw.on { background:var(--primary); }
+.sw-knob { width:18px; height:18px; background:#fff; border-radius:50%; position:absolute; top:3px; left:3px; transition:transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.2); }
+.sw.on .sw-knob { transform:translateX(20px); }
+
+.f-input {
+  width:100%; background:var(--surface-2); border:1.5px solid var(--border);
+  border-radius:9px; padding:8px 12px; font-family:'Noto Sans KR',sans-serif;
+  font-size:13px; color:var(--text-1); outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.f-input:focus { border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-light); }
+.f-label { font-size:12px; font-weight:700; color:var(--text-2); margin-bottom:5px; display:block; font-family:'Noto Sans KR',sans-serif; }
+.f-row { margin-bottom:12px; }
+.f-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.f-select { appearance:none; cursor:pointer; }
+
+/* ═══ REPORT WIDGETS ═══ */
+.report-kpi { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:14px; }
+.rk {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:12px; padding:16px 18px; box-shadow:var(--shadow-sm);
+}
+.rk-val   { font-size:28px; font-weight:800; color:var(--text-1); letter-spacing:-1px; }
+.rk-label { font-size:11.5px; color:var(--text-3); margin-top:3px; font-family:'Noto Sans KR',sans-serif; }
+.rk-change { font-size:11px; font-weight:700; margin-top:6px; }
+.rc-good { color:var(--s-success); } .rc-bad { color:var(--s-danger); }
+
+/* stacked bar for report */
+.sbar { height:12px; border-radius:6px; overflow:hidden; display:flex; margin-top:4px; }
+.sbar-seg { height:100%; }
+
+/* donut placeholder */
+.donut-wrap { display:flex; align-items:center; gap:16px; padding:8px 0; }
+.donut-svg { flex-shrink:0; }
+.donut-legend { display:flex; flex-direction:column; gap:6px; }
+.dl-row { display:flex; align-items:center; gap:6px; font-size:12px; font-family:'Noto Sans KR',sans-serif; }
+.dl-dot { width:10px; height:10px; border-radius:3px; flex-shrink:0; }
+.dl-label { color:var(--text-2); flex:1; }
+.dl-val   { color:var(--text-1); font-weight:700; }
+
+/* ═══ MODAL ═══ */
+.modal-overlay { position:fixed; inset:0; background:rgba(17,24,39,.5); backdrop-filter:blur(4px); z-index:200; display:flex; align-items:center; justify-content:center; animation:fadeIn .2s ease; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+.modal { background:var(--surface); border:1px solid var(--border); border-radius:18px; width:520px; max-height:84vh; overflow-y:auto; box-shadow:var(--shadow-lg); animation:slideUp .2s ease; }
+@keyframes slideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+.modal-header { padding:18px 22px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+.modal-title  { font-size:15px; font-weight:800; color:var(--text-1); }
+.modal-close  { width:26px; height:26px; border-radius:6px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:14px; color:var(--text-3); background:var(--surface-2); border:1px solid var(--border); }
+.modal-close:hover { color:var(--text-1); }
+.modal-body   { padding:18px 22px; }
+.modal-footer { padding:14px 22px; border-top:1px solid var(--border); display:flex; justify-content:flex-end; gap:8px; background:var(--surface-2); border-radius:0 0 18px 18px; }
+.type-toggle { display:flex; background:var(--surface-2); border:1px solid var(--border); border-radius:9px; padding:3px; gap:2px; }
+.type-btn { flex:1; padding:6px 0; text-align:center; border-radius:7px; font-size:12.5px; font-weight:700; cursor:pointer; color:var(--text-2); font-family:'Noto Sans KR',sans-serif; border:none; background:none; }
+.type-btn.active { background:var(--surface); box-shadow:var(--shadow-sm); color:var(--primary); border:1px solid var(--border); }
+
+/* ═══ TOAST ═══ */
+.toast-wrap { position:fixed; bottom:18px; right:18px; z-index:300; display:flex; flex-direction:column; gap:6px; }
+.toast { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--primary); border-radius:12px; padding:11px 15px; max-width:290px; box-shadow:var(--shadow-lg); display:flex; gap:9px; align-items:flex-start; animation:toastIn .25s ease; }
+@keyframes toastIn { from{transform:translateX(36px);opacity:0} to{transform:none;opacity:1} }
+.toast-title { font-size:12.5px; font-weight:800; margin-bottom:2px; color:var(--text-1); }
+.toast-body  { font-size:11.5px; color:var(--text-2); line-height:1.4; font-family:'Noto Sans KR',sans-serif; }
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-mark">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" fill="white" opacity=".9"/></svg>
+    </div>
+    <div>
+      <div class="sb-logo-name">Doosan Enerbility</div>
+      <div class="sb-logo-sub">EPC AI 사업관리</div>
+    </div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Overview</div>
+    <div class="sb-item" :class="{active:page==='dashboard'}" @click="go('dashboard')">
+      <span class="sb-icon">⊞</span> 통합 대시보드
+      <span class="live-chip"><span class="live-dot"></span>LIVE</span>
+    </div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">AI 분석</div>
+    <div class="sb-item" :class="{active:page==='email'}" @click="go('email')">
+      <span class="sb-icon">✉</span> 이메일 AI 분석
+      <span class="sb-badge">{{ emailCnt }}</span>
+    </div>
+    <div class="sb-item" :class="{active:page==='issues'}" @click="go('issues')">
+      <span class="sb-icon">◈</span> 이슈 관리
+      <span class="sb-badge">42</span>
+    </div>
+    <div class="sb-item" :class="{active:page==='todos'}" @click="go('todos')">
+      <span class="sb-icon">✓</span> 할일 To-Do
+      <span class="sb-badge blue">18</span>
+    </div>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">프로젝트</div>
+    <div class="sb-item" :class="{active:page==='kanban'}" @click="go('kanban')">
+      <span class="sb-icon">⊟</span> 칸반 보드
+    </div>
+    <div class="sb-item" :class="{active:page==='projects'}" @click="go('projects')">
+      <span class="sb-icon">◉</span> 프로젝트 현황
+    </div>
+    <div class="sb-item" :class="{active:page==='timeline'}" @click="go('timeline')">
+      <span class="sb-icon">≡</span> 활동 타임라인
+    </div>
+  </div>
+
+  <div class="sb-divider"></div>
+
+  <div class="sb-section" style="padding-top:4px">
+    <div class="sb-section-label">리포트 & 설정</div>
+    <div class="sb-item" :class="{active:page==='report'}" @click="go('report')">
+      <span class="sb-icon">↗</span> 분석 리포트
+    </div>
+    <div class="sb-item" :class="{active:page==='settings'}" @click="go('settings')">
+      <span class="sb-icon">⚙</span> 시스템 설정
+    </div>
+  </div>
+
+  <div class="sb-footer">
+    <div class="sb-user">
+      <div class="sb-avatar">박</div>
+      <div>
+        <div class="sb-user-name">박성민 PM</div>
+        <div class="sb-user-role">EPC사업관리총괄</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<div class="main">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="tb-breadcrumb">
+      <span class="tb-bc-parent">{{ pageParent }}</span>
+      <span class="tb-bc-sep">›</span>
+      <span class="tb-bc-cur">{{ pageName }}</span>
+    </div>
+    <div class="tb-search">
+      <span class="tb-search-ico">🔍</span>
+      <input v-model="q" placeholder="이슈, 프로젝트, 담당자 검색..." />
+    </div>
+    <!-- THEME TOGGLE -->
+    <div style="display:flex;align-items:center;gap:6px">
+      <span style="font-size:11px;color:var(--text-3)">{{ isDark ? '🌙' : '☀️' }}</span>
+      <div class="theme-toggle" @click="toggleTheme">
+        <div class="theme-toggle-knob">{{ isDark ? '🌙' : '☀️' }}</div>
+      </div>
+    </div>
+    <div class="tb-icon-btn" @click="toast('🔔','새 알림','NGHI SON PJT 기자재 납기 이슈 긴급 확인 요청')">
+      🔔<span class="notif-pip"></span>
+    </div>
+    <button class="tb-btn btn-ghost">📤 내보내기</button>
+    <button class="tb-btn btn-primary" @click="modal=true">＋ 이슈 등록</button>
+  </header>
+
+  <!-- PAGE AREA -->
+  <div class="page-area">
+
+    <!-- ══ DASHBOARD ══ -->
+    <div v-if="page==='dashboard'" class="page-enter">
+      <div class="ph">
+        <div>
+          <div class="ph-title">통합 <em>대시보드</em></div>
+          <div class="ph-sub">2026년 5월 29일 · 실시간 업데이트</div>
+        </div>
+      </div>
+      <div class="alert-banner">
+        <span style="font-size:18px">⚠️</span>
+        <span><strong>크리티컬 알림</strong>&nbsp; NGHI SON PJT — 기자재 납기 3주 지연 예상. 즉각 조치 필요.</span>
+        <span class="alert-link" @click="go('issues')">이슈 확인 →</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-card-top"><div class="kpi-icon ic-red">🚨</div><div class="kpi-trend trend-bad">↑ +5</div></div>
+          <div class="kpi-value">42</div>
+          <div class="kpi-label">미해결 크리티컬 이슈</div>
+          <div class="kpi-spark"><svg width="100%" height="28" viewBox="0 0 160 28"><path d="M0,24 C30,22 50,14 75,16 C100,18 120,4 140,3 C150,2 157,1 160,1" stroke="var(--primary)" opacity=".7"/></svg></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card-top"><div class="kpi-icon ic-yellow">⏰</div><div class="kpi-trend trend-bad">↑ +2</div></div>
+          <div class="kpi-value">7</div>
+          <div class="kpi-label">지연된 프로젝트 (18개 중)</div>
+          <div class="kpi-spark"><svg width="100%" height="28" viewBox="0 0 160 28"><path d="M0,20 C25,18 40,24 60,18 C80,12 100,8 120,12 C140,15 150,10 160,7" stroke="var(--s-warning)" opacity=".7"/></svg></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card-top"><div class="kpi-icon ic-blue">⏱</div><div class="kpi-trend trend-good">↓ -1.7d</div></div>
+          <div class="kpi-value">3<span>.5일</span></div>
+          <div class="kpi-label">평균 이슈 해결 시간</div>
+          <div class="kpi-spark"><svg width="100%" height="28" viewBox="0 0 160 28"><path d="M0,24 C30,22 55,24 75,18 C95,12 115,14 135,8 C148,4 155,3 160,2" stroke="var(--s-info)" opacity=".7"/></svg></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-card-top"><div class="kpi-icon ic-green">🤖</div><div class="kpi-trend trend-good">↑ 90% 절감</div></div>
+          <div class="kpi-value">95<span>%</span></div>
+          <div class="kpi-label">AI 자동 처리율</div>
+          <div class="kpi-spark"><svg width="100%" height="28" viewBox="0 0 160 28"><path d="M0,26 C30,22 55,18 75,13 C95,8 115,6 135,4 C148,3 155,2 160,1" stroke="var(--s-success)" opacity=".7"/></svg></div>
+        </div>
+      </div>
+      <div class="g32">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-header-left"><div class="status-dot dot-blue"></div><div><div class="card-title">분야별 이슈 현황</div><div class="card-subtitle">이번 달 · 총 42건</div></div></div>
+            <span class="card-action" @click="go('issues')">전체 보기 →</span>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;gap:14px">
+              <div class="bar-chart" style="flex:1">
+                <div class="bc-col" v-for="d in bars" :key="d.l">
+                  <div class="bc-val">{{ d.n }}</div>
+                  <div class="bc-bar" :style="{height:d.pct+'%',background:d.color}"></div>
+                  <div class="bc-lbl">{{ d.l }}</div>
+                </div>
+              </div>
+              <div style="width:120px;display:flex;flex-direction:column;gap:7px;justify-content:center">
+                <div v-for="d in bars" :key="d.l" style="display:flex;align-items:center;gap:7px">
+                  <div style="width:10px;height:10px;border-radius:3px;flex-shrink:0" :style="{background:d.color}"></div>
+                  <span style="font-size:11.5px;color:var(--text-2);flex:1;font-family:'Noto Sans KR',sans-serif">{{ d.l }}</span>
+                  <span style="font-size:12px;font-weight:700;color:var(--text-1)">{{ d.n }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-header-left"><div class="status-dot dot-green"></div><div class="card-title">최근 AI 활동</div></div></div>
+          <div class="card-body">
+            <div v-for="t in tl" :key="t.time" class="tl-item">
+              <div class="tl-dot" :class="t.c"><div class="tl-inner"></div></div>
+              <div class="tl-body"><div class="tl-time">{{ t.time }}</div><div class="tl-text" v-html="t.txt"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-header"><div class="card-header-left"><div class="status-dot dot-red"></div><div class="card-title">크리티컬 이슈</div></div><span class="card-action" @click="go('issues')">전체 →</span></div>
+          <div class="card-body">
+            <div class="issue-row" v-for="i in critIssues" :key="i.id" @click="go('issues')">
+              <div class="i-bar" :class="'p-'+i.p"></div>
+              <div class="i-body">
+                <div class="i-title">{{ i.title }}</div>
+                <div class="i-meta"><span class="tag" :class="i.tc">{{ i.cat }}</span><span style="font-size:11px;color:var(--text-3)">~ {{ i.due }}</span></div>
+              </div>
+              <div class="i-who"><div class="mini-avatar">{{ i.who[0] }}</div>{{ i.who }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-header-left"><div class="status-dot dot-green"></div><div class="card-title">AI 분석 이메일</div></div><div class="live-chip"><span class="live-dot"></span>분석 중</div></div>
+          <div class="card-body">
+            <div class="email-row" v-for="e in emails.slice(0,4)" :key="e.id" @click="go('email')">
+              <div class="e-bar" :style="{background:e.color}"></div>
+              <div class="e-body"><div class="e-from">{{ e.from }}</div><div class="e-subj">{{ e.subj }}</div><div class="e-tags"><span class="tag" v-for="tg in e.tags" :key="tg.l" :class="tg.c">{{ tg.l }}</span></div></div>
+              <div class="e-time">{{ e.t }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ EMAIL ══ -->
+    <div v-if="page==='email'" class="page-enter">
+      <div class="ph">
+        <div><div class="ph-title">이메일 <em>AI 분석</em></div><div class="ph-sub">{{ emailCnt }}건 분석 대기</div></div>
+        <div class="ph-actions"><button class="tb-btn btn-ghost">↺ 동기화</button><button class="tb-btn btn-primary" @click="runAI">⚡ AI 즉시 분석</button></div>
+      </div>
+      <div class="g32">
+        <div class="card">
+          <div class="card-header"><div class="card-title">📥 이메일 목록</div><div style="display:flex;gap:5px"><span class="tag t-info">전체 {{ emails.length }}</span><span class="tag t-red">미분석 {{ emailCnt }}</span></div></div>
+          <div>
+            <div v-for="e in emails" :key="e.id" @click="selEmail=e"
+              :class="['email-row', selEmail&&selEmail.id===e.id?'sel':'']"
+              style="padding:11px 20px;border-bottom:1px solid var(--border)">
+              <div class="e-bar" :style="{background:e.color}"></div>
+              <div class="e-body">
+                <div style="display:flex;justify-content:space-between;margin-bottom:3px"><span class="e-from">{{ e.from }}</span><span class="e-time">{{ e.t }}</span></div>
+                <div class="e-subj">{{ e.subj }}</div>
+                <div class="e-tags" style="margin-top:4px"><span class="tag" v-for="tg in e.tags" :key="tg.l" :class="tg.c">{{ tg.l }}</span><span class="tag" :class="e.done?'t-green':'t-gray'">{{ e.done?'✓ 분석완료':'대기 중' }}</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div v-if="selEmail" class="page-enter">
+            <div class="ai-panel">
+              <div class="ai-panel-head"><div class="ai-badge">🤖 AI</div><span class="ai-panel-title">분석 결과</span><span class="ai-panel-sub">Claude Sonnet</span></div>
+              <div class="ai-panel-body">
+                <div class="ai-fl">발신자 / 수신</div><div class="ai-fv">{{ selEmail.from }} · {{ selEmail.t }}</div>
+                <div class="ai-fl">제목</div><div class="ai-fv">{{ selEmail.subj }}</div>
+                <div class="ai-fl" style="margin-bottom:7px">추출된 이슈</div>
+                <div v-if="selEmail.issues&&selEmail.issues.length"><div class="ai-issue-card" v-for="(iss,i) in selEmail.issues" :key="i"><div class="ai-issue-title">⚠ {{ iss.t }}</div><div class="ai-issue-desc">{{ iss.d }}</div></div></div>
+                <div v-else style="font-size:12px;color:var(--text-3);padding:4px 0 10px;font-family:'Noto Sans KR',sans-serif">감지된 이슈 없음</div>
+                <div class="ai-fl" style="margin-bottom:7px;margin-top:2px">추출된 할일</div>
+                <div v-if="selEmail.todos&&selEmail.todos.length"><div class="ai-todo-row" v-for="(td,i) in selEmail.todos" :key="i" @click="td.done=!td.done"><span style="font-size:14px">{{ td.done?'✅':'⬜' }}</span><span class="ai-todo-text" :class="{done:td.done}">{{ td.txt }}</span><span class="ai-todo-who">{{ td.who }}</span></div></div>
+                <div v-else style="font-size:12px;color:var(--text-3);padding:4px 0 10px;font-family:'Noto Sans KR',sans-serif">할일 없음</div>
+                <div class="ai-note">🤖 <strong>AI 어시스트:</strong> 관련 이메일 3건에서 유사 이슈 감지. <a @click="toast('✅','연결 완료','관련 이슈 3건 자동 연결')">자동 연결하기</a></div>
+                <div style="display:flex;gap:7px;margin-top:10px"><button class="tb-btn btn-primary" style="flex:1" @click="toast('📋','등록 완료','이슈/할일 등록 완료')">📋 이슈/할일 등록</button><button class="tb-btn btn-ghost">원본 보기</button></div>
+              </div>
+            </div>
+          </div>
+          <div v-else class="card" style="padding:40px 20px;text-align:center"><div style="font-size:28px;margin-bottom:8px">📧</div><div style="font-size:12.5px;color:var(--text-3);font-family:'Noto Sans KR',sans-serif">이메일을 선택하면<br>AI 분석 결과가 표시됩니다</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ISSUES ══ -->
+    <div v-if="page==='issues'" class="page-enter">
+      <div class="ph"><div><div class="ph-title">이슈 <em>관리</em></div><div class="ph-sub">총 42건 미해결</div></div><div class="ph-actions"><button class="tb-btn btn-ghost">▽ 필터</button><button class="tb-btn btn-primary" @click="modal=true">＋ 이슈 등록</button></div></div>
+      <div class="tab-bar"><div class="tab" :class="{active:itab==='all'}" @click="itab='all'">전체 (42)</div><div class="tab" :class="{active:itab==='crit'}" @click="itab='crit'">🔴 크리티컬 (8)</div><div class="tab" :class="{active:itab==='high'}" @click="itab='high'">🟡 높음 (15)</div><div class="tab" :class="{active:itab==='med'}" @click="itab='med'">🔵 보통 (19)</div></div>
+      <div class="card"><table class="dt"><thead><tr><th>우선순위</th><th>이슈 제목</th><th>프로젝트</th><th>분야</th><th>담당자</th><th>마감일</th><th>상태</th><th></th></tr></thead><tbody>
+        <tr v-for="i in allIssues" :key="i.id" style="cursor:pointer" @click="modal=true">
+          <td><div class="i-bar" :class="'p-'+i.p" style="display:inline-block;width:4px;height:18px;vertical-align:middle;border-radius:2px"></div></td>
+          <td class="td-bold" style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ i.title }}</td>
+          <td><span class="tag t-gray">{{ i.proj }}</span></td>
+          <td><span class="tag" :class="i.tc">{{ i.cat }}</span></td>
+          <td>{{ i.who }}</td>
+          <td style="font-size:11.5px;color:var(--text-3)">{{ i.due }}</td>
+          <td><span class="pill" :class="i.sc">{{ i.status }}</span></td>
+          <td><button class="tb-btn btn-ghost" style="padding:4px 10px;font-size:11.5px" @click.stop="toast('⚙️','조치','이슈 상태 변경됨')">조치</button></td>
+        </tr>
+      </tbody></table></div>
+    </div>
+
+    <!-- ══ KANBAN ══ -->
+    <div v-if="page==='kanban'" class="page-enter">
+      <div class="ph"><div><div class="ph-title">칸반 <em>보드</em></div></div><div class="ph-actions"><button class="tb-btn btn-ghost">📋 목록 보기</button></div></div>
+      <div class="kanban">
+        <div class="kb-col" v-for="col in kanban" :key="col.id">
+          <div class="kb-col-h"><div class="kb-col-title"><div class="kb-cdot" :style="{background:col.color}"></div>{{ col.title }}</div><div class="kb-count">{{ col.cards.length }}</div></div>
+          <div><div class="kb-card" v-for="c in col.cards" :key="c.id" @click="modal=true"><div class="kb-card-title">{{ c.title }}</div><div style="display:flex;gap:4px;margin-bottom:7px;flex-wrap:wrap"><span class="tag" :class="c.tc">{{ c.tag }}</span><span v-if="c.urgent" class="tag t-red">긴급</span></div><div class="kb-foot"><div class="kb-date">{{ c.due }}</div><div class="mini-avatar" :title="c.who">{{ c.who[0] }}</div></div></div></div>
+          <div class="kb-add" @click="modal=true">＋ 추가</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PROJECTS ══ -->
+    <div v-if="page==='projects'" class="page-enter">
+      <div class="ph"><div><div class="ph-title">프로젝트 <em>현황</em></div><div class="ph-sub">18개 진행 중</div></div></div>
+      <div class="card"><table class="dt"><thead><tr><th>프로젝트명</th><th>발주처</th><th>PM</th><th>진행률</th><th>미해결 이슈</th><th>공기 상태</th><th>리스크</th></tr></thead><tbody>
+        <tr v-for="p in projs" :key="p.name">
+          <td class="td-bold">{{ p.name }}</td><td>{{ p.owner }}</td><td style="color:var(--primary);font-weight:700">{{ p.pm }}</td>
+          <td style="min-width:130px"><div style="display:flex;align-items:center;gap:7px"><div class="prg" style="flex:1"><div class="prg-fill" :style="{width:p.pct+'%',background:p.pc}"></div></div><span style="font-size:11.5px;font-weight:700" :style="{color:p.pc}">{{ p.pct }}%</span></div></td>
+          <td style="text-align:center"><span style="font-weight:800;font-size:13px" :style="{color:p.iss>3?'var(--s-danger)':'var(--s-warning)'}">{{ p.iss }}</span></td>
+          <td><span class="pill" :class="p.sc">{{ p.sched }}</span></td>
+          <td><div style="display:flex;gap:2px"><div v-for="r in 5" :key="r" style="width:9px;height:9px;border-radius:2px" :style="{background:r<=p.risk?'var(--primary)':'var(--surface-2)',border:r<=p.risk?'none':'1px solid var(--border)'}"></div></div></td>
+        </tr>
+      </tbody></table></div>
+    </div>
+
+    <!-- ══ TODOS ══ -->
+    <div v-if="page==='todos'" class="page-enter">
+      <div class="ph"><div><div class="ph-title">나의 <em>할일</em></div><div class="ph-sub">18건 미완료</div></div><button class="tb-btn btn-primary" @click="modal=true">＋ 추가</button></div>
+      <div class="g2">
+        <div class="card"><div class="card-header"><div class="card-header-left"><div class="status-dot dot-red"></div><div class="card-title">높음 우선순위</div></div></div><div class="card-body"><div class="todo-row" v-for="(td,i) in hiTodos" :key="i" @click="td.done=!td.done"><span class="todo-chk">{{ td.done?'✅':'⬜' }}</span><div style="flex:1"><div class="todo-title" :class="{done:td.done}">{{ td.txt }}</div><div class="todo-meta"><span class="tag t-red">{{ td.proj }}</span><span class="todo-due">📅 {{ td.due }}</span></div></div><button class="tb-btn btn-ghost" style="padding:3px 9px;font-size:11px;flex-shrink:0" @click.stop="go('email')">원본</button></div></div></div>
+        <div class="card"><div class="card-header"><div class="card-header-left"><div class="status-dot dot-yellow"></div><div class="card-title">보통 우선순위</div></div></div><div class="card-body"><div class="todo-row" v-for="(td,i) in medTodos" :key="i" @click="td.done=!td.done"><span class="todo-chk">{{ td.done?'✅':'⬜' }}</span><div style="flex:1"><div class="todo-title" :class="{done:td.done}">{{ td.txt }}</div><div class="todo-meta"><span class="tag t-blue">{{ td.proj }}</span><span class="todo-due">📅 {{ td.due }}</span></div></div></div></div></div>
+      </div>
+    </div>
+
+    <!-- ══ TIMELINE ══ -->
+    <div v-if="page==='timeline'" class="page-enter">
+      <div class="ph"><div><div class="ph-title">활동 <em>타임라인</em></div></div></div>
+      <div class="g2">
+        <div class="card"><div class="card-header"><div class="card-title">오늘 활동</div></div><div class="card-body"><div v-for="t in allTl.slice(0,5)" :key="t.time" class="tl-item"><div class="tl-dot" :class="t.c"><div class="tl-inner"></div></div><div class="tl-body"><div class="tl-time">{{ t.time }}</div><div class="tl-text" v-html="t.txt"></div></div></div></div></div>
+        <div class="card"><div class="card-header"><div class="card-title">어제 활동</div></div><div class="card-body"><div v-for="t in allTl.slice(5)" :key="t.time" class="tl-item"><div class="tl-dot" :class="t.c"><div class="tl-inner"></div></div><div class="tl-body"><div class="tl-time">{{ t.time }}</div><div class="tl-text" v-html="t.txt"></div></div></div></div></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         REPORT PAGE (NEW)
+    ══════════════════════════════════ -->
+    <div v-if="page==='report'" class="page-enter">
+      <div class="ph">
+        <div><div class="ph-title">분석 <em>리포트</em></div><div class="ph-sub">2026년 5월 기준 · AI 자동 생성</div></div>
+        <div class="ph-actions">
+          <button class="tb-btn btn-ghost">📅 기간 설정</button>
+          <button class="tb-btn btn-ghost">📤 PDF 내보내기</button>
+          <button class="tb-btn btn-primary">🔄 리포트 재생성</button>
+        </div>
+      </div>
+
+      <!-- Summary KPI -->
+      <div class="report-kpi">
+        <div class="rk">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div><div class="rk-val">147</div><div class="rk-label">이번 달 총 이슈 발생</div></div>
+            <span style="font-size:24px">📊</span>
+          </div>
+          <div class="rk-change rc-bad">▲ 전월 대비 +12건 (+9%)</div>
+          <div class="sbar" style="margin-top:10px">
+            <div class="sbar-seg" style="width:35%;background:var(--primary)"></div>
+            <div class="sbar-seg" style="width:28%;background:var(--s-warning)"></div>
+            <div class="sbar-seg" style="width:22%;background:var(--s-info)"></div>
+            <div class="sbar-seg" style="width:15%;background:var(--s-success)"></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:5px;font-size:10px;color:var(--text-3);font-family:'Noto Sans KR',sans-serif">
+            <span>🔴 크리티컬 35%</span><span>🟡 높음 28%</span><span>🔵 보통 22%</span><span>🟢 낮음 15%</span>
+          </div>
+        </div>
+        <div class="rk">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div><div class="rk-val" style="color:var(--s-success)">89%</div><div class="rk-label">이슈 해결률</div></div>
+            <span style="font-size:24px">✅</span>
+          </div>
+          <div class="rk-change rc-good">▲ 전월 대비 +4.2%p 개선</div>
+          <div class="prg" style="margin-top:12px;height:8px"><div class="prg-fill" style="width:89%;background:var(--s-success)"></div></div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:5px;font-family:'Noto Sans KR',sans-serif">미해결 16건 · 평균 해결 3.5일</div>
+        </div>
+        <div class="rk">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div><div class="rk-val" style="color:var(--s-info)">1,284</div><div class="rk-label">AI 처리 이메일 수</div></div>
+            <span style="font-size:24px">🤖</span>
+          </div>
+          <div class="rk-change rc-good">자동 처리율 95% · 수동 65건</div>
+          <div class="prg" style="margin-top:12px;height:8px"><div class="prg-fill" style="width:95%;background:var(--s-info)"></div></div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:5px;font-family:'Noto Sans KR',sans-serif">이슈 추출 312건 · 할일 추출 487건</div>
+        </div>
+      </div>
+
+      <div class="g2">
+        <!-- 이슈 트렌드 -->
+        <div class="card">
+          <div class="card-header"><div class="card-header-left"><div class="status-dot dot-blue"></div><div><div class="card-title">월별 이슈 발생 추이</div><div class="card-subtitle">최근 6개월</div></div></div></div>
+          <div class="card-body">
+            <div style="display:flex;align-items:flex-end;gap:10px;height:120px;padding-top:10px">
+              <div v-for="m in monthlyData" :key="m.month" class="bc-col">
+                <div class="bc-val">{{ m.total }}</div>
+                <div style="width:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;flex:1">
+                  <div :style="{height:((m.crit/m.total)*100)+'%',background:'var(--primary)',borderRadius:'3px 3px 0 0',minHeight:'3px'}"></div>
+                  <div :style="{height:((m.high/m.total)*100)+'%',background:'var(--s-warning)',minHeight:'3px'}"></div>
+                  <div :style="{height:((m.med/m.total)*100)+'%',background:'var(--s-info)',minHeight:'3px'}"></div>
+                </div>
+                <div class="bc-lbl">{{ m.month }}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;margin-top:10px">
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-2)"><div style="width:10px;height:10px;border-radius:2px;background:var(--primary)"></div>크리티컬</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-2)"><div style="width:10px;height:10px;border-radius:2px;background:var(--s-warning)"></div>높음</div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-2)"><div style="width:10px;height:10px;border-radius:2px;background:var(--s-info)"></div>보통</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 프로젝트별 이슈 분포 -->
+        <div class="card">
+          <div class="card-header"><div class="card-header-left"><div class="status-dot dot-red"></div><div><div class="card-title">프로젝트별 이슈 현황</div></div></div></div>
+          <div class="card-body">
+            <div v-for="p in projIssueStats" :key="p.name" class="stat-row">
+              <div class="stat-label">
+                <span style="font-size:12.5px;font-weight:600;color:var(--text-1)">{{ p.name }}</span>
+              </div>
+              <div class="stat-bar-wrap">
+                <div class="prg" style="flex:1;height:8px"><div class="prg-fill" :style="{width:p.pct+'%',background:p.color}"></div></div>
+                <span style="font-size:12px;font-weight:700;width:24px;text-align:right" :style="{color:p.color}">{{ p.cnt }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="g32">
+        <!-- 분야별 분포 도넛 -->
+        <div class="card">
+          <div class="card-header"><div class="card-header-left"><div class="status-dot dot-yellow"></div><div><div class="card-title">분야별 이슈 분포</div><div class="card-subtitle">전체 기간 누적</div></div></div></div>
+          <div class="card-body">
+            <div class="donut-wrap">
+              <svg class="donut-svg" width="120" height="120" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="46" fill="none" stroke="var(--surface-2)" stroke-width="18"/>
+                <!-- segments: 설계35, 조달25, 시공20, 계약12, 기자재8 -->
+                <circle cx="60" cy="60" r="46" fill="none" stroke="var(--c1)" stroke-width="18" stroke-dasharray="101 188" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="var(--c2)" stroke-width="18" stroke-dasharray="72 217" stroke-dashoffset="-101" transform="rotate(-90 60 60)"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="var(--c3)" stroke-width="18" stroke-dasharray="58 231" stroke-dashoffset="-173" transform="rotate(-90 60 60)"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="var(--s-purple)" stroke-width="18" stroke-dasharray="35 254" stroke-dashoffset="-231" transform="rotate(-90 60 60)"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="var(--c5)" stroke-width="18" stroke-dasharray="23 266" stroke-dashoffset="-266" transform="rotate(-90 60 60)"/>
+                <text x="60" y="56" text-anchor="middle" fill="var(--text-1)" font-size="16" font-weight="800">42</text>
+                <text x="60" y="70" text-anchor="middle" fill="var(--text-3)" font-size="9">건</text>
+              </svg>
+              <div class="donut-legend">
+                <div class="dl-row" v-for="d in donutData" :key="d.l"><div class="dl-dot" :style="{background:d.c}"></div><span class="dl-label">{{ d.l }}</span><span class="dl-val">{{ d.pct }}%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI 분석 효과 -->
+        <div class="card">
+          <div class="card-header"><div class="card-header-left"><div class="status-dot dot-green"></div><div class="card-title">AI 도입 효과</div></div></div>
+          <div class="card-body">
+            <div class="stat-row"><div class="stat-label">수작업 절감 시간</div><div class="stat-value" style="color:var(--s-success)">월 320시간</div></div>
+            <div class="stat-row"><div class="stat-label">이슈 평균 감지 시간</div><div class="stat-value" style="color:var(--s-info)">2.3분</div></div>
+            <div class="stat-row"><div class="stat-label">이슈 누락 건수</div><div class="stat-value" style="color:var(--s-success)">0건</div></div>
+            <div class="stat-row"><div class="stat-label">공기 지연 예방 건수</div><div class="stat-value" style="color:var(--primary)">8건</div></div>
+            <div class="stat-row"><div class="stat-label">절감 예상 비용 (LD)</div><div class="stat-value" style="color:var(--s-success)">₩2.4억</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI 인사이트 박스 -->
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-header"><div class="card-header-left"><div class="ai-badge" style="font-size:11px;padding:3px 10px">🤖 AI INSIGHT</div><div class="card-title" style="margin-left:4px">이번 달 AI 분석 인사이트</div></div><span class="card-action">전체 보기</span></div>
+        <div class="card-body">
+          <div class="g3">
+            <div v-for="ins in insights" :key="ins.title" style="padding:14px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border)">
+              <div style="font-size:20px;margin-bottom:7px">{{ ins.icon }}</div>
+              <div style="font-size:13px;font-weight:700;color:var(--text-1);margin-bottom:4px;font-family:'Noto Sans KR',sans-serif">{{ ins.title }}</div>
+              <div style="font-size:12px;color:var(--text-2);line-height:1.6;font-family:'Noto Sans KR',sans-serif">{{ ins.desc }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         SETTINGS PAGE (NEW)
+    ══════════════════════════════════ -->
+    <div v-if="page==='settings'" class="page-enter">
+      <div class="ph">
+        <div><div class="ph-title">시스템 <em>설정</em></div><div class="ph-sub">EPC AI 사업관리 시스템 환경 설정</div></div>
+        <div c
+        <div class="ph-actions"><button class="tb-btn btn-primary" onclick="document.querySelector('#app').__vue_app__.config.globalProperties.$toast && alert('저장')">💾 설정 저장</button></div>
+      </div>
+
+      <div class="g2">
+        <div>
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-header"><div class="card-header-left"><div class="ai-badge">🤖 AI</div><div class="card-title" style="margin-left:4px">AI 분석 설정</div></div></div>
+            <div class="card-body">
+              <div class="setting-row"><div class="setting-info"><div class="setting-label">자동 이메일 분석</div><div class="setting-desc">수신 이메일 실시간 AI 자동 분석</div></div><div class="sw" :class="{on:sw.autoAnalysis}" @click="sw.autoAnalysis=!sw.autoAnalysis"><div class="sw-knob"></div></div></div>
+              <div class="setting-row"><div class="setting-info"><div class="setting-label">이슈 자동 분류</div><div class="setting-desc">AI가 이슈를 분야/우선순위별로 자동 분류</div></div><div class="sw" :class="{on:sw.autoClassify}" @click="sw.autoClassify=!sw.autoClassify"><div class="sw-knob"></div></div></div>
+              <div class="setting-row"><div class="setting-info"><div class="setting-label">할일 자동 추출</div><div class="setting-desc">이메일에서 Action Item 자동 추출</div></div><div class="sw" :class="{on:sw.autoTodo}" @click="sw.autoTodo=!sw.autoTodo"><div class="sw-knob"></div></div></div>
+              <div class="setting-row"><div class="setting-info"><div class="setting-label">AI 분석 모델</div><div class="setting-desc">분석에 사용할 Claude 모델 선택</div></div><select class="f-input f-select" style="width:160px;padding:6px 10px"><option>Claude Sonnet 4</option><option>Claude Opus 4</option></select></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">🔔 알림 설정</div></div>
+            <div class="card-body">
+              <div class="setting-row"><div class="setting-info"><div class="setting-label">크리티컬 이슈 즉시 알림</div><div class="setting-desc">크리티컬 이슈 감지 시 즉시 Push 발송</div></div><div class="sw" :class="{on:sw.critNotif}" @click="sw.critNotif=!sw.critNotif"><div class="sw-knob"></div></div></div>
+              <div class="setting-row"><div class="setting-info"><div class="setting-label">마감일 D-3 리마인더</div><div class="setting-desc">할일 마감 3일 전 자동 알림</div></div><div class="sw" :class="{on:sw.dueSoon}" @click="sw.dueSoon=!sw.dueSoon"><div class="sw-knob"></div></div></div>
+              <div class="setting-row"><div class="setting-info"><div class="setting-label">Teams 채널 알림</div><div class="setting-desc">Microsoft Teams 채널 연동 알림</div></div><div class="sw" :class="{on:sw.teamsNotif}" @click="sw.teamsNotif=!sw.teamsNotif"><div class="sw-knob"></div></div></div>
+              <div class="setting-row"><div class="setting-info"><div class="setting-label">이메일 일일 요약</div><div class="setting-desc">오전 8시 일일 이슈/할일 요약 발송</div></div><div class="sw" :class="{on:sw.dailySummary}" @click="sw.dailySummary=!sw.dailySummary"><div class="sw-knob"></div></div></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-header"><div class="card-title">✉ 이메일 연동</div></div>
+            <div class="card-body">
+              <div class="f-row"><label class="f-label">이메일 서버 (Exchange/Outlook)</label><input class="f-input" value="exchange.doosan.com" /></div>
+              <div class="f-row"><label class="f-label">계정 이메일</label><input class="f-input" value="pm.park@doosan.com" /></div>
+              <div class="f-row"><label class="f-label">동기화 주기</label><select class="f-input f-select"><option>실시간 (Push)</option><option>5분마다</option><option>15분마다</option></select></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--s-success-bg);border:1px solid var(--s-success-border);border-radius:8px;font-size:12.5px;font-family:&#39;Noto Sans KR&#39;,sans-serif"><span style="color:var(--s-success);font-weight:700">● 연결됨</span><span style="color:var(--text-2)">마지막 동기화: 방금 전</span><button class="tb-btn btn-ghost" style="padding:4px 10px;font-size:11.5px">재연결</button></div>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-header"><div class="card-title">🎨 화면 & 테마</div></div>
+            <div class="card-body">
+              <div class="setting-row"><div class="setting-info"><div class="setting-label">다크 모드</div><div class="setting-desc">현재: {{ isDark ? "다크 모드" : "라이트 모드" }}</div></div><div class="sw" :class="{on:isDark}" @click="toggleTheme"><div class="sw-knob"></div></div></div>
+              <div class="setting-row"><div class="setting-info"><div class="setting-label">언어</div></div><select class="f-input f-select" style="width:120px;padding:5px 10px"><option>한국어</option><option>English</option></select></div>
+              <div class="setting-row"><div class="setting-info"><div class="setting-label">날짜 형식</div></div><select class="f-input f-select" style="width:160px;padding:5px 10px"><option>YYYY-MM-DD</option><option>DD/MM/YYYY</option></select></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">🔗 시스템 연동</div></div>
+            <div class="card-body">
+              <div v-for="sys in integrations" :key="sys.name" class="setting-row">
+                <div class="setting-info"><div class="setting-label">{{ sys.icon }} {{ sys.name }}</div><div class="setting-desc">{{ sys.desc }}</div></div>
+                <span class="pill" :class="sys.connected?&#39;pl-ok&#39;:&#39;pl-gray&#39;">{{ sys.connected?"연결됨":"미연결" }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" v-if="modal" @click.self="modal=false">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title">이슈 / 할일 등록</div><div class="modal-close" @click="modal=false">✕</div></div>
+    <div class="modal-body">
+      <div class="f-row"><div style="font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:5px">유형</div>
+        <div class="type-toggle"><button class="type-btn" :class="{active:mtype===&#39;issue&#39;}" @click="mtype=&#39;issue&#39;">⚠ 이슈</button><button class="type-btn" :class="{active:mtype===&#39;todo&#39;}" @click="mtype=&#39;todo&#39;">✅ 할일</button></div>
+      </div>
+      <div class="f-row"><label class="f-label">제목 *</label><input class="f-input" v-model="mtitle" placeholder="제목을 입력하세요" /></div>
+      <div class="f-2">
+        <div class="f-row"><label class="f-label">프로젝트</label><select class="f-input" style="appearance:none"><option v-for="p in pnames" :key="p">{{ p }}</option></select></div>
+        <div class="f-row"><label class="f-label">우선순위</label><select class="f-input" style="appearance:none"><option>🔴 크리티컬</option><option>🟠 높음</option><option>🟡 보통</option><option>🟢 낮음</option></select></div>
+      </div>
+      <div class="f-2">
+        <div class="f-row"><label class="f-label">분야</label><select class="f-input" style="appearance:none"><option>설계</option><option>조달</option><option>시공</option><option>계약</option><option>기자재</option></select></div>
+        <div class="f-row"><label class="f-label">담당자</label><select class="f-input" style="appearance:none"><option>박성민</option><option>김민준</option><option>이수진</option><option>최현우</option></select></div>
+      </div>
+      <div class="f-row"><label class="f-label">마감일</label><input type="date" class="f-input" value="2026-06-15" /></div>
+      <div class="f-row"><label class="f-label">상세 내용</label><textarea class="f-input" rows="3" placeholder="상세 내용을 입력하세요..." style="resize:vertical;line-height:1.6"></textarea></div>
+      <div class="ai-note">🤖 <strong>AI 어시스트:</strong> 관련 이메일 3건에서 유사 이슈 감지. <a @click="toast(&#39;✅&#39;,&#39;연결 완료&#39;,&#39;관련 이슈 자동 연결 완료&#39;)">자동 연결하기</a></div>
+    </div>
+    <div class="modal-footer"><button class="tb-btn btn-ghost" @click="modal=false">취소</button><button class="tb-btn btn-primary" @click="saveModal">💾 저장 및 알림 발송</button></div>
+  </div>
+</div>
+
+<div class="toast-wrap">
+  <div class="toast" v-for="t in toasts" :key="t.id">
+    <div><div class="toast-title">{{ t.ico }} {{ t.title }}</div><div class="toast-body">{{ t.body }}</div></div>
+  </div>
+</div>
+
+</div>
+<script>
+const { createApp, ref, reactive, computed, onMounted } = Vue;
+createApp({
+  setup() {
+    const page = ref('dashboard');
+    const q = ref('');
+    const modal = ref(false);
+    const mtype = ref('issue');
+    const mtitle = ref('');
+    const itab = ref('all');
+    const selEmail = ref(null);
+    const toasts = ref([]);
+    const emailCnt = ref(12);
+    const isDark = ref(false);
+
+    function toggleTheme() {
+      isDark.value = !isDark.value;
+      document.documentElement.setAttribute('data-theme', isDark.value ? 'dark' : 'light');
+    }
+
+    const pageMap = {
+      dashboard:{ parent:'EPC AI', name:'통합 대시보드' },
+      email:    { parent:'AI 분석', name:'이메일 AI 분석' },
+      issues:   { parent:'AI 분석', name:'이슈 관리' },
+      todos:    { parent:'AI 분석', name:'할일 To-Do' },
+      kanban:   { parent:'프로젝트', name:'칸반 보드' },
+      projects: { parent:'프로젝트', name:'프로젝트 현황' },
+      timeline: { parent:'리포트', name:'활동 타임라인' },
+      report:   { parent:'리포트', name:'분석 리포트' },
+      settings: { parent:'설정', name:'시스템 설정' },
+    };
+    const pageParent = computed(() => pageMap[page.value]?.parent || '');
+    const pageName   = computed(() => pageMap[page.value]?.name || '');
+
+    const bars = [
+      { l:'설계', n:12, pct:85, color:'var(--c1)' },
+      { l:'조달', n:9,  pct:62, color:'var(--c2)' },
+      { l:'시공', n:8,  pct:55, color:'var(--c3)' },
+      { l:'계약', n:6,  pct:42, color:'var(--s-purple)' },
+      { l:'기자재', n:7, pct:95, color:'var(--c5)' },
+    ];
+    const tl = [
+      { time:'14:32', c:'red',    txt:'<strong>AI 감지:</strong> NGHI SON PJT 기자재 납기 리스크 분석 완료' },
+      { time:'13:15', c:'green',  txt:'<strong>이슈 해결:</strong> 김민준 — H2 설계 변경 승인 완료' },
+      { time:'11:08', c:'green',  txt:'<strong>할일 완료:</strong> 이수진 — 발주처 회의록 정리' },
+      { time:'09:44', c:'yellow', txt:'<strong>신규 이슈:</strong> Vendor 납기 지연 이메일 3건' },
+    ];
+    const allTl = [
+      ...tl,
+      { time:'어제 17:20', c:'blue',   txt:'<strong>AI 분석:</strong> 14건 이메일 자동 처리 완료' },
+      { time:'어제 15:11', c:'yellow', txt:'<strong>알림 발송:</strong> 최현우 — 시공 지연 D-1 경보' },
+      { time:'어제 10:00', c:'green',  txt:'<strong>주간 보고:</strong> AI 자동 요약 생성 완료' },
+    ];
+    const critIssues = [
+      { id:1, title:'기자재 납기 3주 지연 (Pump Set #3)', p:'critical', cat:'기자재', tc:'t-red',    due:'06/05', who:'김민준' },
+      { id:2, title:'H2 Reactor 설계 변경 미승인',        p:'critical', cat:'설계',   tc:'t-info',   due:'05/30', who:'이수진' },
+      { id:3, title:'발주처 변경 요청 미처리 (CR-047)',    p:'high',     cat:'계약',   tc:'t-yellow', due:'06/10', who:'최현우' },
+      { id:4, title:'시공 구간 C3 자재 부족 신고',         p:'high',     cat:'시공',   tc:'t-gray',   due:'06/03', who:'박성민' },
+    ];
+    const allIssues = [
+      { id:1, title:'기자재 납기 3주 지연 (Pump Set #3)', p:'critical', proj:'NGHI SON', cat:'기자재', tc:'t-red',    who:'김민준', due:'06/05', status:'조치중', sc:'pl-warn' },
+      { id:2, title:'H2 Reactor 설계 변경 미승인',        p:'critical', proj:'QAFAC',   cat:'설계',   tc:'t-info',   who:'이수진', due:'05/30', status:'미조치', sc:'pl-dn' },
+      { id:3, title:'CR-047 발주처 변경 미처리',           p:'high',     proj:'FEED PJT',cat:'계약',   tc:'t-yellow', who:'최현우', due:'06/10', status:'조치중', sc:'pl-warn' },
+      { id:4, title:'시공 C3 자재 부족',                   p:'high',     proj:'NGHI SON',cat:'시공',   tc:'t-gray',   who:'박성민', due:'06/03', status:'미조치', sc:'pl-dn' },
+      { id:5, title:'주간 보고 작성 지연',                 p:'medium',   proj:'QAFAC',   cat:'관리',   tc:'t-gray',   who:'김민준', due:'06/07', status:'완료',   sc:'pl-ok' },
+      { id:6, title:'Vendor 기술 검토 지연',               p:'medium',   proj:'FEED PJT',cat:'조달',   tc:'t-yellow', who:'이수진', due:'06/12', status:'조치중', sc:'pl-warn' },
+    ];
+    const emails = reactive([
+      { id:1, from:'John Smith (Vendor)', subj:'Re: Pump Set Delivery Delay Notice', t:'14:32', done:true, color:'var(--primary)',
+        tags:[{l:'🚨 이슈',c:'t-red'},{l:'기자재',c:'t-yellow'}],
+        issues:[{t:'기자재 납기 3주 지연',d:'Pump Set #3 납기 6/26→7/17 변경. LD 리스크 발생.'}],
+        todos:[{txt:'납기 변경 영향도 분석 및 발주처 보고',who:'김민준',done:false},{txt:'대체 조달 방안 검토',who:'박성민',done:false}]},
+      { id:2, from:'QAFAC PMT', subj:'설계 변경 승인 요청 — H2 Reactor Rev.3', t:'13:15', done:true, color:'var(--s-info)',
+        tags:[{l:'✅ 할일',c:'t-info'}],
+        issues:[{t:'H2 Reactor 설계 변경 미승인',d:'Rev.3 도면 검토 후 5/30까지 승인 필요.'}],
+        todos:[{txt:'H2 Reactor Rev.3 도면 검토',who:'이수진',done:false}]},
+      { id:3, from:'이수진 (내부)', subj:'시공 C3 구간 자재 부족 보고', t:'11:08', done:false, color:'var(--s-warning)', tags:[{l:'대기 중',c:'t-gray'}], issues:[], todos:[] },
+      { id:4, from:'Procurement Team', subj:'MR-2024-08 자재 납품 일정 확인', t:'09:44', done:false, color:'var(--s-success)', tags:[{l:'대기 중',c:'t-gray'}], issues:[], todos:[] },
+      { id:5, from:'발주처 PMT', subj:'Monthly Progress Meeting 일정 조율', t:'어제', done:true, color:'var(--navy)', tags:[{l:'✅ 할일',c:'t-info'}], issues:[], todos:[{txt:'월간 진도 회의 참석 (6/3 10:00)',who:'박성민',done:false}]},
+    ]);
+    const kanban = [
+      { id:'todo',  title:'할일',   color:'var(--text-3)',   cards:[{id:1,title:'발주서 #1234 검토',tag:'설계',tc:'t-info',due:'~06/03',who:'김민준',urgent:false},{id:2,title:'설계 변경 요청 검토',tag:'조달',tc:'t-yellow',due:'~06/05',who:'이수진',urgent:true}]},
+      { id:'prog',  title:'진행 중',color:'var(--s-info)',   cards:[{id:4,title:'한달 검정 진행',tag:'시공',tc:'t-gray',due:'~05/31',who:'최현우',urgent:false},{id:5,title:'자재 납품 확인',tag:'조달',tc:'t-yellow',due:'~06/01',who:'김민준',urgent:true}]},
+      { id:'delay', title:'지연',   color:'var(--primary)',  cards:[{id:7,title:'기자재 납기 대응',tag:'기자재',tc:'t-red',due:'~05/28',who:'박성민',urgent:true}]},
+      { id:'done',  title:'완료',   color:'var(--s-success)',cards:[{id:9,title:'주간 보고 작성',tag:'관리',tc:'t-gray',due:'05/24',who:'김민준',urgent:false},{id:10,title:'회의록 정리',tag:'관리',tc:'t-gray',due:'05/23',who:'이수진',urgent:false}]},
+    ];
+    const projs = [
+      { name:'NGHI SON PJT',  owner:'베트남 발전',    pm:'박성민', pct:68, pc:'var(--s-warning)', iss:8,  sched:'2주 지연', sc:'pl-warn', risk:4 },
+      { name:'QAFAC PJT',     owner:'Qatar 석유',     pm:'김민준', pct:45, pc:'var(--s-danger)',   iss:12, sched:'1개월 지연',sc:'pl-dn',  risk:5 },
+      { name:'FEED PJT',      owner:'Saudi Aramco',   pm:'이수진', pct:82, pc:'var(--s-success)',  iss:3,  sched:'정상',     sc:'pl-ok',  risk:2 },
+      { name:'GAS TURBINE',   owner:'한국중부발전',    pm:'최현우', pct:91, pc:'var(--s-success)',  iss:2,  sched:'정상',     sc:'pl-ok',  risk:1 },
+      { name:'OFFSHORE PJT',  owner:'말레이시아 MISC', pm:'박성민', pct:33, pc:'var(--s-danger)',   iss:17, sched:'3주 지연', sc:'pl-dn',  risk:5 },
+    ];
+    const pnames = projs.map(p => p.name);
+    const hiTodos = ref([
+      { txt:'납기 변경 영향도 분석 및 발주처 보고', proj:'NGHI SON', due:'05/30', done:false },
+      { txt:'H2 Reactor Rev.3 설계 변경 승인',     proj:'QAFAC',   due:'05/30', done:false },
+      { txt:'CR-047 발주처 변경 요청 처리',         proj:'FEED PJT',due:'06/01', done:false },
+      { txt:'월간 진도 보고서 작성 및 제출',         proj:'NGHI SON',due:'06/03', done:false },
+    ]);
+    const medTodos = ref([
+      { txt:'주간 업무 보고 양식 업데이트',   proj:'QAFAC',   due:'06/07', done:false },
+      { txt:'Vendor 기술 검토 의견서 작성',  proj:'FEED PJT',due:'06/10', done:false },
+      { txt:'시공 현장 안전 점검 결과 정리', proj:'OFFSHORE', due:'06/05', done:true  },
+      { txt:'자재 재고 현황 파악',           proj:'NGHI SON',due:'06/08', done:false },
+    ]);
+
+    // Report
+    const monthlyData = [
+      { month:'12월', total:98,  crit:30, high:38, med:30 },
+      { month:'1월',  total:112, crit:35, high:42, med:35 },
+      { month:'2월',  total:105, crit:28, high:40, med:37 },
+      { month:'3월',  total:128, crit:42, high:48, med:38 },
+      { month:'4월',  total:135, crit:45, high:50, med:40 },
+      { month:'5월',  total:147, crit:52, high:55, med:40 },
+    ];
+    const projIssueStats = [
+      { name:'OFFSHORE PJT', cnt:17, pct:80, color:'var(--s-danger)' },
+      { name:'QAFAC PJT',    cnt:12, pct:57, color:'var(--primary)' },
+      { name:'NGHI SON PJT', cnt:8,  pct:38, color:'var(--s-warning)' },
+      { name:'FEED PJT',     cnt:3,  pct:14, color:'var(--s-info)' },
+      { name:'GAS TURBINE',  cnt:2,  pct:9,  color:'var(--s-success)' },
+    ];
+    const donutData = [
+      { l:'설계',   pct:35, c:'var(--c1)' },
+      { l:'조달',   pct:25, c:'var(--c2)' },
+      { l:'시공',   pct:20, c:'var(--c3)' },
+      { l:'계약',   pct:12, c:'var(--s-purple)' },
+      { l:'기자재', pct:8,  c:'var(--c5)' },
+    ];
+    const insights = [
+      { icon:'⚠️', title:'납기 지연 리스크 집중', desc:'기자재 관련 이슈 전월 대비 42% 증가. OFFSHORE PJT 조달 프로세스 점검 필요.' },
+      { icon:'📈', title:'AI 처리 효율 최고치', desc:'AI 자동 처리율 95%로 이달 최고치. 수동 처리 시간 월 320시간 절감.' },
+      { icon:'🎯', title:'해결률 목표 초과 달성', desc:'이슈 해결률 89%로 목표치 85% 초과. FEED PJT와 GAS TURBINE 우수 성과.' },
+    ];
+
+    // Settings
+    const sw = reactive({ autoAnalysis:true, autoClassify:true, autoTodo:true, critNotif:true, dueSoon:true, teamsNotif:false, dailySummary:true });
+    const integrations = [
+      { name:'Microsoft Teams',  desc:'채널 알림 및 메시지 연동', connected:true,  icon:'💬' },
+      { name:'SharePoint',       desc:'문서 라이브러리 연동',      connected:true,  icon:'📁' },
+      { name:'SAP ERP',          desc:'프로젝트 데이터 동기화',    connected:false, icon:'🔧' },
+      { name:'Outlook Exchange', desc:'이메일 서버 연동',          connected:true,  icon:'📧' },
+      { name:'Power BI',         desc:'리포트 대시보드 연동',      connected:false, icon:'📊' },
+    ];
+
+    function go(p) { page.value = p; }
+    function saveModal() { modal.value = false; toast('✅','등록 완료','이슈 등록 완료. 담당자 알림 발송됩니다.'); }
+    function runAI() {
+      toast('🤖','AI 분석 시작','12건 이메일 분석 중...');
+      setTimeout(() => { emailCnt.value = 8; toast('✅','분석 완료','이슈 3건, 할일 7건 추출됨.'); }, 2000);
+    }
+    let tid = 0;
+    function toast(ico, title, body) {
+      const id = ++tid;
+      toasts.value.push({ id, ico, title, body });
+      setTimeout(() => { toasts.value = toasts.value.filter(t => t.id !== id); }, 4000);
+    }
+    onMounted(() => { setTimeout(() => toast('🤖','AI 분석 완료','오늘 이메일 12건 분석 완료. 이슈 3건, 할일 7건 추출됨.'), 800); });
+
+    return {
+      page, q, modal, mtype, mtitle, itab, selEmail, toasts, emailCnt, isDark,
+      pageParent, pageName, bars, tl, allTl, critIssues, allIssues,
+      emails, kanban, projs, pnames, hiTodos, medTodos,
+      monthlyData, projIssueStats, donutData, insights, sw, integrations,
+      go, saveModal, runAI, toast, toggleTheme,
+    };
+  }
+}).mount('#app');
+</script>
+</body>
+</html>
