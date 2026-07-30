@@ -1,1160 +1,890 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>두산에너빌리티 · EPC AI 사업관리</title>
+<title>EPIC — EPC Project Intelligence Center · Doosan Enerbility</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ═══════════════════════════════════════════════════════════
-   SNOW UI × DOOSAN ENERBILITY  —  Light / Dark Dual Theme
-   Primary  : #E8000D  (Doosan Red)
-   Navy     : #0A2463  (Doosan Navy)
-═══════════════════════════════════════════════════════════ */
-
-/* ── LIGHT ── */
-:root, [data-theme="light"] {
-  --bg:            #F4F6FA;
-  --surface:       #FFFFFF;
-  --surface-2:     #F0F2F8;
-  --surface-3:     #E8EBF4;
-  --sidebar-bg:    #FFFFFF;
-  --topbar-bg:     #FFFFFF;
-  --border:        #E4E7F0;
-  --border-strong: #CDD2E4;
-  --text-1:        #111827;
-  --text-2:        #4B5563;
-  --text-3:        #9CA3AF;
-  --text-4:        #D1D5DB;
-  --shadow-xs: 0 1px 2px rgba(16,24,40,.05);
-  --shadow-sm: 0 1px 3px rgba(16,24,40,.08),0 1px 2px rgba(16,24,40,.04);
-  --shadow-md: 0 4px 8px rgba(16,24,40,.08),0 2px 4px rgba(16,24,40,.04);
-  --shadow-lg: 0 12px 28px rgba(16,24,40,.10),0 4px 8px rgba(16,24,40,.05);
-  --toggle-bg: #E4E7F0;
-  --toggle-knob: #FFFFFF;
-
-  /* status */
-  --s-success: #12B76A; --s-success-bg: #ECFDF5; --s-success-border: #A7F3D0;
-  --s-warning: #F59E0B; --s-warning-bg: #FFFBEB; --s-warning-border: #FDE68A;
-  --s-danger:  #EF4444; --s-danger-bg:  #FEF2F2; --s-danger-border:  #FECACA;
-  --s-info:    #3B82F6; --s-info-bg:    #EFF6FF; --s-info-border:    #BFDBFE;
-  --s-purple:  #8B5CF6; --s-purple-bg:  #F5F3FF; --s-purple-border:  #DDD6FE;
-
-  /* doosan */
-  --primary:       #E8000D;
-  --primary-light: #FFF0F0;
-  --primary-mid:   #FFCDD0;
-  --primary-dark:  #B20009;
-  --navy:          #0A2463;
-  --navy-light:    #EEF2FC;
-  --navy-mid:      #C5D3F0;
-
-  /* chart colors */
-  --c1:#3B82F6; --c2:#F59E0B; --c3:#12B76A; --c4:#8B5CF6; --c5:#E8000D;
+/* ══════════════════════════════════════════════════════
+   EPIC  ·  EPC Project Intelligence Center
+   Doosan Enerbility PoC  ·  실데이터 기반 목업
+   Snow UI × Doosan Brand  ·  Light/Dark
+══════════════════════════════════════════════════════ */
+:root,[data-theme="light"]{
+  --bg:#F4F6FA;--sf:#FFF;--sf2:#F0F2F8;--sf3:#E8EBF4;
+  --sb:#0A1628;--sbt:rgba(255,255,255,.45);--sbh:rgba(255,255,255,.8);--sba:rgba(255,255,255,1);
+  --bd:#E4E7F0;--bds:#CDD2E4;
+  --t1:#111827;--t2:#4B5563;--t3:#9CA3AF;--t4:#D1D5DB;
+  --sh0:0 1px 2px rgba(16,24,40,.05);
+  --sh1:0 1px 3px rgba(16,24,40,.08),0 1px 2px rgba(16,24,40,.04);
+  --sh2:0 4px 8px rgba(16,24,40,.08),0 2px 4px rgba(16,24,40,.04);
+  --sh3:0 12px 28px rgba(16,24,40,.10),0 4px 8px rgba(16,24,40,.05);
+  --pr:#E8000D;--prl:rgba(232,0,13,.08);--prm:rgba(232,0,13,.18);--prd:#B20009;
+  --nv:#0A2463;--nvl:rgba(10,36,99,.08);--nvm:rgba(10,36,99,.18);
+  --ok:#12B76A;--okb:rgba(18,183,106,.1);--okbd:rgba(18,183,106,.25);
+  --wa:#F59E0B;--wab:rgba(245,158,11,.1);--wabd:rgba(245,158,11,.25);
+  --dn:#EF4444;--dnb:rgba(239,68,68,.1);--dnbd:rgba(239,68,68,.25);
+  --in:#3B82F6;--inb:rgba(59,130,246,.1);--inbd:rgba(59,130,246,.25);
 }
-
-/* ── DARK ── */
-[data-theme="dark"] {
-  --bg:            #0F1117;
-  --surface:       #1A1D27;
-  --surface-2:     #222535;
-  --surface-3:     #2A2E42;
-  --sidebar-bg:    #141720;
-  --topbar-bg:     #1A1D27;
-  --border:        #2C3150;
-  --border-strong: #3A4070;
-  --text-1:        #F0F2FF;
-  --text-2:        #9AA3CC;
-  --text-3:        #5A6490;
-  --text-4:        #3A4070;
-  --shadow-xs: 0 1px 2px rgba(0,0,0,.3);
-  --shadow-sm: 0 1px 3px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.2);
-  --shadow-md: 0 4px 12px rgba(0,0,0,.35),0 2px 4px rgba(0,0,0,.2);
-  --shadow-lg: 0 16px 40px rgba(0,0,0,.5),0 4px 8px rgba(0,0,0,.3);
-  --toggle-bg: #3A4070;
-  --toggle-knob: #F0F2FF;
-
-  --s-success: #10D48E; --s-success-bg: rgba(16,212,142,.12); --s-success-border: rgba(16,212,142,.25);
-  --s-warning: #FBB040; --s-warning-bg: rgba(251,176,64,.12);  --s-warning-border: rgba(251,176,64,.25);
-  --s-danger:  #FF5252; --s-danger-bg:  rgba(255,82,82,.12);   --s-danger-border:  rgba(255,82,82,.25);
-  --s-info:    #60A5FA; --s-info-bg:    rgba(96,165,250,.12);  --s-info-border:    rgba(96,165,250,.25);
-  --s-purple:  #A78BFA; --s-purple-bg:  rgba(167,139,250,.12); --s-purple-border:  rgba(167,139,250,.25);
-
-  --primary:       #FF2D35;
-  --primary-light: rgba(255,45,53,.12);
-  --primary-mid:   rgba(255,45,53,.25);
-  --primary-dark:  #CC0009;
-  --navy:          #6B8FD6;
-  --navy-light:    rgba(107,143,214,.12);
-  --navy-mid:      rgba(107,143,214,.25);
-
-  --c1:#60A5FA; --c2:#FBB040; --c3:#10D48E; --c4:#A78BFA; --c5:#FF5252;
+[data-theme="dark"]{
+  --bg:#0F1117;--sf:#1A1D27;--sf2:#222535;--sf3:#2A2E42;
+  --sb:#080D18;--sbt:rgba(255,255,255,.3);--sbh:rgba(255,255,255,.65);--sba:rgba(255,255,255,.95);
+  --bd:#2C3150;--bds:#3A4070;
+  --t1:#F0F2FF;--t2:#9AA3CC;--t3:#5A6490;--t4:#3A4070;
+  --sh0:0 1px 2px rgba(0,0,0,.3);--sh1:0 1px 3px rgba(0,0,0,.35);--sh2:0 4px 12px rgba(0,0,0,.4);--sh3:0 16px 40px rgba(0,0,0,.5);
+  --pr:#FF2D35;--prl:rgba(255,45,53,.12);--prm:rgba(255,45,53,.25);--prd:#CC0009;
+  --nv:#6B8FD6;--nvl:rgba(107,143,214,.12);--nvm:rgba(107,143,214,.25);
+  --ok:#10D48E;--okb:rgba(16,212,142,.12);--okbd:rgba(16,212,142,.25);
+  --wa:#FBB040;--wab:rgba(251,176,64,.12);--wabd:rgba(251,176,64,.25);
+  --dn:#FF5252;--dnb:rgba(255,82,82,.12);--dnbd:rgba(255,82,82,.25);
+  --in:#60A5FA;--inb:rgba(96,165,250,.12);--inbd:rgba(96,165,250,.25);
 }
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;transition:background-color .2s,border-color .2s,color .15s}
+html,body{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;background:var(--bg);color:var(--t1);height:100vh;overflow:hidden;font-size:13px;-webkit-font-smoothing:antialiased}
+#app{display:flex;height:100vh;overflow:hidden}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--bds);border-radius:4px}
 
-/* ── TRANSITION ── */
-*, *::before, *::after {
-  margin:0; padding:0; box-sizing:border-box;
-  transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s;
-}
+/* ── SIDEBAR ── */
+.sb{width:220px;min-width:220px;height:100vh;background:var(--sb);display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}
+.sb-logo{height:58px;padding:0 16px;display:flex;align-items:center;gap:9px;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0}
+.sb-mark{width:33px;height:33px;background:var(--pr);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 10px rgba(232,0,13,.4)}
+.sb-mark svg{width:17px;height:17px}
+.sb-nm{font-size:14px;font-weight:800;color:#fff;line-height:1.15;letter-spacing:-.2px}
+.sb-nm span{font-size:9px;font-weight:400;color:rgba(255,255,255,.35);display:block;letter-spacing:.4px;margin-top:1px}
+.sb-sec{padding:13px 10px 2px}
+.sb-sec-l{font-size:9px;font-weight:700;color:rgba(255,255,255,.28);letter-spacing:1.2px;text-transform:uppercase;padding:0 6px;margin-bottom:1px}
+.si{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:7px;cursor:pointer;font-size:12.5px;font-weight:500;color:var(--sbt);margin-bottom:1px;font-family:'Noto Sans KR',sans-serif;transition:all .12s}
+.si:hover{background:rgba(255,255,255,.06);color:var(--sbh)}
+.si.on{background:rgba(232,0,13,.18);color:var(--sba);font-weight:700}
+.si-ic{font-size:13px;width:16px;text-align:center;flex-shrink:0;opacity:.55}
+.si.on .si-ic{opacity:1}
+.si-bdg{margin-left:auto;font-size:10px;font-weight:800;padding:1px 6px;border-radius:20px;background:var(--dn);color:#fff;min-width:19px;text-align:center}
+.si-bdg.b{background:var(--in)}.si-bdg.y{background:var(--wa);color:#000}
+.sb-div{height:1px;background:rgba(255,255,255,.06);margin:6px 16px}
 
-html, body {
-  font-family: 'Plus Jakarta Sans','Noto Sans KR',sans-serif;
-  background: var(--bg);
-  color: var(--text-1);
-  height:100vh; overflow:hidden;
-  font-size:14px;
-  -webkit-font-smoothing:antialiased;
-}
-#app { display:flex; height:100vh; overflow:hidden; }
+/* role switcher */
+.rs{padding:8px 10px 10px;border-top:1px solid rgba(255,255,255,.06)}
+.rs-l{font-size:9px;font-weight:700;color:rgba(255,255,255,.28);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;padding:0 6px}
+.rb{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:500;color:var(--sbt);transition:all .12s;font-family:'Noto Sans KR',sans-serif}
+.rb:hover{background:rgba(255,255,255,.06);color:var(--sbh)}
+.rb.on{background:rgba(232,0,13,.2);color:#fff;font-weight:700}
+.rb-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
 
-::-webkit-scrollbar { width:5px; height:5px; }
-::-webkit-scrollbar-track { background:transparent; }
-::-webkit-scrollbar-thumb { background:var(--border-strong); border-radius:10px; }
+.sb-ft{padding:10px 12px;border-top:1px solid rgba(255,255,255,.06);margin-top:auto}
+.sb-usr{display:flex;align-items:center;gap:8px;padding:6px;border-radius:7px;cursor:pointer}
+.sb-usr:hover{background:rgba(255,255,255,.06)}
+.sb-av{width:30px;height:30px;border-radius:50%;background:var(--pr);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0}
+.sb-un{font-size:12px;font-weight:700;color:rgba(255,255,255,.8)}
+.sb-ut{font-size:10px;color:rgba(255,255,255,.35)}
+.live-c{display:inline-flex;align-items:center;gap:4px;background:var(--okb);border:1px solid var(--okbd);color:var(--ok);font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;margin-left:auto}
+.ld{width:5px;height:5px;background:var(--ok);border-radius:50%;animation:lp 1.5s infinite}
+@keyframes lp{0%,100%{opacity:1}50%{opacity:.3}}
 
-/* ═══ SIDEBAR ═══ */
-.sidebar {
-  width:240px; min-width:240px; height:100vh;
-  background:var(--sidebar-bg);
-  border-right:1px solid var(--border);
-  display:flex; flex-direction:column;
-  overflow-y:auto; overflow-x:hidden; z-index:30;
-}
-.sb-logo {
-  height:60px; padding:0 18px;
-  display:flex; align-items:center; gap:10px;
-  border-bottom:1px solid var(--border); flex-shrink:0;
-}
-.sb-logo-mark {
-  width:36px; height:36px; border-radius:8px;
-  background:var(--primary);
-  display:flex; align-items:center; justify-content:center;
-  flex-shrink:0; box-shadow:0 2px 8px rgba(232,0,13,.3);
-}
-.sb-logo-mark svg { width:20px; height:20px; }
-.sb-logo-name { font-size:13px; font-weight:800; color:var(--text-1); line-height:1.2; }
-.sb-logo-sub  { font-size:10.5px; color:var(--text-3); margin-top:1px; font-family:'Noto Sans KR',sans-serif; }
+/* ── TOPBAR ── */
+.topbar{height:58px;background:var(--sf);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 22px;gap:10px;flex-shrink:0;box-shadow:var(--sh0)}
+.tbb{flex:1;display:flex;align-items:center;gap:5px}
+.tbb-p{font-size:12px;color:var(--t3)}.tbb-s{color:var(--t4)}.tbb-c{font-size:14px;font-weight:800;color:var(--t1)}
+.ts{display:flex;align-items:center;gap:7px;background:var(--sf2);border:1.5px solid var(--bd);border-radius:9px;padding:6px 12px;width:220px}
+.ts:focus-within{border-color:var(--pr);box-shadow:0 0 0 3px var(--prl)}
+.ts input{background:none;border:none;outline:none;font-family:'Noto Sans KR',sans-serif;font-size:12px;color:var(--t1);width:100%}
+.ts input::placeholder{color:var(--t3)}
+.rb-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:20px;font-size:11.5px;font-weight:700;border:1.5px solid}
+.rp-m{background:var(--inb);color:var(--in);border-color:var(--inbd)}
+.rp-l{background:var(--wab);color:var(--wa);border-color:var(--wabd)}
+.rp-e{background:var(--prl);color:var(--pr);border-color:var(--prm)}
+.tgl{width:40px;height:21px;background:var(--bds);border-radius:11px;cursor:pointer;position:relative;flex-shrink:0;transition:background .25s}
+[data-theme="dark"] .tgl{background:var(--nv)}
+.tgl-k{width:16px;height:16px;background:#fff;border-radius:50%;position:absolute;top:2.5px;left:2.5px;transition:transform .25s;box-shadow:0 1px 3px rgba(0,0,0,.2);font-size:9px;display:flex;align-items:center;justify-content:center}
+[data-theme="dark"] .tgl-k{transform:translateX(19px)}
+.tbtn{display:flex;align-items:center;gap:5px;padding:6px 13px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:none;font-family:'Noto Sans KR',sans-serif;white-space:nowrap;transition:all .12s}
+.bg{background:var(--sf);border:1.5px solid var(--bd);color:var(--t2)}.bg:hover{border-color:var(--bds);color:var(--t1)}
+.bp{background:var(--pr);color:#fff;box-shadow:0 1px 4px rgba(232,0,13,.3)}.bp:hover{background:var(--prd);transform:translateY(-1px)}
+.ibtn{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;color:var(--t2);background:var(--sf);border:1.5px solid var(--bd);position:relative}
+.ibtn:hover{background:var(--sf2)}.npip{position:absolute;top:5px;right:5px;width:6px;height:6px;background:var(--pr);border-radius:50%;border:1.5px solid var(--sf)}
 
-.sb-section { padding:16px 10px 4px; }
-.sb-section-label { font-size:10px; font-weight:700; color:var(--text-3); letter-spacing:1px; text-transform:uppercase; padding:0 8px; margin-bottom:2px; }
+/* ── LAYOUT ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.page{flex:1;overflow-y:auto;padding:20px}
+.pe{animation:fu .18s ease}
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-.sb-item {
-  display:flex; align-items:center; gap:8px;
-  padding:8px 8px; border-radius:7px; cursor:pointer;
-  font-size:13px; font-weight:500; color:var(--text-2);
-  margin-bottom:1px; font-family:'Noto Sans KR',sans-serif;
-  transition:all .15s;
-}
-.sb-item:hover { background:var(--surface-2); color:var(--text-1); }
-.sb-item.active { background:var(--primary-light); color:var(--primary); font-weight:700; }
-.sb-icon { font-size:15px; color:var(--text-3); flex-shrink:0; width:18px; text-align:center; }
-.sb-item.active .sb-icon { color:var(--primary); }
-.sb-item:hover .sb-icon { color:var(--text-2); }
-.sb-badge {
-  margin-left:auto; font-size:10.5px; font-weight:700;
-  padding:1px 7px; border-radius:20px; min-width:22px; text-align:center;
-  background:var(--s-danger-bg); color:var(--s-danger);
-}
-.sb-badge.blue   { background:var(--s-info-bg);    color:var(--s-info); }
-.sb-badge.green  { background:var(--s-success-bg); color:var(--s-success); }
-.sb-divider { height:1px; background:var(--border); margin:8px 18px; }
-.sb-footer { margin-top:auto; padding:12px 14px; border-top:1px solid var(--border); }
-.sb-user {
-  display:flex; align-items:center; gap:9px;
-  padding:7px 6px; border-radius:8px; cursor:pointer;
-}
-.sb-user:hover { background:var(--surface-2); }
-.sb-avatar {
-  width:32px; height:32px; border-radius:50%;
-  background:var(--primary);
-  display:flex; align-items:center; justify-content:center;
-  font-size:13px; font-weight:800; color:#fff; flex-shrink:0;
-}
-.sb-user-name { font-size:13px; font-weight:700; color:var(--text-1); }
-.sb-user-role { font-size:10.5px; color:var(--text-3); font-family:'Noto Sans KR',sans-serif; }
-.live-chip {
-  display:inline-flex; align-items:center; gap:4px;
-  background:var(--s-success-bg); border:1px solid var(--s-success-border);
-  color:var(--s-success); font-size:9.5px; font-weight:700;
-  padding:2px 7px; border-radius:20px; margin-left:auto;
-}
-.live-dot { width:5px; height:5px; background:var(--s-success); border-radius:50%; animation:livepulse 1.5s infinite; }
-@keyframes livepulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+/* ── CARD ── */
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--sh1);overflow:hidden}
+.ch{padding:12px 18px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+.ch-l{display:flex;align-items:center;gap:7px}
+.ct{font-size:13.5px;font-weight:800;color:var(--t1)}
+.cs{font-size:11px;color:var(--t3);margin-top:1px;font-family:'Noto Sans KR',sans-serif}
+.ca{font-size:11.5px;font-weight:700;color:var(--pr);cursor:pointer}.ca:hover{color:var(--prd)}
+.cb{padding:14px 18px}
+.sdot{width:7px;height:7px;border-radius:50%}
+.sdr{background:var(--pr);box-shadow:0 0 0 3px var(--prl)}
+.sdg{background:var(--ok);box-shadow:0 0 0 3px var(--okb)}
+.sdb{background:var(--in);box-shadow:0 0 0 3px var(--inb)}
+.sdy{background:var(--wa);box-shadow:0 0 0 3px var(--wab)}
 
-/* ═══ TOPBAR ═══ */
-.topbar {
-  height:60px; background:var(--topbar-bg);
-  border-bottom:1px solid var(--border);
-  display:flex; align-items:center; padding:0 24px; gap:10px;
-  flex-shrink:0; box-shadow:var(--shadow-xs);
-}
-.tb-breadcrumb { flex:1; display:flex; align-items:center; gap:6px; }
-.tb-bc-parent { font-size:13px; color:var(--text-3); }
-.tb-bc-sep    { color:var(--text-4); }
-.tb-bc-cur    { font-size:14px; font-weight:800; color:var(--text-1); }
-.tb-search {
-  display:flex; align-items:center; gap:7px;
-  background:var(--surface-2); border:1.5px solid var(--border);
-  border-radius:9px; padding:7px 13px; width:240px;
-  transition:border-color .15s, box-shadow .15s;
-}
-.tb-search:focus-within { border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-light); background:var(--surface); }
-.tb-search-ico { font-size:13px; color:var(--text-3); flex-shrink:0; }
-.tb-search input { background:none; border:none; outline:none; font-family:'Noto Sans KR',sans-serif; font-size:12.5px; color:var(--text-1); width:100%; }
-.tb-search input::placeholder { color:var(--text-3); }
+/* ── PAGE HEADER ── */
+.ph{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.ph-t{font-size:20px;font-weight:800;color:var(--t1);line-height:1}
+.ph-t em{color:var(--pr);font-style:normal}
+.ph-s{font-size:12px;color:var(--t3);margin-top:3px;font-family:'Noto Sans KR',sans-serif}
+.ph-a{display:flex;gap:7px}
 
-/* Theme toggle */
-.theme-toggle {
-  width:46px; height:24px;
-  background:var(--toggle-bg);
-  border-radius:12px; cursor:pointer;
-  position:relative; flex-shrink:0;
-  transition:background .25s;
-  border:1px solid var(--border-strong);
-}
-[data-theme="dark"] .theme-toggle { background:var(--navy); border-color:var(--navy-mid); }
-.theme-toggle-knob {
-  width:18px; height:18px;
-  background:var(--toggle-knob);
-  border-radius:50%;
-  position:absolute; top:2px; left:2px;
-  transition:transform .25s, box-shadow .25s;
-  box-shadow:0 1px 3px rgba(0,0,0,.2);
-  display:flex; align-items:center; justify-content:center;
-  font-size:10px;
-}
-[data-theme="dark"] .theme-toggle-knob { transform:translateX(22px); }
-.theme-toggle-icons {
-  position:absolute; inset:0;
-  display:flex; align-items:center; justify-content:space-between;
-  padding:0 5px; font-size:9px; pointer-events:none;
-}
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.g32{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin-bottom:14px}
+.g53{display:grid;grid-template-columns:5fr 3fr;gap:14px;margin-bottom:14px}
+.mb14{margin-bottom:14px}
 
-.tb-btn {
-  display:flex; align-items:center; gap:5px;
-  padding:7px 14px; border-radius:8px;
-  font-size:12.5px; font-weight:600;
-  cursor:pointer; border:none;
-  font-family:'Noto Sans KR',sans-serif;
-  white-space:nowrap; transition:all .15s;
-}
-.btn-ghost {
-  background:var(--surface);
-  border:1.5px solid var(--border);
-  color:var(--text-2);
-}
-.btn-ghost:hover { border-color:var(--border-strong); color:var(--text-1); background:var(--surface-2); }
-.btn-primary {
-  background:var(--primary); color:#fff;
-  box-shadow:0 1px 4px rgba(232,0,13,.3);
-}
-.btn-primary:hover { background:var(--primary-dark); transform:translateY(-1px); box-shadow:0 4px 14px rgba(232,0,13,.35); }
-.tb-icon-btn {
-  width:36px; height:36px; border-radius:8px;
-  display:flex; align-items:center; justify-content:center;
-  cursor:pointer; font-size:16px; color:var(--text-2);
-  background:var(--surface); border:1.5px solid var(--border);
-  transition:all .15s; position:relative;
-}
-.tb-icon-btn:hover { background:var(--surface-2); color:var(--text-1); }
-.notif-pip {
-  position:absolute; top:6px; right:6px;
-  width:7px; height:7px;
-  background:var(--primary); border-radius:50%;
-  border:2px solid var(--surface);
-}
+/* ── KPI ── */
+.kc{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;box-shadow:var(--sh1);transition:box-shadow .2s,transform .2s}
+.kc:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
+.kc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.kci{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.ir{background:var(--prl)}.iy{background:var(--wab)}.ib{background:var(--inb)}.ig{background:var(--okb)}.ip{background:rgba(139,92,246,.1)}
+.kct{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:20px;display:flex;align-items:center;gap:2px}
+.tb{background:var(--dnb);color:var(--dn)}.tg{background:var(--okb);color:var(--ok)}.tf{background:var(--sf2);color:var(--t3)}
+.kv{font-size:28px;font-weight:800;color:var(--t1);letter-spacing:-1px;line-height:1;margin-bottom:2px}
+.kv span{font-size:14px;font-weight:600;letter-spacing:0}
+.kl{font-size:11.5px;color:var(--t3);font-family:'Noto Sans KR',sans-serif}
+.ksp{height:22px;margin-top:8px}
+.ksp svg path{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-/* ═══ LAYOUT ═══ */
-.main { flex:1; display:flex; flex-direction:column; overflow:hidden; min-width:0; }
-.page-area { flex:1; overflow-y:auto; padding:22px; }
+/* ── TAG ── */
+.tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap;font-family:'Noto Sans KR',sans-serif}
+.tr{background:var(--prl);color:var(--prd)}.tb2{background:var(--nvl);color:var(--nv)}.ty{background:var(--wab);color:#92400E}
+[data-theme="dark"] .ty{color:var(--wa)}
+.tg2{background:var(--okb);color:#065F46}[data-theme="dark"] .tg2{color:var(--ok)}
+.tgr{background:var(--sf2);color:var(--t2)}.ti{background:var(--inb);color:#1E40AF}[data-theme="dark"] .ti{color:var(--in)}
+.tp{background:rgba(139,92,246,.1);color:#5B21B6}[data-theme="dark"] .tp{color:#A78BFA}
 
-.page-enter { animation:fadeUp .2s ease; }
-@keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+/* HITL badge */
+.hitl{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:4px;font-size:10.5px;font-weight:800;letter-spacing:.3px}
+.h-new{background:var(--inb);color:var(--in);border:1px solid var(--inbd)}
+.h-app{background:var(--okb);color:var(--ok);border:1px solid var(--okbd)}
+.h-mod{background:var(--wab);color:var(--wa);border:1px solid var(--wabd)}
+.h-rej{background:var(--dnb);color:var(--dn);border:1px solid var(--dnbd)}
 
-/* ═══ CARD ═══ */
-.card {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:14px;
-  box-shadow:var(--shadow-sm);
-  overflow:hidden;
-}
-.card-header {
-  padding:15px 20px; border-bottom:1px solid var(--border);
-  display:flex; align-items:center; justify-content:space-between;
-}
-.card-header-left { display:flex; align-items:center; gap:8px; }
-.card-title    { font-size:14px; font-weight:800; color:var(--text-1); }
-.card-subtitle { font-size:11.5px; color:var(--text-3); margin-top:1px; font-family:'Noto Sans KR',sans-serif; }
-.card-action   { font-size:12px; font-weight:700; color:var(--primary); cursor:pointer; }
-.card-action:hover { color:var(--primary-dark); }
-.card-body { padding:16px 20px; }
+/* ── PILL STATUS ── */
+.pill{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;font-family:'Noto Sans KR',sans-serif}
+.pdn{background:var(--dnb);color:var(--dn)}.pwa{background:var(--wab);color:var(--wa)}.pok{background:var(--okb);color:var(--ok)}.pin{background:var(--inb);color:var(--in)}.pgr{background:var(--sf2);color:var(--t2)}.ppr{background:var(--prl);color:var(--pr)}
 
-.status-dot { width:8px; height:8px; border-radius:50%; }
-.dot-red    { background:var(--primary); box-shadow:0 0 0 3px var(--primary-light); }
-.dot-green  { background:var(--s-success); box-shadow:0 0 0 3px var(--s-success-bg); }
-.dot-blue   { background:var(--s-info);    box-shadow:0 0 0 3px var(--s-info-bg); }
-.dot-yellow { background:var(--s-warning); box-shadow:0 0 0 3px var(--s-warning-bg); }
+/* ── ALERT ── */
+.alert{display:flex;align-items:center;gap:10px;background:var(--dnb);border:1px solid var(--dnbd);border-radius:9px;padding:10px 14px;margin-bottom:16px;font-size:12.5px;font-family:'Noto Sans KR',sans-serif}
+.alert-ico{width:28px;height:28px;border-radius:7px;background:var(--pr);display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;flex-shrink:0}
+.alert strong{color:var(--dn);font-weight:700}
+.alert-a{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--pr);cursor:pointer;white-space:nowrap}
 
-/* ═══ PAGE HEADER ═══ */
-.ph { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:18px; }
-.ph-title { font-size:22px; font-weight:800; color:var(--text-1); line-height:1; }
-.ph-title em { color:var(--primary); font-style:normal; }
-.ph-sub { font-size:12.5px; color:var(--text-3); margin-top:4px; font-family:'Noto Sans KR',sans-serif; }
-.ph-actions { display:flex; gap:7px; }
+/* ── ISSUE ROW (flat, no left-border) ── */
+.ir2{display:flex;align-items:center;gap:10px;background:var(--sf);border:1px solid var(--bd);border-radius:9px;padding:10px 13px;margin-bottom:5px;cursor:pointer;transition:background .12s}
+.ir2:hover{background:var(--sf2)}
+.ir2-pico{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.ic-crit{background:var(--prl)}.ic-high{background:var(--wab)}.ic-med{background:var(--inb)}.ic-low{background:var(--okb)}
+.ir2-body{flex:1;min-width:0}
+.ir2-t{font-size:12.5px;font-weight:700;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px;font-family:'Noto Sans KR',sans-serif}
+.ir2-m{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ir2-foot{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.mav{width:20px;height:20px;border-radius:50%;background:var(--nv);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff}
+.ir2-date{font-size:11px;color:var(--t3);white-space:nowrap}
 
-/* ═══ ALERT ═══ */
-.alert-banner {
-  display:flex; align-items:center; gap:10px;
-  background:var(--s-danger-bg); border:1px solid var(--s-danger-border);
-  border-left:3px solid var(--primary);
-  border-radius:10px; padding:11px 15px; margin-bottom:18px;
-  font-size:13px; font-family:'Noto Sans KR',sans-serif;
-}
-.alert-banner strong { color:var(--s-danger); font-weight:700; }
-.alert-link { margin-left:auto; font-size:12px; font-weight:700; color:var(--primary); cursor:pointer; white-space:nowrap; }
-.alert-link:hover { color:var(--primary-dark); }
+/* AI 추출 근거 원문 */
+.ai-quote{background:var(--sf2);border-radius:6px;padding:7px 10px;font-size:11.5px;color:var(--t2);line-height:1.5;font-family:'Noto Sans KR',sans-serif;margin-top:6px;position:relative}
+.ai-quote::before{content:'"';position:absolute;top:-4px;left:8px;font-size:20px;color:var(--pr);opacity:.4;line-height:1}
 
-/* ═══ KPI GRID ═══ */
-.kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:18px; }
-.kpi-card {
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:14px; padding:18px 20px;
-  box-shadow:var(--shadow-sm);
-  transition:box-shadow .2s, transform .2s; cursor:default;
-}
-.kpi-card:hover { box-shadow:var(--shadow-md); transform:translateY(-2px); }
-.kpi-card-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
-.kpi-icon { width:40px; height:40px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:19px; }
-.ic-red    { background:var(--primary-light); }
-.ic-yellow { background:var(--s-warning-bg); }
-.ic-blue   { background:var(--s-info-bg); }
-.ic-green  { background:var(--s-success-bg); }
-.kpi-trend {
-  font-size:11px; font-weight:700;
-  display:flex; align-items:center; gap:2px;
-  padding:3px 8px; border-radius:20px;
-}
-.trend-bad  { background:var(--s-danger-bg);  color:var(--s-danger); }
-.trend-good { background:var(--s-success-bg); color:var(--s-success); }
-.trend-flat { background:var(--surface-2);    color:var(--text-3); }
-.kpi-value { font-size:32px; font-weight:800; color:var(--text-1); line-height:1; margin-bottom:3px; letter-spacing:-1px; }
-.kpi-value span { font-size:16px; font-weight:600; letter-spacing:0; }
-.kpi-label { font-size:12px; color:var(--text-3); font-family:'Noto Sans KR',sans-serif; }
-.kpi-spark { height:28px; margin-top:10px; }
-.kpi-spark svg path { fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+/* ── TODO ROW (checkbox style) ── */
+.td2{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);margin-bottom:5px;cursor:pointer;transition:background .12s}
+.td2:hover{background:var(--sf2)}
+.td2.done{background:var(--sf2)}
+.td2-chk{width:18px;height:18px;border-radius:5px;border:2px solid var(--bds);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .12s;background:var(--sf)}
+.td2:not(.done):hover .td2-chk{border-color:var(--pr)}
+.td2.done .td2-chk{background:var(--ok);border-color:var(--ok)}
+.td2-ck{font-size:11px;color:#fff;display:none}
+.td2.done .td2-ck{display:block}
+.td2-body{flex:1;min-width:0}
+.td2-t{font-size:12.5px;font-weight:500;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Noto Sans KR',sans-serif}
+.td2-t.done{text-decoration:line-through;color:var(--t3);font-weight:400}
+.td2-m{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:2px}
+.td2-due{font-size:11px;color:var(--t3)}.td2-due.late{color:var(--dn);font-weight:700}
+.td2-src{font-size:10.5px;font-weight:700;color:var(--pr);cursor:pointer;flex-shrink:0}.td2-src:hover{color:var(--prd)}
 
-/* ═══ GRID ═══ */
-.g2  { display:grid; grid-template-columns:1fr 1fr;   gap:14px; margin-bottom:14px; }
-.g3  { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:14px; }
-.g32 { display:grid; grid-template-columns:3fr 2fr;   gap:14px; margin-bottom:14px; }
-.g21 { display:grid; grid-template-columns:2fr 1fr;   gap:14px; margin-bottom:14px; }
-.g41 { display:grid; grid-template-columns:4fr 1fr;   gap:14px; margin-bottom:14px; }
+/* ── HITL REVIEW PANEL ── */
+.hitl-panel{background:var(--sf);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--sh1);overflow:hidden;margin-bottom:12px}
+.hp-head{display:flex;align-items:center;gap:7px;padding:11px 15px;background:linear-gradient(135deg,var(--prl) 0%,var(--sf) 70%);border-bottom:1px solid rgba(232,0,13,.15)}
+.hp-badge{background:var(--pr);color:#fff;font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:20px;letter-spacing:.3px}
+.hp-title{font-size:13px;font-weight:800;color:var(--t1)}
+.hp-sub{margin-left:auto;font-size:10.5px;color:var(--t3)}
+.hp-body{padding:13px 15px}
+.hp-fl{font-size:9.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.hp-fv{font-size:12.5px;color:var(--t1);margin-bottom:10px;font-family:'Noto Sans KR',sans-serif;line-height:1.5}
 
-/* ═══ ISSUE ROW ═══ */
-.issue-row {
-  display:flex; align-items:center; gap:11px;
-  padding:11px 0; border-bottom:1px solid var(--border); cursor:pointer;
-}
-.issue-row:last-child { border-bottom:none; }
-.issue-row:hover { background:var(--surface-2); margin:0 -20px; padding:11px 20px; border-radius:7px; }
-.i-bar { width:3px; height:34px; border-radius:2px; flex-shrink:0; }
-.p-critical { background:var(--primary); }
-.p-high     { background:var(--s-warning); }
-.p-medium   { background:var(--s-info); }
-.p-low      { background:var(--s-success); }
-.i-body { flex:1; min-width:0; }
-.i-title { font-size:13px; font-weight:600; color:var(--text-1); margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-family:'Noto Sans KR',sans-serif; }
-.i-meta  { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
-.i-who   { font-size:12px; color:var(--text-3); flex-shrink:0; display:flex; align-items:center; gap:4px; }
-.mini-avatar {
-  width:22px; height:22px; border-radius:50%;
-  background:var(--navy); display:flex; align-items:center; justify-content:center;
-  font-size:9px; font-weight:800; color:#fff;
-}
-[data-theme="dark"] .mini-avatar { background:var(--navy); }
+/* 이슈 추출 결과 (no left border) */
+.ex-iss{background:var(--dnb);border:1px solid var(--dnbd);border-radius:8px;overflow:hidden;margin-bottom:7px}
+.ex-iss-h{display:flex;align-items:center;gap:6px;padding:6px 10px;background:rgba(239,68,68,.06);border-bottom:1px solid var(--dnbd)}
+.ex-iss-bdg{width:18px;height:18px;border-radius:4px;background:var(--pr);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ex-iss-t{font-size:12px;font-weight:700;color:var(--dn);font-family:'Noto Sans KR',sans-serif}
+.ex-iss-b{padding:8px 10px}
+.ex-iss-d{font-size:11px;color:var(--t2);line-height:1.5;font-family:'Noto Sans KR',sans-serif}
 
-/* ═══ TAG / BADGE ═══ */
-.tag {
-  display:inline-flex; align-items:center;
-  padding:2px 9px; border-radius:20px;
-  font-size:11px; font-weight:600; white-space:nowrap;
-  font-family:'Noto Sans KR',sans-serif;
-}
-.t-red    { background:var(--primary-light);   color:var(--primary-dark); }
-.t-blue   { background:var(--navy-light);       color:var(--navy); }
-.t-yellow { background:var(--s-warning-bg);     color:#92400E; }
-.t-green  { background:var(--s-success-bg);     color:#065F46; }
-.t-gray   { background:var(--surface-2);        color:var(--text-2); }
-.t-info   { background:var(--s-info-bg);        color:#1E40AF; }
-.t-purple { background:var(--s-purple-bg);      color:#5B21B6; }
-[data-theme="dark"] .t-yellow { color:#FBB040; }
-[data-theme="dark"] .t-green  { color:var(--s-success); }
-[data-theme="dark"] .t-info   { color:var(--s-info); }
-[data-theme="dark"] .t-purple { color:var(--s-purple); }
+/* 할일 추출 */
+.ex-td{display:flex;align-items:center;gap:7px;padding:7px 9px;background:var(--sf2);border-radius:7px;margin-bottom:4px;cursor:pointer}
+.ex-td:hover{background:var(--inb)}
+.ex-td-txt{font-size:12px;color:var(--t1);flex:1;font-family:'Noto Sans KR',sans-serif}
+.ex-td-txt.done{text-decoration:line-through;color:var(--t3)}
+.ex-td-who{font-size:10.5px;font-weight:700;color:var(--pr);flex-shrink:0}
 
-.pill {
-  display:inline-flex; align-items:center; gap:3px;
-  padding:3px 10px; border-radius:20px;
-  font-size:11.5px; font-weight:600;
-  font-family:'Noto Sans KR',sans-serif;
-}
-.pl-dn   { background:var(--s-danger-bg);  color:var(--s-danger); }
-.pl-warn { background:var(--s-warning-bg); color:var(--s-warning); }
-[data-theme="dark"] .pl-warn { color:var(--s-warning); }
-.pl-ok   { background:var(--s-success-bg); color:var(--s-success); }
-.pl-info { background:var(--s-info-bg);    color:var(--s-info); }
-.pl-gray { background:var(--surface-2);    color:var(--text-2); }
+.ai-note{background:var(--nvl);border:1px solid var(--nvm);border-radius:7px;padding:7px 10px;font-size:11.5px;color:var(--t2);line-height:1.5;font-family:'Noto Sans KR',sans-serif;margin-top:6px}
+.ai-note strong{color:var(--nv)}
+[data-theme="dark"] .ai-note strong{color:var(--nv)}
+.ai-note a{color:var(--pr);cursor:pointer;font-weight:700}
 
-/* ═══ EMAIL ROW ═══ */
-.email-row {
-  display:flex; gap:10px; padding:11px 0;
-  border-bottom:1px solid var(--border); cursor:pointer;
-}
-.email-row:last-child { border-bottom:none; }
-.email-row:hover,.email-row.sel { background:var(--surface-2); margin:0 -20px; padding:11px 20px; border-radius:7px; }
-.email-row.sel { background:var(--primary-light); }
-.e-bar  { width:3px; border-radius:2px; flex-shrink:0; align-self:stretch; }
-.e-body { flex:1; min-width:0; }
-.e-from { font-size:13px; font-weight:700; color:var(--text-1); margin-bottom:2px; }
-.e-subj { font-size:12px; color:var(--text-2); margin-bottom:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-family:'Noto Sans KR',sans-serif; }
-.e-tags { display:flex; gap:4px; flex-wrap:wrap; }
-.e-time { font-size:11px; color:var(--text-3); flex-shrink:0; white-space:nowrap; }
+/* HITL 버튼 */
+.hitl-btns{display:flex;gap:6px;margin-top:10px}
+.hitl-btn{flex:1;padding:7px 0;text-align:center;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;font-family:'Noto Sans KR',sans-serif;border:none;transition:all .12s}
+.hb-app{background:var(--ok);color:#fff}.hb-app:hover{background:#0EA862}
+.hb-mod{background:var(--wab);color:var(--wa);border:1px solid var(--wabd)}.hb-mod:hover{background:var(--wa);color:#fff}
+.hb-rej{background:var(--dnb);color:var(--dn);border:1px solid var(--dnbd)}.hb-rej:hover{background:var(--dn);color:#fff}
 
-/* ═══ BAR CHART ═══ */
-.bar-chart { display:flex; align-items:flex-end; gap:8px; height:110px; padding-top:8px; }
-.bc-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; }
-.bc-bar { width:100%; border-radius:5px 5px 0 0; min-height:4px; cursor:pointer; transition:opacity .15s; }
-.bc-bar:hover { opacity:.75; }
-.bc-lbl { font-size:10.5px; color:var(--text-3); font-family:'Noto Sans KR',sans-serif; }
-.bc-val { font-size:11.5px; font-weight:700; color:var(--text-2); }
+/* ── EMAIL ROW ── */
+.er{display:flex;gap:9px;padding:10px 0;border-bottom:1px solid var(--bd);cursor:pointer;transition:background .1s}
+.er:last-child{border-bottom:none}
+.er:hover,.er.sel{background:var(--sf2);margin:0 -18px;padding:10px 18px;border-radius:7px}
+.er.sel{background:var(--prl)}
+.e-bar{width:3px;border-radius:2px;flex-shrink:0;align-self:stretch}
+.e-b{flex:1;min-width:0}
+.e-from{font-size:12.5px;font-weight:700;color:var(--t1);margin-bottom:1px}
+.e-subj{font-size:11.5px;color:var(--t2);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Noto Sans KR',sans-serif}
+.e-tags{display:flex;gap:3px;flex-wrap:wrap}
+.e-time{font-size:10.5px;color:var(--t3);flex-shrink:0;white-space:nowrap}
 
-/* ═══ MINI LINE CHART (SVG sparkline) ═══ */
-.mini-chart { height:60px; width:100%; }
+/* ── TABLE ── */
+.dt{width:100%;border-collapse:collapse}
+.dt th{text-align:left;font-size:10.5px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;padding:9px 13px;background:var(--sf2);border-bottom:1px solid var(--bd);white-space:nowrap}
+.dt td{padding:10px 13px;border-bottom:1px solid var(--bd);font-size:12.5px;color:var(--t2);font-family:'Noto Sans KR',sans-serif}
+.dt tr:hover td{background:var(--sf2);color:var(--t1)}
+.dt tr:last-child td{border-bottom:none}
+.tdb{color:var(--t1)!important;font-weight:700}
 
-/* ═══ TIMELINE ═══ */
-.tl-item { display:flex; gap:11px; padding-bottom:14px; position:relative; }
-.tl-item:not(:last-child)::before { content:''; position:absolute; left:8px; top:18px; bottom:0; width:1px; background:var(--border); }
-.tl-dot { width:18px; height:18px; border-radius:50%; border:2px solid; flex-shrink:0; z-index:1; background:var(--surface); margin-top:1px; display:flex; align-items:center; justify-content:center; }
-.tl-dot.red    { border-color:var(--primary); }
-.tl-dot.green  { border-color:var(--s-success); }
-.tl-dot.blue   { border-color:var(--s-info); }
-.tl-dot.yellow { border-color:var(--s-warning); }
-.tl-inner { width:6px; height:6px; border-radius:50%; }
-.tl-dot.red    .tl-inner { background:var(--primary); }
-.tl-dot.green  .tl-inner { background:var(--s-success); }
-.tl-dot.blue   .tl-inner { background:var(--s-info); }
-.tl-dot.yellow .tl-inner { background:var(--s-warning); }
-.tl-body { flex:1; }
-.tl-time { font-size:11px; color:var(--text-3); margin-bottom:2px; }
-.tl-text { font-size:13px; color:var(--text-2); line-height:1.5; font-family:'Noto Sans KR',sans-serif; }
-.tl-text strong { color:var(--text-1); }
+/* ── TAB BAR ── */
+.tabs{display:flex;border-bottom:1px solid var(--bd);margin-bottom:14px;gap:2px}
+.tab{padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--t3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;font-family:'Noto Sans KR',sans-serif;transition:all .12s}
+.tab:hover{color:var(--t1)}.tab.on{color:var(--pr);border-bottom-color:var(--pr)}
 
-/* ═══ TABS ═══ */
-.tab-bar { display:flex; border-bottom:1px solid var(--border); margin-bottom:14px; gap:2px; }
-.tab {
-  padding:8px 14px; font-size:13px; font-weight:600;
-  color:var(--text-3); cursor:pointer;
-  border-bottom:2px solid transparent; margin-bottom:-1px;
-  font-family:'Noto Sans KR',sans-serif; transition:all .15s;
-}
-.tab:hover { color:var(--text-1); }
-.tab.active { color:var(--primary); border-bottom-color:var(--primary); }
+/* ── PROGRESS ── */
+.prg{height:5px;background:var(--sf2);border-radius:10px;overflow:hidden}
+.prg-f{height:100%;border-radius:10px;transition:width .5s ease}
 
-/* ═══ TABLE ═══ */
-.dt { width:100%; border-collapse:collapse; }
-.dt th {
-  text-align:left; font-size:11px; font-weight:700; color:var(--text-3);
-  text-transform:uppercase; letter-spacing:.6px;
-  padding:9px 14px; background:var(--surface-2);
-  border-bottom:1px solid var(--border); white-space:nowrap;
-}
-.dt td {
-  padding:11px 14px; border-bottom:1px solid var(--border);
-  font-size:12.5px; color:var(--text-2); font-family:'Noto Sans KR',sans-serif;
-}
-.dt tr:hover td { background:var(--surface-2); color:var(--text-1); }
-.dt tr:last-child td { border-bottom:none; }
-.td-bold { color:var(--text-1) !important; font-weight:700; }
+/* ── SECTION GROUP ── */
+.sg{background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.sg-h{padding:10px 14px;background:var(--sf2);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+.sg-ht{font-size:12px;font-weight:700;color:var(--t2);display:flex;align-items:center;gap:6px}
+.sg-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sg-cnt{font-size:10.5px;font-weight:700;color:var(--t3);background:var(--sf);border:1px solid var(--bd);padding:1px 7px;border-radius:20px}
+.sg-a{font-size:11.5px;font-weight:700;color:var(--pr);cursor:pointer}
+.sg-b{padding:4px 8px 8px}
+.sg-b .ir2{border:none;border-bottom:1px solid var(--bd);border-radius:0;background:transparent;margin-bottom:0;padding:10px 6px}
+.sg-b .ir2:last-child{border-bottom:none}
+.sg-b .ir2:hover{background:var(--sf2);border-radius:6px}
+.sg-b .td2{border:none;border-bottom:1px solid var(--bd);border-radius:0;background:transparent;margin-bottom:0;padding:9px 6px}
+.sg-b .td2:last-child{border-bottom:none}
+.sg-b .td2:hover{background:var(--sf2);border-radius:6px}
 
-/* ═══ PROGRESS ═══ */
-.prg { height:6px; background:var(--surface-2); border-radius:10px; overflow:hidden; }
-.prg-fill { height:100%; border-radius:10px; transition:width .5s ease; }
+/* ── EXEC PROJECT CARD ── */
+.pjt-card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px;box-shadow:var(--sh0);transition:all .15s;cursor:pointer}
+.pjt-card:hover{box-shadow:var(--sh2);transform:translateY(-1px)}
+.pjt-nm{font-size:13px;font-weight:800;color:var(--t1)}
+.pjt-cl{font-size:11px;color:var(--t3);font-family:'Noto Sans KR',sans-serif;margin-top:1px}
+.pjt-iss{background:var(--dnb);border-radius:6px;padding:6px 8px;margin-top:8px;font-size:11px;color:var(--dn);font-family:'Noto Sans KR',sans-serif;line-height:1.5}
+.pjt-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.pjt-kpi-i{text-align:center;padding:5px;background:var(--sf2);border-radius:7px}
+.pjt-kpi-n{font-size:16px;font-weight:800;line-height:1}
+.pjt-kpi-l{font-size:9px;color:var(--t3);font-family:'Noto Sans KR',sans-serif;margin-top:1px}
 
-/* ═══ KANBAN ═══ */
-.kanban { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-.kb-col {
-  background:var(--surface-2); border:1px solid var(--border);
-  border-radius:12px; padding:10px;
-}
-.kb-col-h { display:flex; align-items:center; justify-content:space-between; margin-bottom:9px; padding:0 2px; }
-.kb-col-title { font-size:12px; font-weight:700; color:var(--text-2); display:flex; align-items:center; gap:5px; }
-.kb-cdot { width:8px; height:8px; border-radius:50%; }
-.kb-count { font-size:10.5px; font-weight:700; background:var(--surface); border:1px solid var(--border); padding:1px 7px; border-radius:20px; color:var(--text-3); }
-.kb-card {
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:9px; padding:11px; margin-bottom:7px;
-  cursor:pointer; box-shadow:var(--shadow-xs); transition:box-shadow .15s, transform .15s;
-}
-.kb-card:hover { box-shadow:var(--shadow-md); transform:translateY(-1px); }
-.kb-card-title { font-size:12.5px; font-weight:600; color:var(--text-1); margin-bottom:7px; line-height:1.4; font-family:'Noto Sans KR',sans-serif; }
-.kb-foot { display:flex; align-items:center; justify-content:space-between; }
-.kb-date { font-size:10.5px; color:var(--text-3); }
-.kb-add { width:100%; padding:7px; text-align:center; font-size:12px; color:var(--text-3); border:1.5px dashed var(--border-strong); border-radius:8px; cursor:pointer; transition:all .15s; }
-.kb-add:hover { border-color:var(--primary); color:var(--primary); }
+/* ── TEAM RATE ROW ── */
+.trr{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.trr:last-child{border-bottom:none}
+.trr-nm{font-size:12.5px;font-weight:600;color:var(--t1);width:90px;flex-shrink:0;font-family:'Noto Sans KR',sans-serif}
+.trr-prg{flex:1;display:flex;align-items:center;gap:7px}
+.trr-pct{font-size:12px;font-weight:800;width:34px;text-align:right;flex-shrink:0}
 
-/* ═══ AI PANEL ═══ */
-.ai-panel { background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow-sm); overflow:hidden; margin-bottom:12px; }
-.ai-panel-head {
-  display:flex; align-items:center; gap:8px; padding:11px 15px;
-  background:linear-gradient(135deg, var(--primary-light) 0%, var(--surface) 70%);
-  border-bottom:1px solid var(--primary-mid);
-}
-[data-theme="dark"] .ai-panel-head { background:linear-gradient(135deg, var(--primary-light) 0%, var(--surface) 70%); }
-.ai-badge { background:var(--primary); color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:20px; }
-.ai-panel-title { font-size:13px; font-weight:800; color:var(--text-1); }
-.ai-panel-sub   { margin-left:auto; font-size:11px; color:var(--text-3); }
-.ai-panel-body  { padding:13px 15px; }
-.ai-fl { font-size:10.5px; font-weight:700; color:var(--text-3); text-transform:uppercase; letter-spacing:.5px; margin-bottom:3px; }
-.ai-fv { font-size:13px; color:var(--text-1); margin-bottom:10px; font-family:'Noto Sans KR',sans-serif; }
-.ai-issue-card {
-  background:var(--s-danger-bg); border:1px solid var(--s-danger-border);
-  border-left:3px solid var(--primary); border-radius:7px; padding:9px 11px; margin-bottom:7px;
-}
-.ai-issue-title { font-size:12.5px; font-weight:700; color:var(--s-danger); margin-bottom:3px; font-family:'Noto Sans KR',sans-serif; }
-.ai-issue-desc  { font-size:11.5px; color:var(--text-2); line-height:1.5; font-family:'Noto Sans KR',sans-serif; }
-.ai-todo-row {
-  display:flex; align-items:center; gap:7px;
-  padding:7px 9px; background:var(--surface-2);
-  border-radius:7px; margin-bottom:4px; cursor:pointer;
-}
-.ai-todo-row:hover { background:var(--navy-light); }
-.ai-todo-text { font-size:12.5px; color:var(--text-1); flex:1; font-family:'Noto Sans KR',sans-serif; }
-.ai-todo-text.done { text-decoration:line-through; color:var(--text-3); }
-.ai-todo-who { font-size:11px; font-weight:700; color:var(--primary); flex-shrink:0; }
-.ai-note {
-  background:var(--navy-light); border:1px solid var(--navy-mid); border-radius:7px;
-  padding:8px 11px; font-size:11.5px; color:var(--text-2); line-height:1.5;
-  font-family:'Noto Sans KR',sans-serif; margin-top:6px;
-}
-.ai-note strong { color:var(--navy); }
-[data-theme="dark"] .ai-note strong { color:var(--navy); }
-.ai-note a { color:var(--primary); cursor:pointer; font-weight:700; }
+/* ── KANBAN ── */
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kbc{background:var(--sf2);border:1px solid var(--bd);border-radius:11px;padding:10px}
+.kbc-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.kbc-t{font-size:11.5px;font-weight:700;color:var(--t2);display:flex;align-items:center;gap:5px}
+.kbc-dt{width:7px;height:7px;border-radius:50%}
+.kbc-n{font-size:10px;font-weight:700;background:var(--sf);border:1px solid var(--bd);padding:1px 6px;border-radius:20px;color:var(--t3)}
+.kbc-c{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:10px;margin-bottom:6px;cursor:pointer;box-shadow:var(--sh0);transition:all .12s}
+.kbc-c:hover{box-shadow:var(--sh2);transform:translateY(-1px)}
+.kbc-ct{font-size:12px;font-weight:600;color:var(--t1);margin-bottom:6px;line-height:1.4;font-family:'Noto Sans KR',sans-serif}
+.kbc-ft{display:flex;align-items:center;justify-content:space-between}
+.kbc-dt2{font-size:10px;color:var(--t3)}
+.kbc-add{width:100%;padding:7px;text-align:center;font-size:12px;color:var(--t3);border:1.5px dashed var(--bds);border-radius:8px;cursor:pointer;transition:all .12s}
+.kbc-add:hover{border-color:var(--pr);color:var(--pr)}
 
-/* ═══ TODO ═══ */
-.todo-row { display:flex; align-items:flex-start; gap:9px; padding:10px 0; border-bottom:1px solid var(--border); cursor:pointer; }
-.todo-row:last-child { border-bottom:none; }
-.todo-row:hover { background:var(--surface-2); margin:0 -20px; padding:10px 20px; border-radius:7px; }
-.todo-chk   { font-size:15px; flex-shrink:0; margin-top:1px; }
-.todo-title { font-size:13px; font-weight:600; color:var(--text-1); line-height:1.4; font-family:'Noto Sans KR',sans-serif; }
-.todo-title.done { text-decoration:line-through; color:var(--text-3); }
-.todo-meta { display:flex; gap:8px; margin-top:4px; align-items:center; }
-.todo-due  { font-size:11.5px; color:var(--text-3); }
+/* ── MODAL ── */
+.mov{position:fixed;inset:0;background:rgba(17,24,39,.5);backdrop-filter:blur(4px);z-index:200;display:flex;align-items:center;justify-content:center;animation:fadeIn .2s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--sf);border:1px solid var(--bd);border-radius:16px;width:500px;max-height:82vh;overflow-y:auto;box-shadow:var(--sh3);animation:su .2s ease}
+@keyframes su{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.mh{padding:16px 20px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+.mt{font-size:14px;font-weight:800;color:var(--t1)}
+.mcl{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;color:var(--t3);background:var(--sf2);border:1px solid var(--bd)}
+.mcl:hover{color:var(--t1)}
+.mb{padding:16px 20px}
+.mf{padding:12px 20px;border-top:1px solid var(--bd);display:flex;justify-content:flex-end;gap:7px;background:var(--sf2);border-radius:0 0 16px 16px}
+.fi{width:100%;background:var(--sf2);border:1.5px solid var(--bd);border-radius:8px;padding:8px 11px;font-family:'Noto Sans KR',sans-serif;font-size:12.5px;color:var(--t1);outline:none;transition:border-color .12s}
+.fi:focus{border-color:var(--pr);box-shadow:0 0 0 3px var(--prl)}
+.fl{font-size:11.5px;font-weight:700;color:var(--t2);margin-bottom:4px;display:block;font-family:'Noto Sans KR',sans-serif}
+.fr{margin-bottom:11px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ttype{display:flex;background:var(--sf2);border:1px solid var(--bd);border-radius:8px;padding:3px;gap:2px}
+.ttp{flex:1;padding:5px 0;text-align:center;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;color:var(--t2);border:none;background:none;font-family:'Noto Sans KR',sans-serif;transition:all .12s}
+.ttp.on{background:var(--sf);box-shadow:var(--sh1);color:var(--pr);border:1px solid var(--bd)}
 
-/* ═══ SECTION DIVIDER ═══ */
-.section-title {
-  font-size:13px; font-weight:800; color:var(--text-1);
-  margin-bottom:10px; margin-top:6px;
-  display:flex; align-items:center; gap:7px;
-  font-family:'Noto Sans KR',sans-serif;
-}
-.section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+/* ── TIMELINE ── */
+.tl-item{display:flex;gap:10px;padding-bottom:12px;position:relative}
+.tl-item:not(:last-child)::before{content:'';position:absolute;left:8px;top:16px;bottom:0;width:1px;background:var(--bd)}
+.tl-dot{width:17px;height:17px;border-radius:50%;border:2px solid;flex-shrink:0;z-index:1;background:var(--sf);margin-top:1px;display:flex;align-items:center;justify-content:center}
+.tl-dot.r{border-color:var(--pr)}.tl-dot.g{border-color:var(--ok)}.tl-dot.b{border-color:var(--in)}.tl-dot.y{border-color:var(--wa)}
+.tl-in{width:6px;height:6px;border-radius:50%}
+.tl-dot.r .tl-in{background:var(--pr)}.tl-dot.g .tl-in{background:var(--ok)}.tl-dot.b .tl-in{background:var(--in)}.tl-dot.y .tl-in{background:var(--wa)}
+.tl-tm{font-size:10.5px;color:var(--t3);margin-bottom:1px}.tl-tx{font-size:12.5px;color:var(--t2);line-height:1.5;font-family:'Noto Sans KR',sans-serif}.tl-tx strong{color:var(--t1)}
 
-/* ═══ STAT ROW ═══ */
-.stat-row { display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border); font-size:12.5px; }
-.stat-row:last-child { border-bottom:none; }
-.stat-label { color:var(--text-2); display:flex; align-items:center; gap:6px; font-family:'Noto Sans KR',sans-serif; }
-.stat-value { font-weight:700; color:var(--text-1); }
-.stat-bar-wrap { display:flex; align-items:center; gap:8px; width:140px; }
+/* ── TOAST (top border) ── */
+.tw{position:fixed;bottom:16px;right:16px;z-index:300;display:flex;flex-direction:column;gap:6px}
+.toast{background:var(--sf);border:1px solid var(--bd);border-top:3px solid var(--pr);border-radius:10px;padding:10px 13px;max-width:270px;box-shadow:var(--sh3);display:flex;gap:8px;align-items:flex-start;animation:ti .22s ease}
+@keyframes ti{from{transform:translateX(32px);opacity:0}to{transform:none;opacity:1}}
+.tt{font-size:12px;font-weight:800;margin-bottom:2px;color:var(--t1)}
+.tb_{font-size:11px;color:var(--t2);line-height:1.4;font-family:'Noto Sans KR',sans-serif}
 
-/* ═══ SETTINGS ═══ */
-.setting-group { margin-bottom:20px; }
-.setting-group-title { font-size:13px; font-weight:800; color:var(--text-1); padding-bottom:10px; border-bottom:1px solid var(--border); margin-bottom:12px; }
-.setting-row { display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--border); }
-.setting-row:last-child { border-bottom:none; }
-.setting-info {}
-.setting-label { font-size:13.5px; font-weight:600; color:var(--text-1); font-family:'Noto Sans KR',sans-serif; }
-.setting-desc  { font-size:12px; color:var(--text-3); margin-top:2px; font-family:'Noto Sans KR',sans-serif; }
+/* bar chart */
+.bc{display:flex;align-items:flex-end;gap:8px;height:90px;padding-top:6px}
+.bc-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bc-bar{width:100%;border-radius:4px 4px 0 0;min-height:4px;cursor:pointer;transition:opacity .12s}.bc-bar:hover{opacity:.75}
+.bc-lbl{font-size:10px;color:var(--t3);font-family:'Noto Sans KR',sans-serif}.bc-val{font-size:11px;font-weight:700;color:var(--t2)}
 
-/* Toggle switch */
-.sw { width:44px; height:24px; background:var(--border-strong); border-radius:12px; cursor:pointer; position:relative; transition:background .2s; flex-shrink:0; }
-.sw.on { background:var(--primary); }
-.sw-knob { width:18px; height:18px; background:#fff; border-radius:50%; position:absolute; top:3px; left:3px; transition:transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.2); }
-.sw.on .sw-knob { transform:translateX(20px); }
+/* donut */
+.dnt-w{display:flex;align-items:center;gap:14px;padding:4px 0}
+.dl{display:flex;flex-direction:column;gap:5px}
+.dlr{display:flex;align-items:center;gap:5px;font-size:11.5px;font-family:'Noto Sans KR',sans-serif}
+.dld{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.dll{color:var(--t2);flex:1}.dlv{color:var(--t1);font-weight:700}
 
-.f-input {
-  width:100%; background:var(--surface-2); border:1.5px solid var(--border);
-  border-radius:9px; padding:8px 12px; font-family:'Noto Sans KR',sans-serif;
-  font-size:13px; color:var(--text-1); outline:none;
-  transition:border-color .15s, box-shadow .15s;
-}
-.f-input:focus { border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-light); }
-.f-label { font-size:12px; font-weight:700; color:var(--text-2); margin-bottom:5px; display:block; font-family:'Noto Sans KR',sans-serif; }
-.f-row { margin-bottom:12px; }
-.f-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-.f-select { appearance:none; cursor:pointer; }
+/* issues page detail panel */
+.iss-detail{background:var(--sf);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--sh1);overflow:hidden}
+.id-head{padding:13px 16px;border-bottom:1px solid var(--bd);background:var(--sf2)}
+.id-title{font-size:14px;font-weight:800;color:var(--t1);line-height:1.4;font-family:'Noto Sans KR',sans-serif;margin-bottom:6px}
+.id-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin-bottom:0}
+.id-f label{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.4px;display:block;margin-bottom:2px}
+.id-f span{color:var(--t1);font-weight:600;font-family:'Noto Sans KR',sans-serif}
+.id-body{padding:13px 16px}
 
-/* ═══ REPORT WIDGETS ═══ */
-.report-kpi { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:14px; }
-.rk {
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:12px; padding:16px 18px; box-shadow:var(--shadow-sm);
-}
-.rk-val   { font-size:28px; font-weight:800; color:var(--text-1); letter-spacing:-1px; }
-.rk-label { font-size:11.5px; color:var(--text-3); margin-top:3px; font-family:'Noto Sans KR',sans-serif; }
-.rk-change { font-size:11px; font-weight:700; margin-top:6px; }
-.rc-good { color:var(--s-success); } .rc-bad { color:var(--s-danger); }
-
-/* stacked bar for report */
-.sbar { height:12px; border-radius:6px; overflow:hidden; display:flex; margin-top:4px; }
-.sbar-seg { height:100%; }
-
-/* donut placeholder */
-.donut-wrap { display:flex; align-items:center; gap:16px; padding:8px 0; }
-.donut-svg { flex-shrink:0; }
-.donut-legend { display:flex; flex-direction:column; gap:6px; }
-.dl-row { display:flex; align-items:center; gap:6px; font-size:12px; font-family:'Noto Sans KR',sans-serif; }
-.dl-dot { width:10px; height:10px; border-radius:3px; flex-shrink:0; }
-.dl-label { color:var(--text-2); flex:1; }
-.dl-val   { color:var(--text-1); font-weight:700; }
-
-/* ═══ MODAL ═══ */
-.modal-overlay { position:fixed; inset:0; background:rgba(17,24,39,.5); backdrop-filter:blur(4px); z-index:200; display:flex; align-items:center; justify-content:center; animation:fadeIn .2s ease; }
-@keyframes fadeIn { from{opacity:0} to{opacity:1} }
-.modal { background:var(--surface); border:1px solid var(--border); border-radius:18px; width:520px; max-height:84vh; overflow-y:auto; box-shadow:var(--shadow-lg); animation:slideUp .2s ease; }
-@keyframes slideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
-.modal-header { padding:18px 22px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
-.modal-title  { font-size:15px; font-weight:800; color:var(--text-1); }
-.modal-close  { width:26px; height:26px; border-radius:6px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:14px; color:var(--text-3); background:var(--surface-2); border:1px solid var(--border); }
-.modal-close:hover { color:var(--text-1); }
-.modal-body   { padding:18px 22px; }
-.modal-footer { padding:14px 22px; border-top:1px solid var(--border); display:flex; justify-content:flex-end; gap:8px; background:var(--surface-2); border-radius:0 0 18px 18px; }
-.type-toggle { display:flex; background:var(--surface-2); border:1px solid var(--border); border-radius:9px; padding:3px; gap:2px; }
-.type-btn { flex:1; padding:6px 0; text-align:center; border-radius:7px; font-size:12.5px; font-weight:700; cursor:pointer; color:var(--text-2); font-family:'Noto Sans KR',sans-serif; border:none; background:none; }
-.type-btn.active { background:var(--surface); box-shadow:var(--shadow-sm); color:var(--primary); border:1px solid var(--border); }
-
-/* ═══ TOAST ═══ */
-.toast-wrap { position:fixed; bottom:18px; right:18px; z-index:300; display:flex; flex-direction:column; gap:6px; }
-.toast { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--primary); border-radius:12px; padding:11px 15px; max-width:290px; box-shadow:var(--shadow-lg); display:flex; gap:9px; align-items:flex-start; animation:toastIn .25s ease; }
-@keyframes toastIn { from{transform:translateX(36px);opacity:0} to{transform:none;opacity:1} }
-.toast-title { font-size:12.5px; font-weight:800; margin-bottom:2px; color:var(--text-1); }
-.toast-body  { font-size:11.5px; color:var(--text-2); line-height:1.4; font-family:'Noto Sans KR',sans-serif; }
+/* REQ check */
+.req-row{display:flex;align-items:flex-start;gap:8px;padding:9px 0;border-bottom:1px solid var(--bd);font-size:12px}
+.req-row:last-child{border-bottom:none}
+.req-id{font-size:10.5px;font-weight:800;color:var(--in);width:64px;flex-shrink:0;font-family:'Plus Jakarta Sans',sans-serif}
+.req-txt{flex:1;color:var(--t1);font-family:'Noto Sans KR',sans-serif;line-height:1.5}
+.req-note{font-size:11px;color:var(--t3);margin-top:2px}
+.req-st{flex-shrink:0}
 </style>
 </head>
 <body>
 <div id="app">
 
-<!-- ═══ SIDEBAR ═══ -->
-<aside class="sidebar">
+<!-- ══ SIDEBAR ══ -->
+<aside class="sb">
   <div class="sb-logo">
-    <div class="sb-logo-mark">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" fill="white" opacity=".9"/></svg>
-    </div>
-    <div>
-      <div class="sb-logo-name">Doosan Enerbility</div>
-      <div class="sb-logo-sub">EPC AI 사업관리</div>
+    <div class="sb-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="white" opacity=".9"/></svg></div>
+    <div><div class="sb-nm">EPIC<span>EPC Project Intelligence Center</span></div></div>
+  </div>
+
+  <div class="sb-sec">
+    <div class="sb-sec-l">Overview</div>
+    <div class="si" :class="{on:pg==='dash'}" @click="go('dash')">
+      <span class="si-ic">⊞</span>통합 대시보드
+      <div class="live-c"><div class="ld"></div>LIVE</div>
     </div>
   </div>
 
-  <div class="sb-section">
-    <div class="sb-section-label">Overview</div>
-    <div class="sb-item" :class="{active:page==='dashboard'}" @click="go('dashboard')">
-      <span class="sb-icon">⊞</span> 통합 대시보드
-      <span class="live-chip"><span class="live-dot"></span>LIVE</span>
-    </div>
+  <div class="sb-sec">
+    <div class="sb-sec-l">AI 분석</div>
+    <div class="si" :class="{on:pg==='email'}" @click="go('email')"><span class="si-ic">✉</span>이메일 AI 분석<span class="si-bdg">{{ emailCnt }}</span></div>
+    <div class="si" :class="{on:pg==='hitl'}" @click="go('hitl')"><span class="si-ic">👁</span>HITL 검토<span class="si-bdg y">{{ hitlCnt }}</span></div>
   </div>
 
-  <div class="sb-section">
-    <div class="sb-section-label">AI 분석</div>
-    <div class="sb-item" :class="{active:page==='email'}" @click="go('email')">
-      <span class="sb-icon">✉</span> 이메일 AI 분석
-      <span class="sb-badge">{{ emailCnt }}</span>
-    </div>
-    <div class="sb-item" :class="{active:page==='issues'}" @click="go('issues')">
-      <span class="sb-icon">◈</span> 이슈 관리
-      <span class="sb-badge">42</span>
-    </div>
-    <div class="sb-item" :class="{active:page==='todos'}" @click="go('todos')">
-      <span class="sb-icon">✓</span> 할일 To-Do
-      <span class="sb-badge blue">18</span>
-    </div>
+  <div class="sb-sec">
+    <div class="sb-sec-l">업무 관리</div>
+    <div class="si" :class="{on:pg==='issues'}" @click="go('issues')"><span class="si-ic">⚠</span>이슈 목록<span class="si-bdg">{{ issues.filter(i=>i.status!=='완료').length }}</span></div>
+    <div class="si" :class="{on:pg==='todos'}" @click="go('todos')"><span class="si-ic">✓</span>할일 To-Do<span class="si-bdg b">{{ todos.filter(t=>!t.done).length }}</span></div>
+    <div class="si" :class="{on:pg==='kanban'}" @click="go('kanban')"><span class="si-ic">⊟</span>칸반 보드</div>
   </div>
 
-  <div class="sb-section">
-    <div class="sb-section-label">프로젝트</div>
-    <div class="sb-item" :class="{active:page==='kanban'}" @click="go('kanban')">
-      <span class="sb-icon">⊟</span> 칸반 보드
-    </div>
-    <div class="sb-item" :class="{active:page==='projects'}" @click="go('projects')">
-      <span class="sb-icon">◉</span> 프로젝트 현황
-    </div>
-    <div class="sb-item" :class="{active:page==='timeline'}" @click="go('timeline')">
-      <span class="sb-icon">≡</span> 활동 타임라인
-    </div>
+  <div class="sb-sec">
+    <div class="sb-sec-l">프로젝트</div>
+    <div class="si" :class="{on:pg==='projects'}" @click="go('projects')"><span class="si-ic">◉</span>프로젝트 현황</div>
   </div>
 
-  <div class="sb-divider"></div>
+  <div class="sb-div"></div>
 
-  <div class="sb-section" style="padding-top:4px">
-    <div class="sb-section-label">리포트 & 설정</div>
-    <div class="sb-item" :class="{active:page==='report'}" @click="go('report')">
-      <span class="sb-icon">↗</span> 분석 리포트
-    </div>
-    <div class="sb-item" :class="{active:page==='settings'}" @click="go('settings')">
-      <span class="sb-icon">⚙</span> 시스템 설정
-    </div>
+  <div class="rs">
+    <div class="rs-l">역할 전환 (PoC 데모)</div>
+    <div class="rb" :class="{on:role==='member'}" @click="setRole('member')"><div class="rb-dot" style="background:#60A5FA"></div>팀원 — 이정용 선임</div>
+    <div class="rb" :class="{on:role==='leader'}" @click="setRole('leader')"><div class="rb-dot" style="background:#FBB040"></div>팀장 — 조동인 PM장</div>
+    <div class="rb" :class="{on:role==='exec'}" @click="setRole('exec')"><div class="rb-dot" style="background:#FF5252"></div>임원 — 김대우 상무</div>
   </div>
 
-  <div class="sb-footer">
-    <div class="sb-user">
-      <div class="sb-avatar">박</div>
-      <div>
-        <div class="sb-user-name">박성민 PM</div>
-        <div class="sb-user-role">EPC사업관리총괄</div>
-      </div>
+  <div class="sb-ft">
+    <div class="sb-usr">
+      <div class="sb-av">{{ roleAv }}</div>
+      <div><div class="sb-un">{{ roleUser }}</div><div class="sb-ut">{{ roleTitle }}</div></div>
     </div>
   </div>
 </aside>
 
-<!-- ═══ MAIN ═══ -->
+<!-- ══ MAIN ══ -->
 <div class="main">
   <!-- TOPBAR -->
   <header class="topbar">
-    <div class="tb-breadcrumb">
-      <span class="tb-bc-parent">{{ pageParent }}</span>
-      <span class="tb-bc-sep">›</span>
-      <span class="tb-bc-cur">{{ pageName }}</span>
+    <div class="tbb">
+      <span class="tbb-p">EPIC</span><span class="tbb-s">›</span><span class="tbb-c">{{ pgName }}</span>
     </div>
-    <div class="tb-search">
-      <span class="tb-search-ico">🔍</span>
-      <input v-model="q" placeholder="이슈, 프로젝트, 담당자 검색..." />
+    <div class="rb-pill" :class="'rp-'+role">
+      <span>{{ role==='member'?'👤 팀원':role==='leader'?'👥 팀장':'🏢 임원' }}</span>{{ roleUser }}
     </div>
-    <!-- THEME TOGGLE -->
-    <div style="display:flex;align-items:center;gap:6px">
-      <span style="font-size:11px;color:var(--text-3)">{{ isDark ? '🌙' : '☀️' }}</span>
-      <div class="theme-toggle" @click="toggleTheme">
-        <div class="theme-toggle-knob">{{ isDark ? '🌙' : '☀️' }}</div>
-      </div>
-    </div>
-    <div class="tb-icon-btn" @click="toast('🔔','새 알림','NGHI SON PJT 기자재 납기 이슈 긴급 확인 요청')">
-      🔔<span class="notif-pip"></span>
-    </div>
-    <button class="tb-btn btn-ghost">📤 내보내기</button>
-    <button class="tb-btn btn-primary" @click="modal=true">＋ 이슈 등록</button>
+    <div class="ts"><span style="font-size:13px;color:var(--t3)">🔍</span><input v-model="q" placeholder="이슈ID, 프로젝트, 담당자 검색..." /></div>
+    <div class="tgl" @click="toggleTheme"><div class="tgl-k">{{ isDark?'🌙':'☀️' }}</div></div>
+    <div class="ibtn" @click="toast('🔔','새 알림','[Doha RO] VISA Bond 2차 연장 — 조동인 PM장 즉각 조치 필요')">🔔<span class="npip"></span></div>
+    <button class="tbtn bg">📤 내보내기</button>
+    <button class="tbtn bp" @click="modal=true">＋ 신규 등록</button>
   </header>
 
-  <!-- PAGE AREA -->
-  <div class="page-area">
+  <div class="page">
 
     <!-- ══ DASHBOARD ══ -->
-    <div v-if="page==='dashboard'" class="page-enter">
-      <div class="ph">
-        <div>
-          <div class="ph-title">통합 <em>대시보드</em></div>
-          <div class="ph-sub">2026년 5월 29일 · 실시간 업데이트</div>
+    <div v-if="pg==='dash'" class="pe">
+
+      <!-- MEMBER -->
+      <div v-if="role==='member'">
+        <div class="ph"><div><div class="ph-t">나의 <em>업무 현황</em></div><div class="ph-s">이정용 선임 · Plant EPC Water Warranty/O&M PM · {{ today }}</div></div></div>
+        <div class="alert"><div class="alert-ico">⚠</div><span><strong>마감 임박</strong>&nbsp; '[Doha RO] TCC 기성청구 가능 여부 확인' 오늘 마감입니다.</span><span class="alert-a" @click="go('todos')">할일 확인 →</span></div>
+        <div class="g4">
+          <div class="kc"><div class="kc-top"><div class="kci ir">⚠</div><div class="kct tb">↑ +1</div></div><div class="kv">3</div><div class="kl">나의 미해결 이슈</div></div>
+          <div class="kc"><div class="kc-top"><div class="kci ib">✓</div><div class="kct tb">오늘 2건</div></div><div class="kv">6</div><div class="kl">나의 미완료 할일</div></div>
+          <div class="kc"><div class="kc-top"><div class="kci iy">⏰</div><div class="kct tb">지연 1건</div></div><div class="kv">1</div><div class="kl">지연 중인 할일</div></div>
+          <div class="kc"><div class="kc-top"><div class="kci ig">✅</div><div class="kct tg">목표 80%</div></div><div class="kv">71<span>%</span></div><div class="kl">이번 달 완료율</div></div>
         </div>
-      </div>
-      <div class="alert-banner">
-        <span style="font-size:18px">⚠️</span>
-        <span><strong>크리티컬 알림</strong>&nbsp; NGHI SON PJT — 기자재 납기 3주 지연 예상. 즉각 조치 필요.</span>
-        <span class="alert-link" @click="go('issues')">이슈 확인 →</span>
-      </div>
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-card-top"><div class="kpi-icon ic-red">🚨</div><div class="kpi-trend trend-bad">↑ +5</div></div>
-          <div class="kpi-value">42</div>
-          <div class="kpi-label">미해결 크리티컬 이슈</div>
-          <div class="kpi-spark"><svg width="100%" height="28" viewBox="0 0 160 28"><path d="M0,24 C30,22 50,14 75,16 C100,18 120,4 140,3 C150,2 157,1 160,1" stroke="var(--primary)" opacity=".7"/></svg></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-card-top"><div class="kpi-icon ic-yellow">⏰</div><div class="kpi-trend trend-bad">↑ +2</div></div>
-          <div class="kpi-value">7</div>
-          <div class="kpi-label">지연된 프로젝트 (18개 중)</div>
-          <div class="kpi-spark"><svg width="100%" height="28" viewBox="0 0 160 28"><path d="M0,20 C25,18 40,24 60,18 C80,12 100,8 120,12 C140,15 150,10 160,7" stroke="var(--s-warning)" opacity=".7"/></svg></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-card-top"><div class="kpi-icon ic-blue">⏱</div><div class="kpi-trend trend-good">↓ -1.7d</div></div>
-          <div class="kpi-value">3<span>.5일</span></div>
-          <div class="kpi-label">평균 이슈 해결 시간</div>
-          <div class="kpi-spark"><svg width="100%" height="28" viewBox="0 0 160 28"><path d="M0,24 C30,22 55,24 75,18 C95,12 115,14 135,8 C148,4 155,3 160,2" stroke="var(--s-info)" opacity=".7"/></svg></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-card-top"><div class="kpi-icon ic-green">🤖</div><div class="kpi-trend trend-good">↑ 90% 절감</div></div>
-          <div class="kpi-value">95<span>%</span></div>
-          <div class="kpi-label">AI 자동 처리율</div>
-          <div class="kpi-spark"><svg width="100%" height="28" viewBox="0 0 160 28"><path d="M0,26 C30,22 55,18 75,13 C95,8 115,6 135,4 C148,3 155,2 160,1" stroke="var(--s-success)" opacity=".7"/></svg></div>
-        </div>
-      </div>
-      <div class="g32">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-header-left"><div class="status-dot dot-blue"></div><div><div class="card-title">분야별 이슈 현황</div><div class="card-subtitle">이번 달 · 총 42건</div></div></div>
-            <span class="card-action" @click="go('issues')">전체 보기 →</span>
-          </div>
-          <div class="card-body">
-            <div style="display:flex;gap:14px">
-              <div class="bar-chart" style="flex:1">
-                <div class="bc-col" v-for="d in bars" :key="d.l">
-                  <div class="bc-val">{{ d.n }}</div>
-                  <div class="bc-bar" :style="{height:d.pct+'%',background:d.color}"></div>
-                  <div class="bc-lbl">{{ d.l }}</div>
+        <div class="g2">
+          <div>
+            <div class="sg">
+              <div class="sg-h"><div class="sg-ht"><div class="sg-dot" style="background:var(--pr)"></div>나의 이슈</div><div style="display:flex;align-items:center;gap:8px"><span class="sg-cnt">3건</span><span class="sg-a" @click="go('issues')">전체 →</span></div></div>
+              <div class="sg-b">
+                <div class="ir2 ic-crit" v-for="i in myIssues" :key="i.id" @click="selI=i;go('issues')">
+                  <div class="ir2-pico" :class="'ic-'+i.pri">{{ i.pri==='crit'?'🔴':i.pri==='high'?'🟠':i.pri==='med'?'🔵':'🟢' }}</div>
+                  <div class="ir2-body"><div class="ir2-t">{{ i.title }}</div><div class="ir2-m"><span class="tag" :class="i.tc">{{ i.cat }}</span><span class="tag tgr">{{ i.proj }}</span><span class="hitl" :class="'h-'+i.hl">{{ i.hlabel }}</span></div></div>
+                  <div class="ir2-foot"><div class="ir2-date">{{ i.due }}</div><span class="pill" :class="i.pc">{{ i.priority }}</span></div>
                 </div>
               </div>
-              <div style="width:120px;display:flex;flex-direction:column;gap:7px;justify-content:center">
-                <div v-for="d in bars" :key="d.l" style="display:flex;align-items:center;gap:7px">
-                  <div style="width:10px;height:10px;border-radius:3px;flex-shrink:0" :style="{background:d.color}"></div>
-                  <span style="font-size:11.5px;color:var(--text-2);flex:1;font-family:'Noto Sans KR',sans-serif">{{ d.l }}</span>
-                  <span style="font-size:12px;font-weight:700;color:var(--text-1)">{{ d.n }}</span>
+            </div>
+          </div>
+          <div>
+            <div class="sg">
+              <div class="sg-h"><div class="sg-ht"><div class="sg-dot" style="background:var(--in)"></div>나의 할일 (To-Do)</div><div style="display:flex;align-items:center;gap:8px"><span class="sg-cnt">{{ myTodos.filter(t=>!t.done).length }}건 미완료</span><span class="sg-a" @click="go('todos')">전체 →</span></div></div>
+              <div class="sg-b">
+                <div class="td2" :class="{done:t.done}" v-for="(t,i) in myTodos" :key="i" @click="t.done=!t.done">
+                  <div class="td2-chk"><span class="td2-ck">✓</span></div>
+                  <div class="td2-body"><div class="td2-t" :class="{done:t.done}">{{ t.title }}</div><div class="td2-m"><span class="tag ti">{{ t.proj }}</span><span class="td2-due" :class="{late:t.late}">📅 {{ t.due }}</span></div></div>
+                  <span class="td2-src" @click.stop="go('email')">원본</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div class="card">
-          <div class="card-header"><div class="card-header-left"><div class="status-dot dot-green"></div><div class="card-title">최근 AI 활동</div></div></div>
-          <div class="card-body">
-            <div v-for="t in tl" :key="t.time" class="tl-item">
-              <div class="tl-dot" :class="t.c"><div class="tl-inner"></div></div>
-              <div class="tl-body"><div class="tl-time">{{ t.time }}</div><div class="tl-text" v-html="t.txt"></div></div>
+      </div>
+
+      <!-- LEADER -->
+      <div v-if="role==='leader'">
+        <div class="ph"><div><div class="ph-t">팀 <em>업무 현황</em></div><div class="ph-s">조동인 PM장 · Plant EPC Water Warranty/O&M PM팀 · {{ today }}</div></div></div>
+        <div class="g4">
+          <div class="kc"><div class="kc-top"><div class="kci ir">⚠</div><div class="kct tb">↑ +3</div></div><div class="kv">14</div><div class="kl">팀 미해결 이슈 (Doha RO)</div></div>
+          <div class="kc"><div class="kc-top"><div class="kci ib">📋</div><div class="kct tb">D+1 초과 5건</div></div><div class="kv">22</div><div class="kl">팀 미완료 할일</div></div>
+          <div class="kc"><div class="kc-top"><div class="kci iy">⏰</div><div class="kct tb">즉시 확인</div></div><div class="kv">3</div><div class="kl">HITL 검토 대기 (승인필요)</div></div>
+          <div class="kc"><div class="kc-top"><div class="kci ig">📊</div><div class="kct tg">↑ +4%</div></div><div class="kv">76<span>%</span></div><div class="kl">팀 HITL 승인율</div></div>
+        </div>
+        <div class="g32">
+          <div class="card">
+            <div class="ch"><div class="ch-l"><div class="sdot sdb"></div><div><div class="ct">팀원별 업무 현황</div><div class="cs">Doha RO Water Warranty/O&M PM팀</div></div></div></div>
+            <div class="cb">
+              <table class="dt">
+                <thead><tr><th>팀원</th><th>담당 프로젝트</th><th>미해결 이슈</th><th>미완료 할일</th><th>완료율</th><th>HITL 승인율</th><th>상태</th></tr></thead>
+                <tbody>
+                  <tr v-for="m in teamMembers" :key="m.name">
+                    <td><div style="display:flex;align-items:center;gap:6px"><div class="mav">{{ m.name[0] }}</div><span class="tdb">{{ m.name }}</span></div></td>
+                    <td><span class="tag tgr">{{ m.proj }}</span></td>
+                    <td><span :style="{color:m.iss>3?'var(--dn)':'var(--t2)',fontWeight:m.iss>3?'800':'400'}">{{ m.iss }}건</span></td>
+                    <td>{{ m.todos }}건</td>
+                    <td style="min-width:100px">
+                      <div style="display:flex;align-items:center;gap:6px">
+                        <div class="prg" style="flex:1"><div class="prg-f" :style="{width:m.rate+'%',background:m.rate>=80?'var(--ok)':m.rate>=60?'var(--wa)':'var(--dn)'}"></div></div>
+                        <span style="font-size:11.5px;font-weight:800" :style="{color:m.rate>=80?'var(--ok)':m.rate>=60?'var(--wa)':'var(--dn)'}">{{ m.rate }}%</span>
+                      </div>
+                    </td>
+                    <td><span style="font-weight:800" :style="{color:m.hitl>=80?'var(--ok)':m.hitl>=60?'var(--wa)':'var(--dn)'}">{{ m.hitl }}%</span></td>
+                    <td><span class="pill" :class="m.rate>=80?'pok':m.rate>=60?'pwa':'pdn'">{{ m.rate>=80?'양호':m.rate>=60?'주의':'위험' }}</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ch"><div class="ch-l"><div class="sdot sdr"></div><div class="ct">팀 긴급 이슈</div></div><span class="ca" @click="go('issues')">전체 →</span></div>
+            <div class="cb">
+              <div class="ir2" v-for="i in issues.filter(i=>i.pri==='crit'||i.pri==='high').slice(0,5)" :key="i.id" @click="go('issues')">
+                <div class="ir2-pico" :class="'ic-'+i.pri">{{ i.pri==='crit'?'🔴':'🟠' }}</div>
+                <div class="ir2-body"><div class="ir2-t">{{ i.title }}</div><div class="ir2-m"><span class="tag" :class="i.tc">{{ i.cat }}</span><span class="hitl" :class="'h-'+i.hl">{{ i.hlabel }}</span></div></div>
+                <div class="ir2-foot"><span class="pill" :class="i.pc">{{ i.priority }}</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 팀 할일 -->
+        <div class="sg">
+          <div class="sg-h"><div class="sg-ht"><div class="sg-dot" style="background:var(--in)"></div>팀 할일 (To-Do)</div><div style="display:flex;align-items:center;gap:8px"><span class="sg-cnt">{{ todos.filter(t=>!t.done).length }}건 미완료</span><span class="sg-a" @click="go('todos')">전체 →</span></div></div>
+          <div style="padding:6px 10px 10px">
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px">
+              <div class="td2" :class="{done:t.done}" v-for="(t,i) in todos.slice(0,8)" :key="i" @click="t.done=!t.done">
+                <div class="td2-chk"><span class="td2-ck">✓</span></div>
+                <div class="td2-body"><div class="td2-t" :class="{done:t.done}">{{ t.title }}</div><div class="td2-m"><span class="tag tgr">{{ t.who }}</span><span class="td2-due" :class="{late:t.late}">📅 {{ t.due }}</span></div></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-      <div class="g2">
-        <div class="card">
-          <div class="card-header"><div class="card-header-left"><div class="status-dot dot-red"></div><div class="card-title">크리티컬 이슈</div></div><span class="card-action" @click="go('issues')">전체 →</span></div>
-          <div class="card-body">
-            <div class="issue-row" v-for="i in critIssues" :key="i.id" @click="go('issues')">
-              <div class="i-bar" :class="'p-'+i.p"></div>
-              <div class="i-body">
-                <div class="i-title">{{ i.title }}</div>
-                <div class="i-meta"><span class="tag" :class="i.tc">{{ i.cat }}</span><span style="font-size:11px;color:var(--text-3)">~ {{ i.due }}</span></div>
+
+      <!-- EXEC -->
+      <div v-if="role==='exec'">
+        <div class="ph"><div><div class="ph-t">임원 <em>종합 대시보드</em></div><div class="ph-s">김대우 상무 · EPC사업관리본부 · {{ today }}</div></div><div class="ph-a"><button class="tbtn bg">📅 기간</button><button class="tbtn bg">📤 PDF</button></div></div>
+        <div class="g4">
+          <div class="kc"><div class="kc-top"><div class="kci ir">🚨</div><div class="kct tb">↑ +5</div></div><div class="kv">14</div><div class="kl">전사 미해결 크리티컬 이슈</div><div class="ksp"><svg width="100%" height="22" viewBox="0 0 160 22"><path d="M0,19 C30,17 50,11 75,13 C100,15 120,3 140,2 C150,1 156,0 160,0" stroke="var(--pr)" opacity=".7"/></svg></div></div>
+          <div class="kc"><div class="kc-top"><div class="kci iy">⏰</div><div class="kct tb">↑ +1</div></div><div class="kv">2</div><div class="kl">공기 지연 프로젝트 (3개 중)</div><div class="ksp"><svg width="100%" height="22" viewBox="0 0 160 22"><path d="M0,16 C25,14 40,18 60,14 C80,10 100,7 120,10 C140,13 150,8 160,5" stroke="var(--wa)" opacity=".7"/></svg></div></div>
+          <div class="kc"><div class="kc-top"><div class="kci ib">📋</div><div class="kct tb">지연 7건</div></div><div class="kv">74<span>%</span></div><div class="kl">전사 To-Do 처리율</div><div class="prg" style="margin-top:8px"><div class="prg-f" style="width:74%;background:var(--wa)"></div></div></div>
+          <div class="kc"><div class="kc-top"><div class="kci ig">🤖</div><div class="kct tg">HITL 76%</div></div><div class="kv">129</div><div class="kl">AI 분석 이메일 (이번 달)</div><div class="ksp"><svg width="100%" height="22" viewBox="0 0 160 22"><path d="M0,20 C30,18 55,16 75,11 C95,6 115,4 135,2 C148,1 155,1 160,0" stroke="var(--ok)" opacity=".7"/></svg></div></div>
+        </div>
+
+        <!-- 프로젝트별 주요 이슈 -->
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <div style="font-size:13.5px;font-weight:800;color:var(--t1)">🏗 프로젝트별 주요 이슈 현황</div>
+          <span class="ca" @click="go('projects')">전체 프로젝트 →</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px">
+          <div class="pjt-card" v-for="p in execProjs" :key="p.nm" @click="go('projects')">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px">
+              <div><div class="pjt-nm">{{ p.nm }}</div><div class="pjt-cl">{{ p.cl }}</div></div>
+              <span class="pill" :class="p.sc">{{ p.sched }}</span>
+            </div>
+            <div style="margin-bottom:6px">
+              <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px"><span style="color:var(--t3)">공정률</span><span style="font-weight:800" :style="{color:p.color}">{{ p.pct }}%</span></div>
+              <div class="prg"><div class="prg-f" :style="{width:p.pct+'%',background:p.color}"></div></div>
+            </div>
+            <div class="pjt-iss">
+              <div v-for="iss in p.topIss" :key="iss" style="display:flex;align-items:flex-start;gap:4px;margin-bottom:2px">
+                <span style="color:var(--pr);font-size:9px;margin-top:2px;flex-shrink:0">●</span><span>{{ iss }}</span>
               </div>
-              <div class="i-who"><div class="mini-avatar">{{ i.who[0] }}</div>{{ i.who }}</div>
+            </div>
+            <div class="pjt-kpi">
+              <div class="pjt-kpi-i"><div class="pjt-kpi-n" style="color:var(--dn)">{{ p.crit }}</div><div class="pjt-kpi-l">크리티컬</div></div>
+              <div class="pjt-kpi-i"><div class="pjt-kpi-n" style="color:var(--wa)">{{ p.high }}</div><div class="pjt-kpi-l">높음</div></div>
+              <div class="pjt-kpi-i"><div class="pjt-kpi-n" style="color:var(--ok)">{{ p.rv }}%</div><div class="pjt-kpi-l">해결률</div></div>
             </div>
           </div>
         </div>
-        <div class="card">
-          <div class="card-header"><div class="card-header-left"><div class="status-dot dot-green"></div><div class="card-title">AI 분석 이메일</div></div><div class="live-chip"><span class="live-dot"></span>분석 중</div></div>
-          <div class="card-body">
-            <div class="email-row" v-for="e in emails.slice(0,4)" :key="e.id" @click="go('email')">
-              <div class="e-bar" :style="{background:e.color}"></div>
-              <div class="e-body"><div class="e-from">{{ e.from }}</div><div class="e-subj">{{ e.subj }}</div><div class="e-tags"><span class="tag" v-for="tg in e.tags" :key="tg.l" :class="tg.c">{{ tg.l }}</span></div></div>
-              <div class="e-time">{{ e.t }}</div>
+
+        <div class="g2">
+          <!-- 팀별 To-Do 처리율 -->
+          <div class="card">
+            <div class="ch"><div class="ch-l"><div class="sdot sdb"></div><div><div class="ct">팀별 To-Do (Action Item) 처리율</div><div class="cs">이번 달 기준 · 목표 80%</div></div></div></div>
+            <div class="cb">
+              <div class="trr" v-for="t in teamRates" :key="t.nm">
+                <div class="trr-nm">{{ t.nm }}</div>
+                <div class="trr-prg">
+                  <div class="prg" style="flex:1"><div class="prg-f" :style="{width:t.rate+'%',background:t.rate>=80?'var(--ok)':t.rate>=60?'var(--wa)':'var(--dn)'}"></div></div>
+                  <span class="trr-pct" :style="{color:t.rate>=80?'var(--ok)':t.rate>=60?'var(--wa)':'var(--dn)'}">{{ t.rate }}%</span>
+                </div>
+                <span class="pill" :class="t.rate>=80?'pok':t.rate>=60?'pwa':'pdn'">{{ t.rate>=80?'양호':t.rate>=60?'주의':'위험' }}</span>
+              </div>
+            </div>
+          </div>
+          <!-- 분야별 이슈 -->
+          <div class="card">
+            <div class="ch"><div class="ch-l"><div class="sdot sdy"></div><div><div class="ct">분야별 이슈 분포</div><div class="cs">Doha RO + Nairyah + Sharqiyah</div></div></div></div>
+            <div class="cb">
+              <div class="dnt-w">
+                <svg width="110" height="110" viewBox="0 0 110 110">
+                  <circle cx="55" cy="55" r="42" fill="none" stroke="var(--sf2)" stroke-width="16"/>
+                  <circle cx="55" cy="55" r="42" fill="none" stroke="var(--in)" stroke-width="16" stroke-dasharray="79 185" stroke-dashoffset="0" transform="rotate(-90 55 55)"/>
+                  <circle cx="55" cy="55" r="42" fill="none" stroke="var(--wa)" stroke-width="16" stroke-dasharray="66 198" stroke-dashoffset="-79" transform="rotate(-90 55 55)"/>
+                  <circle cx="55" cy="55" r="42" fill="none" stroke="var(--ok)" stroke-width="16" stroke-dasharray="53 211" stroke-dashoffset="-145" transform="rotate(-90 55 55)"/>
+                  <circle cx="55" cy="55" r="42" fill="none" stroke="var(--pr)" stroke-width="16" stroke-dasharray="40 224" stroke-dashoffset="-198" transform="rotate(-90 55 55)"/>
+                  <text x="55" y="51" text-anchor="middle" fill="var(--t1)" font-size="14" font-weight="800">42</text>
+                  <text x="55" y="63" text-anchor="middle" fill="var(--t3)" font-size="8">건</text>
+                </svg>
+                <div class="dl">
+                  <div class="dlr" v-for="d in donutD" :key="d.l"><div class="dld" :style="{background:d.c}"></div><span class="dll">{{ d.l }}</span><span class="dlv">{{ d.n }}건</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 월별 추이 + AI효과 -->
+        <div class="g32">
+          <div class="card">
+            <div class="ch"><div class="ch-l"><div class="sdot sdb"></div><div class="ct">월별 이슈 발생 추이</div></div></div>
+            <div class="cb">
+              <div class="bc">
+                <div class="bc-col" v-for="m in monthly" :key="m.mo">
+                  <div class="bc-val">{{ m.tot }}</div>
+                  <div style="width:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;flex:1">
+                    <div :style="{height:((m.crit/m.tot)*100)+'%',background:'var(--pr)',borderRadius:'3px 3px 0 0',minHeight:'3px'}"></div>
+                    <div :style="{height:((m.high/m.tot)*100)+'%',background:'var(--wa)',minHeight:'3px'}"></div>
+                    <div :style="{height:((m.med/m.tot)*100)+'%',background:'var(--in)',minHeight:'3px'}"></div>
+                  </div>
+                  <div class="bc-lbl">{{ m.mo }}</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:12px;margin-top:7px">
+                <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--t2)"><div style="width:9px;height:9px;border-radius:2px;background:var(--pr)"></div>크리티컬</div>
+                <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--t2)"><div style="width:9px;height:9px;border-radius:2px;background:var(--wa)"></div>높음</div>
+                <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--t2)"><div style="width:9px;height:9px;border-radius:2px;background:var(--in)"></div>보통</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ch"><div class="ch-l"><div class="hp-badge" style="font-size:11px;padding:3px 10px">🤖 AI</div><div class="ct" style="margin-left:4px">PoC 성과 지표</div></div></div>
+            <div class="cb">
+              <div v-for="(kpi,i) in pocKpi" :key="i" style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bd);font-size:12.5px">
+                <span style="color:var(--t2);font-family:'Noto Sans KR',sans-serif">{{ kpi.l }}</span>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <span style="font-weight:800" :style="{color:kpi.color}">{{ kpi.v }}</span>
+                  <span class="pill" :class="kpi.ok?'pok':'pwa'" style="font-size:10px">{{ kpi.ok?'✓ 달성':'진행중' }}</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ══ EMAIL ══ -->
-    <div v-if="page==='email'" class="page-enter">
-      <div class="ph">
-        <div><div class="ph-title">이메일 <em>AI 분석</em></div><div class="ph-sub">{{ emailCnt }}건 분석 대기</div></div>
-        <div class="ph-actions"><button class="tb-btn btn-ghost">↺ 동기화</button><button class="tb-btn btn-primary" @click="runAI">⚡ AI 즉시 분석</button></div>
-      </div>
-      <div class="g32">
+    <!-- ══ EMAIL AI ══ -->
+    <div v-if="pg==='email'" class="pe">
+      <div class="ph"><div><div class="ph-t">이메일 <em>AI 분석</em></div><div class="ph-s">{{ emailCnt }}건 분석 대기 · Doha RO PST 실데이터 기반</div></div><div class="ph-a"><button class="tbtn bg">↺ 동기화</button><button class="tbtn bp" @click="runAI">⚡ AI 즉시 분석</button></div></div>
+      <div class="g53">
         <div class="card">
-          <div class="card-header"><div class="card-title">📥 이메일 목록</div><div style="display:flex;gap:5px"><span class="tag t-info">전체 {{ emails.length }}</span><span class="tag t-red">미분석 {{ emailCnt }}</span></div></div>
+          <div class="ch"><div class="ct">📥 이메일 목록</div><div style="display:flex;gap:5px"><span class="tag ti">전체 {{ emails.length }}</span><span class="tag tr">미분석 {{ emailCnt }}</span></div></div>
           <div>
-            <div v-for="e in emails" :key="e.id" @click="selEmail=e"
-              :class="['email-row', selEmail&&selEmail.id===e.id?'sel':'']"
-              style="padding:11px 20px;border-bottom:1px solid var(--border)">
+            <div v-for="e in emails" :key="e.id" @click="selE=e" :class="['er',selE&&selE.id===e.id?'sel':'']" style="padding:10px 18px;border-bottom:1px solid var(--bd)">
               <div class="e-bar" :style="{background:e.color}"></div>
-              <div class="e-body">
-                <div style="display:flex;justify-content:space-between;margin-bottom:3px"><span class="e-from">{{ e.from }}</span><span class="e-time">{{ e.t }}</span></div>
+              <div class="e-b">
+                <div style="display:flex;justify-content:space-between;margin-bottom:2px"><span class="e-from">{{ e.from }}</span><span class="e-time">{{ e.t }}</span></div>
                 <div class="e-subj">{{ e.subj }}</div>
-                <div class="e-tags" style="margin-top:4px"><span class="tag" v-for="tg in e.tags" :key="tg.l" :class="tg.c">{{ tg.l }}</span><span class="tag" :class="e.done?'t-green':'t-gray'">{{ e.done?'✓ 분석완료':'대기 중' }}</span></div>
+                <div class="e-tags" style="margin-top:4px"><span class="tag" v-for="tg in e.tags" :key="tg.l" :class="tg.c">{{ tg.l }}</span><span class="tag" :class="e.done?'tg2':'tgr'">{{ e.done?'✓ HITL완료':'분석완료' }}</span></div>
               </div>
             </div>
           </div>
         </div>
         <div>
-          <div v-if="selEmail" class="page-enter">
-            <div class="ai-panel">
-              <div class="ai-panel-head"><div class="ai-badge">🤖 AI</div><span class="ai-panel-title">분석 결과</span><span class="ai-panel-sub">Claude Sonnet</span></div>
-              <div class="ai-panel-body">
-                <div class="ai-fl">발신자 / 수신</div><div class="ai-fv">{{ selEmail.from }} · {{ selEmail.t }}</div>
-                <div class="ai-fl">제목</div><div class="ai-fv">{{ selEmail.subj }}</div>
-                <div class="ai-fl" style="margin-bottom:7px">추출된 이슈</div>
-                <div v-if="selEmail.issues&&selEmail.issues.length"><div class="ai-issue-card" v-for="(iss,i) in selEmail.issues" :key="i"><div class="ai-issue-title">⚠ {{ iss.t }}</div><div class="ai-issue-desc">{{ iss.d }}</div></div></div>
-                <div v-else style="font-size:12px;color:var(--text-3);padding:4px 0 10px;font-family:'Noto Sans KR',sans-serif">감지된 이슈 없음</div>
-                <div class="ai-fl" style="margin-bottom:7px;margin-top:2px">추출된 할일</div>
-                <div v-if="selEmail.todos&&selEmail.todos.length"><div class="ai-todo-row" v-for="(td,i) in selEmail.todos" :key="i" @click="td.done=!td.done"><span style="font-size:14px">{{ td.done?'✅':'⬜' }}</span><span class="ai-todo-text" :class="{done:td.done}">{{ td.txt }}</span><span class="ai-todo-who">{{ td.who }}</span></div></div>
-                <div v-else style="font-size:12px;color:var(--text-3);padding:4px 0 10px;font-family:'Noto Sans KR',sans-serif">할일 없음</div>
-                <div class="ai-note">🤖 <strong>AI 어시스트:</strong> 관련 이메일 3건에서 유사 이슈 감지. <a @click="toast('✅','연결 완료','관련 이슈 3건 자동 연결')">자동 연결하기</a></div>
-                <div style="display:flex;gap:7px;margin-top:10px"><button class="tb-btn btn-primary" style="flex:1" @click="toast('📋','등록 완료','이슈/할일 등록 완료')">📋 이슈/할일 등록</button><button class="tb-btn btn-ghost">원본 보기</button></div>
+          <div v-if="selE" class="pe">
+            <div class="hitl-panel">
+              <div class="hp-head"><div class="hp-badge">🤖 AI</div><span class="hp-title">AI 추출 결과 · HITL 검토</span><div class="hp-sub">Claude Sonnet 4</div></div>
+              <div class="hp-body">
+                <div class="hp-fl">발신자 / 수신</div><div class="hp-fv">{{ selE.from }}</div>
+                <div class="hp-fl">메일 제목</div><div class="hp-fv">{{ selE.subj }}</div>
+
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
+                  <div style="width:3px;height:13px;background:var(--pr);border-radius:2px"></div>
+                  <span style="font-size:11px;font-weight:800;color:var(--pr);text-transform:uppercase;letter-spacing:.5px">이슈 (Issue)</span>
+                </div>
+                <div v-if="selE.issues&&selE.issues.length">
+                  <div class="ex-iss" v-for="(iss,i) in selE.issues" :key="i">
+                    <div class="ex-iss-h"><div class="ex-iss-bdg">!</div><div class="ex-iss-t">{{ iss.t }}</div></div>
+                    <div class="ex-iss-b">
+                      <div class="ex-iss-d">{{ iss.d }}</div>
+                      <div class="ai-quote" style="margin-top:6px">{{ iss.q }}</div>
+                    </div>
+                  </div>
+                </div>
+                <div v-else style="font-size:12px;color:var(--t3);padding:4px 0 10px;font-family:'Noto Sans KR',sans-serif">이슈 없음 (N)</div>
+
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;margin-top:4px">
+                  <div style="width:3px;height:13px;background:var(--in);border-radius:2px"></div>
+                  <span style="font-size:11px;font-weight:800;color:var(--in);text-transform:uppercase;letter-spacing:.5px">할일 (To-Do)</span>
+                </div>
+                <div v-if="selE.todos&&selE.todos.length">
+                  <div class="ex-td" v-for="(td,i) in selE.todos" :key="i" @click="td.done=!td.done">
+                    <span style="font-size:13px">{{ td.done?'✅':'⬜' }}</span>
+                    <span class="ex-td-txt" :class="{done:td.done}">{{ td.txt }}</span>
+                    <span class="ex-td-who">{{ td.who }}</span>
+                  </div>
+                </div>
+                <div v-else style="font-size:12px;color:var(--t3);padding:4px 0 10px;font-family:'Noto Sans KR',sans-serif">할일 없음</div>
+
+                <div class="ai-note">🤖 <strong>AI 근거:</strong> 스레드 dedup 처리 완료 ({{ selE.thread }}). <a @click="toast('✅','연결','관련 스레드 자동 연결 완료')">스레드 보기</a></div>
+
+                <!-- HITL 버튼 -->
+                <div class="hitl-btns">
+                  <button class="hitl-btn hb-app" @click="toast('✅','HITL 승인','이슈/할일이 시스템에 등록되었습니다.')">✓ 승인</button>
+                  <button class="hitl-btn hb-mod" @click="toast('✏️','HITL 수정','수정 후 저장되었습니다.')">✏ 수정</button>
+                  <button class="hitl-btn hb-rej" @click="toast('✗','HITL 반려','반려 처리되었습니다.')">✗ 반려</button>
+                </div>
               </div>
             </div>
           </div>
-          <div v-else class="card" style="padding:40px 20px;text-align:center"><div style="font-size:28px;margin-bottom:8px">📧</div><div style="font-size:12.5px;color:var(--text-3);font-family:'Noto Sans KR',sans-serif">이메일을 선택하면<br>AI 분석 결과가 표시됩니다</div></div>
+          <div v-else class="card" style="padding:40px 20px;text-align:center"><div style="font-size:26px;margin-bottom:8px">📧</div><div style="font-size:12.5px;color:var(--t3);font-family:'Noto Sans KR',sans-serif">이메일을 선택하면<br>AI 분석 결과 + HITL 검토 가능</div></div>
         </div>
+      </div>
+    </div>
+
+    <!-- ══ HITL 검토 큐 ══ -->
+    <div v-if="pg==='hitl'" class="pe">
+      <div class="ph"><div><div class="ph-t">HITL <em>검토 큐</em></div><div class="ph-s">Human-in-the-Loop · AI 초안 PM 검수 필요 {{ hitlCnt }}건</div></div><div class="ph-a"><button class="tbtn bp" @click="toast('✅','일괄 승인','선택된 5건을 일괄 승인했습니다.')">일괄 승인</button></div></div>
+      <div class="card mb14">
+        <table class="dt">
+          <thead><tr><th>No</th><th>메일ID</th><th>메일 제목</th><th>추출 유형</th><th>이슈/할일 요약</th><th>우선순위</th><th>담당자</th><th>HITL 상태</th><th>검토</th></tr></thead>
+          <tbody>
+            <tr v-for="h in hitlQueue" :key="h.no" style="cursor:pointer" @click="go('email')">
+              <td class="tdb">{{ h.no }}</td>
+              <td style="font-size:10.5px;color:var(--t3);font-family:monospace">{{ h.msgId }}</td>
+              <td class="tdb" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ h.subj }}</td>
+              <td><span class="tag" :class="h.type==='이슈'?'tr':'ti'">{{ h.type }}</span></td>
+              <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'Noto Sans KR',sans-serif">{{ h.summary }}</td>
+              <td><span class="pill" :class="h.pri==='HIGH'?'pdn':h.pri==='MED'?'pwa':'pgr'">{{ h.pri }}</span></td>
+              <td>{{ h.who }}</td>
+              <td><span class="hitl h-new">NEW</span></td>
+              <td>
+                <div style="display:flex;gap:4px">
+                  <button class="tbtn" style="background:var(--ok);color:#fff;padding:3px 9px;font-size:11px" @click.stop="toast('✅','승인','등록 완료')">승인</button>
+                  <button class="tbtn bg" style="padding:3px 9px;font-size:11px" @click.stop="toast('✏️','수정','수정 모드')">수정</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
     <!-- ══ ISSUES ══ -->
-    <div v-if="page==='issues'" class="page-enter">
-      <div class="ph"><div><div class="ph-title">이슈 <em>관리</em></div><div class="ph-sub">총 42건 미해결</div></div><div class="ph-actions"><button class="tb-btn btn-ghost">▽ 필터</button><button class="tb-btn btn-primary" @click="modal=true">＋ 이슈 등록</button></div></div>
-      <div class="tab-bar"><div class="tab" :class="{active:itab==='all'}" @click="itab='all'">전체 (42)</div><div class="tab" :class="{active:itab==='crit'}" @click="itab='crit'">🔴 크리티컬 (8)</div><div class="tab" :class="{active:itab==='high'}" @click="itab='high'">🟡 높음 (15)</div><div class="tab" :class="{active:itab==='med'}" @click="itab='med'">🔵 보통 (19)</div></div>
-      <div class="card"><table class="dt"><thead><tr><th>우선순위</th><th>이슈 제목</th><th>프로젝트</th><th>분야</th><th>담당자</th><th>마감일</th><th>상태</th><th></th></tr></thead><tbody>
-        <tr v-for="i in allIssues" :key="i.id" style="cursor:pointer" @click="modal=true">
-          <td><div class="i-bar" :class="'p-'+i.p" style="display:inline-block;width:4px;height:18px;vertical-align:middle;border-radius:2px"></div></td>
-          <td class="td-bold" style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ i.title }}</td>
-          <td><span class="tag t-gray">{{ i.proj }}</span></td>
-          <td><span class="tag" :class="i.tc">{{ i.cat }}</span></td>
-          <td>{{ i.who }}</td>
-          <td style="font-size:11.5px;color:var(--text-3)">{{ i.due }}</td>
-          <td><span class="pill" :class="i.sc">{{ i.status }}</span></td>
-          <td><button class="tb-btn btn-ghost" style="padding:4px 10px;font-size:11.5px" @click.stop="toast('⚙️','조치','이슈 상태 변경됨')">조치</button></td>
-        </tr>
-      </tbody></table></div>
-    </div>
-
-    <!-- ══ KANBAN ══ -->
-    <div v-if="page==='kanban'" class="page-enter">
-      <div class="ph"><div><div class="ph-title">칸반 <em>보드</em></div></div><div class="ph-actions"><button class="tb-btn btn-ghost">📋 목록 보기</button></div></div>
-      <div class="kanban">
-        <div class="kb-col" v-for="col in kanban" :key="col.id">
-          <div class="kb-col-h"><div class="kb-col-title"><div class="kb-cdot" :style="{background:col.color}"></div>{{ col.title }}</div><div class="kb-count">{{ col.cards.length }}</div></div>
-          <div><div class="kb-card" v-for="c in col.cards" :key="c.id" @click="modal=true"><div class="kb-card-title">{{ c.title }}</div><div style="display:flex;gap:4px;margin-bottom:7px;flex-wrap:wrap"><span class="tag" :class="c.tc">{{ c.tag }}</span><span v-if="c.urgent" class="tag t-red">긴급</span></div><div class="kb-foot"><div class="kb-date">{{ c.due }}</div><div class="mini-avatar" :title="c.who">{{ c.who[0] }}</div></div></div></div>
-          <div class="kb-add" @click="modal=true">＋ 추가</div>
+    <div v-if="pg==='issues'" class="pe">
+      <div class="ph"><div><div class="ph-t">이슈 <em>목록</em></div><div class="ph-s">{{ role==='member'?'나의 이슈 (이정용 선임)':role==='leader'?'팀 이슈 (Doha RO)':'전사 이슈' }} · {{ issues.filter(i=>i.status!=='완료').length }}건 미해결</div></div><div class="ph-a"><button class="tbtn bg">▽ 필터</button><button class="tbtn bp" @click="modal=true">+ 이슈 등록</button></div></div>
+      <div class="tabs"><div class="tab" :class="{on:itab==='all'}" @click="itab='all'">전체 ({{ issues.length }})</div><div class="tab" :class="{on:itab==='crit'}" @click="itab='crit'">🔴 크리티컬</div><div class="tab" :class="{on:itab==='high'}" @click="itab='high'">🟠 높음</div><div class="tab" :class="{on:itab==='med'}" @click="itab='med'">🔵 보통</div></div>
+      <div class="g53">
+        <div>
+          <div class="ir2" :class="'ic-'+i.pri" v-for="i in issues.filter(i=>itab==='all'?true:i.pri===itab)" :key="i.id" @click="selI=i">
+            <div class="ir2-pico" :class="'ic-'+i.pri">{{ i.pri==='crit'?'🔴':i.pri==='high'?'🟠':i.pri==='med'?'🔵':'🟢' }}</div>
+            <div class="ir2-body">
+              <div class="ir2-t">{{ i.title }}</div>
+              <div class="ir2-m"><span class="tag" :class="i.tc">{{ i.cat }}</span><span class="tag tgr">{{ i.proj }}</span><span class="hitl" :class="'h-'+i.hl">{{ i.hlabel }}</span><span class="pill pgr">{{ i.status }}</span></div>
+            </div>
+            <div class="ir2-foot"><div class="mav" :title="i.who">{{ i.who[0] }}</div><div class="ir2-date">{{ i.due }}</div><span class="pill" :class="i.pc">{{ i.priority }}</span></div>
+          </div>
+        </div>
+        <div>
+          <div v-if="selI" class="iss-detail pe">
+            <div class="id-head">
+              <div class="id-title">{{ selI.title }}</div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap"><span class="pill" :class="selI.pc">{{ selI.priority }}</span><span class="tag" :class="selI.tc">{{ selI.cat }}</span><span class="tag tgr">{{ selI.proj }}</span><span class="hitl" :class="'h-'+selI.hl">{{ selI.hlabel }}</span></div>
+              <div class="id-grid" style="margin-top:10px">
+                <div class="id-f"><label>담당자</label><span>{{ selI.who }}</span></div>
+                <div class="id-f"><label>마감일</label><span>{{ selI.due }}</span></div>
+                <div class="id-f"><label>상태</label><span class="pill pgr">{{ selI.status }}</span></div>
+                <div class="id-f"><label>출처</label><span style="color:var(--pr);cursor:pointer" @click="go('email')">이메일 원본 →</span></div>
+              </div>
+            </div>
+            <div class="id-body">
+              <div class="hp-fl" style="margin-bottom:6px">AI 추출 근거 원문</div>
+              <div class="ai-quote">{{ selI.quote }}</div>
+              <div class="hp-fl" style="margin-top:12px;margin-bottom:6px">연결된 할일 (To-Do)</div>
+              <div class="td2" :class="{done:td.done}" v-for="(td,i) in selI.linkedTodos||[]" :key="i" @click="td.done=!td.done">
+                <div class="td2-chk"><span class="td2-ck">✓</span></div>
+                <div class="td2-body"><div class="td2-t" :class="{done:td.done}">{{ td.title }}</div><div class="td2-m"><span class="tag tgr">{{ td.who }}</span><span class="td2-due">📅 {{ td.due }}</span></div></div>
+              </div>
+              <div style="display:flex;gap:7px;margin-top:12px"><button class="tbtn bp" style="flex:1" @click="toast('✅','조치','이슈 상태가 업데이트되었습니다.')">조치 처리</button><button class="tbtn bg">처리 이력</button></div>
+            </div>
+          </div>
+          <div v-else class="card" style="padding:40px 20px;text-align:center"><div style="font-size:24px;margin-bottom:8px">⚠️</div><div style="font-size:12.5px;color:var(--t3);font-family:'Noto Sans KR',sans-serif">이슈를 선택하면<br>상세 정보 + AI 근거 원문이 표시됩니다</div></div>
         </div>
       </div>
-    </div>
-
-    <!-- ══ PROJECTS ══ -->
-    <div v-if="page==='projects'" class="page-enter">
-      <div class="ph"><div><div class="ph-title">프로젝트 <em>현황</em></div><div class="ph-sub">18개 진행 중</div></div></div>
-      <div class="card"><table class="dt"><thead><tr><th>프로젝트명</th><th>발주처</th><th>PM</th><th>진행률</th><th>미해결 이슈</th><th>공기 상태</th><th>리스크</th></tr></thead><tbody>
-        <tr v-for="p in projs" :key="p.name">
-          <td class="td-bold">{{ p.name }}</td><td>{{ p.owner }}</td><td style="color:var(--primary);font-weight:700">{{ p.pm }}</td>
-          <td style="min-width:130px"><div style="display:flex;align-items:center;gap:7px"><div class="prg" style="flex:1"><div class="prg-fill" :style="{width:p.pct+'%',background:p.pc}"></div></div><span style="font-size:11.5px;font-weight:700" :style="{color:p.pc}">{{ p.pct }}%</span></div></td>
-          <td style="text-align:center"><span style="font-weight:800;font-size:13px" :style="{color:p.iss>3?'var(--s-danger)':'var(--s-warning)'}">{{ p.iss }}</span></td>
-          <td><span class="pill" :class="p.sc">{{ p.sched }}</span></td>
-          <td><div style="display:flex;gap:2px"><div v-for="r in 5" :key="r" style="width:9px;height:9px;border-radius:2px" :style="{background:r<=p.risk?'var(--primary)':'var(--surface-2)',border:r<=p.risk?'none':'1px solid var(--border)'}"></div></div></td>
-        </tr>
-      </tbody></table></div>
     </div>
 
     <!-- ══ TODOS ══ -->
-    <div v-if="page==='todos'" class="page-enter">
-      <div class="ph"><div><div class="ph-title">나의 <em>할일</em></div><div class="ph-sub">18건 미완료</div></div><button class="tb-btn btn-primary" @click="modal=true">＋ 추가</button></div>
-      <div class="g2">
-        <div class="card"><div class="card-header"><div class="card-header-left"><div class="status-dot dot-red"></div><div class="card-title">높음 우선순위</div></div></div><div class="card-body"><div class="todo-row" v-for="(td,i) in hiTodos" :key="i" @click="td.done=!td.done"><span class="todo-chk">{{ td.done?'✅':'⬜' }}</span><div style="flex:1"><div class="todo-title" :class="{done:td.done}">{{ td.txt }}</div><div class="todo-meta"><span class="tag t-red">{{ td.proj }}</span><span class="todo-due">📅 {{ td.due }}</span></div></div><button class="tb-btn btn-ghost" style="padding:3px 9px;font-size:11px;flex-shrink:0" @click.stop="go('email')">원본</button></div></div></div>
-        <div class="card"><div class="card-header"><div class="card-header-left"><div class="status-dot dot-yellow"></div><div class="card-title">보통 우선순위</div></div></div><div class="card-body"><div class="todo-row" v-for="(td,i) in medTodos" :key="i" @click="td.done=!td.done"><span class="todo-chk">{{ td.done?'✅':'⬜' }}</span><div style="flex:1"><div class="todo-title" :class="{done:td.done}">{{ td.txt }}</div><div class="todo-meta"><span class="tag t-blue">{{ td.proj }}</span><span class="todo-due">📅 {{ td.due }}</span></div></div></div></div></div>
-      </div>
-    </div>
-
-    <!-- ══ TIMELINE ══ -->
-    <div v-if="page==='timeline'" class="page-enter">
-      <div class="ph"><div><div class="ph-title">활동 <em>타임라인</em></div></div></div>
-      <div class="g2">
-        <div class="card"><div class="card-header"><div class="card-title">오늘 활동</div></div><div class="card-body"><div v-for="t in allTl.slice(0,5)" :key="t.time" class="tl-item"><div class="tl-dot" :class="t.c"><div class="tl-inner"></div></div><div class="tl-body"><div class="tl-time">{{ t.time }}</div><div class="tl-text" v-html="t.txt"></div></div></div></div></div>
-        <div class="card"><div class="card-header"><div class="card-title">어제 활동</div></div><div class="card-body"><div v-for="t in allTl.slice(5)" :key="t.time" class="tl-item"><div class="tl-dot" :class="t.c"><div class="tl-inner"></div></div><div class="tl-body"><div class="tl-time">{{ t.time }}</div><div class="tl-text" v-html="t.txt"></div></div></div></div></div>
-      </div>
-    </div>
-
-    <!-- ══════════════════════════════════
-         REPORT PAGE (NEW)
-    ══════════════════════════════════ -->
-    <div v-if="page==='report'" class="page-enter">
-      <div class="ph">
-        <div><div class="ph-title">분석 <em>리포트</em></div><div class="ph-sub">2026년 5월 기준 · AI 자동 생성</div></div>
-        <div class="ph-actions">
-          <button class="tb-btn btn-ghost">📅 기간 설정</button>
-          <button class="tb-btn btn-ghost">📤 PDF 내보내기</button>
-          <button class="tb-btn btn-primary">🔄 리포트 재생성</button>
-        </div>
-      </div>
-
-      <!-- Summary KPI -->
-      <div class="report-kpi">
-        <div class="rk">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <div><div class="rk-val">147</div><div class="rk-label">이번 달 총 이슈 발생</div></div>
-            <span style="font-size:24px">📊</span>
-          </div>
-          <div class="rk-change rc-bad">▲ 전월 대비 +12건 (+9%)</div>
-          <div class="sbar" style="margin-top:10px">
-            <div class="sbar-seg" style="width:35%;background:var(--primary)"></div>
-            <div class="sbar-seg" style="width:28%;background:var(--s-warning)"></div>
-            <div class="sbar-seg" style="width:22%;background:var(--s-info)"></div>
-            <div class="sbar-seg" style="width:15%;background:var(--s-success)"></div>
-          </div>
-          <div style="display:flex;gap:8px;margin-top:5px;font-size:10px;color:var(--text-3);font-family:'Noto Sans KR',sans-serif">
-            <span>🔴 크리티컬 35%</span><span>🟡 높음 28%</span><span>🔵 보통 22%</span><span>🟢 낮음 15%</span>
-          </div>
-        </div>
-        <div class="rk">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <div><div class="rk-val" style="color:var(--s-success)">89%</div><div class="rk-label">이슈 해결률</div></div>
-            <span style="font-size:24px">✅</span>
-          </div>
-          <div class="rk-change rc-good">▲ 전월 대비 +4.2%p 개선</div>
-          <div class="prg" style="margin-top:12px;height:8px"><div class="prg-fill" style="width:89%;background:var(--s-success)"></div></div>
-          <div style="font-size:11px;color:var(--text-3);margin-top:5px;font-family:'Noto Sans KR',sans-serif">미해결 16건 · 평균 해결 3.5일</div>
-        </div>
-        <div class="rk">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <div><div class="rk-val" style="color:var(--s-info)">1,284</div><div class="rk-label">AI 처리 이메일 수</div></div>
-            <span style="font-size:24px">🤖</span>
-          </div>
-          <div class="rk-change rc-good">자동 처리율 95% · 수동 65건</div>
-          <div class="prg" style="margin-top:12px;height:8px"><div class="prg-fill" style="width:95%;background:var(--s-info)"></div></div>
-          <div style="font-size:11px;color:var(--text-3);margin-top:5px;font-family:'Noto Sans KR',sans-serif">이슈 추출 312건 · 할일 추출 487건</div>
-        </div>
-      </div>
-
-      <div class="g2">
-        <!-- 이슈 트렌드 -->
-        <div class="card">
-          <div class="card-header"><div class="card-header-left"><div class="status-dot dot-blue"></div><div><div class="card-title">월별 이슈 발생 추이</div><div class="card-subtitle">최근 6개월</div></div></div></div>
-          <div class="card-body">
-            <div style="display:flex;align-items:flex-end;gap:10px;height:120px;padding-top:10px">
-              <div v-for="m in monthlyData" :key="m.month" class="bc-col">
-                <div class="bc-val">{{ m.total }}</div>
-                <div style="width:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;flex:1">
-                  <div :style="{height:((m.crit/m.total)*100)+'%',background:'var(--primary)',borderRadius:'3px 3px 0 0',minHeight:'3px'}"></div>
-                  <div :style="{height:((m.high/m.total)*100)+'%',background:'var(--s-warning)',minHeight:'3px'}"></div>
-                  <div :style="{height:((m.med/m.total)*100)+'%',background:'var(--s-info)',minHeight:'3px'}"></div>
-                </div>
-                <div class="bc-lbl">{{ m.month }}</div>
-              </div>
-            </div>
-            <div style="display:flex;gap:12px;margin-top:10px">
-              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-2)"><div style="width:10px;height:10px;border-radius:2px;background:var(--primary)"></div>크리티컬</div>
-              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-2)"><div style="width:10px;height:10px;border-radius:2px;background:var(--s-warning)"></div>높음</div>
-              <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-2)"><div style="width:10px;height:10px;border-radius:2px;background:var(--s-info)"></div>보통</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 프로젝트별 이슈 분포 -->
-        <div class="card">
-          <div class="card-header"><div class="card-header-left"><div class="status-dot dot-red"></div><div><div class="card-title">프로젝트별 이슈 현황</div></div></div></div>
-          <div class="card-body">
-            <div v-for="p in projIssueStats" :key="p.name" class="stat-row">
-              <div class="stat-label">
-                <span style="font-size:12.5px;font-weight:600;color:var(--text-1)">{{ p.name }}</span>
-              </div>
-              <div class="stat-bar-wrap">
-                <div class="prg" style="flex:1;height:8px"><div class="prg-fill" :style="{width:p.pct+'%',background:p.color}"></div></div>
-                <span style="font-size:12px;font-weight:700;width:24px;text-align:right" :style="{color:p.color}">{{ p.cnt }}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="g32">
-        <!-- 분야별 분포 도넛 -->
-        <div class="card">
-          <div class="card-header"><div class="card-header-left"><div class="status-dot dot-yellow"></div><div><div class="card-title">분야별 이슈 분포</div><div class="card-subtitle">전체 기간 누적</div></div></div></div>
-          <div class="card-body">
-            <div class="donut-wrap">
-              <svg class="donut-svg" width="120" height="120" viewBox="0 0 120 120">
-                <circle cx="60" cy="60" r="46" fill="none" stroke="var(--surface-2)" stroke-width="18"/>
-                <!-- segments: 설계35, 조달25, 시공20, 계약12, 기자재8 -->
-                <circle cx="60" cy="60" r="46" fill="none" stroke="var(--c1)" stroke-width="18" stroke-dasharray="101 188" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
-                <circle cx="60" cy="60" r="46" fill="none" stroke="var(--c2)" stroke-width="18" stroke-dasharray="72 217" stroke-dashoffset="-101" transform="rotate(-90 60 60)"/>
-                <circle cx="60" cy="60" r="46" fill="none" stroke="var(--c3)" stroke-width="18" stroke-dasharray="58 231" stroke-dashoffset="-173" transform="rotate(-90 60 60)"/>
-                <circle cx="60" cy="60" r="46" fill="none" stroke="var(--s-purple)" stroke-width="18" stroke-dasharray="35 254" stroke-dashoffset="-231" transform="rotate(-90 60 60)"/>
-                <circle cx="60" cy="60" r="46" fill="none" stroke="var(--c5)" stroke-width="18" stroke-dasharray="23 266" stroke-dashoffset="-266" transform="rotate(-90 60 60)"/>
-                <text x="60" y="56" text-anchor="middle" fill="var(--text-1)" font-size="16" font-weight="800">42</text>
-                <text x="60" y="70" text-anchor="middle" fill="var(--text-3)" font-size="9">건</text>
-              </svg>
-              <div class="donut-legend">
-                <div class="dl-row" v-for="d in donutData" :key="d.l"><div class="dl-dot" :style="{background:d.c}"></div><span class="dl-label">{{ d.l }}</span><span class="dl-val">{{ d.pct }}%</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- AI 분석 효과 -->
-        <div class="card">
-          <div class="card-header"><div class="card-header-left"><div class="status-dot dot-green"></div><div class="card-title">AI 도입 효과</div></div></div>
-          <div class="card-body">
-            <div class="stat-row"><div class="stat-label">수작업 절감 시간</div><div class="stat-value" style="color:var(--s-success)">월 320시간</div></div>
-            <div class="stat-row"><div class="stat-label">이슈 평균 감지 시간</div><div class="stat-value" style="color:var(--s-info)">2.3분</div></div>
-            <div class="stat-row"><div class="stat-label">이슈 누락 건수</div><div class="stat-value" style="color:var(--s-success)">0건</div></div>
-            <div class="stat-row"><div class="stat-label">공기 지연 예방 건수</div><div class="stat-value" style="color:var(--primary)">8건</div></div>
-            <div class="stat-row"><div class="stat-label">절감 예상 비용 (LD)</div><div class="stat-value" style="color:var(--s-success)">₩2.4억</div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- AI 인사이트 박스 -->
-      <div class="card" style="margin-bottom:14px">
-        <div class="card-header"><div class="card-header-left"><div class="ai-badge" style="font-size:11px;padding:3px 10px">🤖 AI INSIGHT</div><div class="card-title" style="margin-left:4px">이번 달 AI 분석 인사이트</div></div><span class="card-action">전체 보기</span></div>
-        <div class="card-body">
-          <div class="g3">
-            <div v-for="ins in insights" :key="ins.title" style="padding:14px;background:var(--surface-2);border-radius:10px;border:1px solid var(--border)">
-              <div style="font-size:20px;margin-bottom:7px">{{ ins.icon }}</div>
-              <div style="font-size:13px;font-weight:700;color:var(--text-1);margin-bottom:4px;font-family:'Noto Sans KR',sans-serif">{{ ins.title }}</div>
-              <div style="font-size:12px;color:var(--text-2);line-height:1.6;font-family:'Noto Sans KR',sans-serif">{{ ins.desc }}</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ══════════════════════════════════
-         SETTINGS PAGE (NEW)
-    ══════════════════════════════════ -->
-    <div v-if="page==='settings'" class="page-enter">
-      <div class="ph">
-        <div><div class="ph-title">시스템 <em>설정</em></div><div class="ph-sub">EPC AI 사업관리 시스템 환경 설정</div></div>
-        <div c
-        <div class="ph-actions"><button class="tb-btn btn-primary" onclick="document.querySelector('#app').__vue_app__.config.globalProperties.$toast && alert('저장')">💾 설정 저장</button></div>
-      </div>
-
+    <div v-if="pg==='todos'" class="pe">
+      <div class="ph"><div><div class="ph-t">할일 <em>(To-Do)</em></div><div class="ph-s">{{ role==='member'?'나의 할일':role==='leader'?'팀 할일':'전사 할일' }} · {{ todos.filter(t=>!t.done).length }}건 미완료</div></div><div class="ph-a"><button class="tbtn bg">▽ 필터</button><button class="tbtn bp" @click="modal=true">+ 할일 추가</button></div></div>
+      <div class="tabs"><div class="tab" :class="{on:ttab==='all'}" @click="ttab='all'">전체</div><div class="tab" :class="{on:ttab==='today'}" @click="ttab='today'">📅 오늘 마감</div><div class="tab" :class="{on:ttab==='late'}" @click="ttab='late'">🔴 지연</div><div class="tab" :class="{on:ttab==='done'}" @click="ttab='done'">✅ 완료</div></div>
       <div class="g2">
         <div>
-          <div class="card" style="margin-bottom:14px">
-            <div class="card-header"><div class="card-header-left"><div class="ai-badge">🤖 AI</div><div class="card-title" style="margin-left:4px">AI 분석 설정</div></div></div>
-            <div class="card-body">
-              <div class="setting-row"><div class="setting-info"><div class="setting-label">자동 이메일 분석</div><div class="setting-desc">수신 이메일 실시간 AI 자동 분석</div></div><div class="sw" :class="{on:sw.autoAnalysis}" @click="sw.autoAnalysis=!sw.autoAnalysis"><div class="sw-knob"></div></div></div>
-              <div class="setting-row"><div class="setting-info"><div class="setting-label">이슈 자동 분류</div><div class="setting-desc">AI가 이슈를 분야/우선순위별로 자동 분류</div></div><div class="sw" :class="{on:sw.autoClassify}" @click="sw.autoClassify=!sw.autoClassify"><div class="sw-knob"></div></div></div>
-              <div class="setting-row"><div class="setting-info"><div class="setting-label">할일 자동 추출</div><div class="setting-desc">이메일에서 Action Item 자동 추출</div></div><div class="sw" :class="{on:sw.autoTodo}" @click="sw.autoTodo=!sw.autoTodo"><div class="sw-knob"></div></div></div>
-              <div class="setting-row"><div class="setting-info"><div class="setting-label">AI 분석 모델</div><div class="setting-desc">분석에 사용할 Claude 모델 선택</div></div><select class="f-input f-select" style="width:160px;padding:6px 10px"><option>Claude Sonnet 4</option><option>Claude Opus 4</option></select></div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-header"><div class="card-title">🔔 알림 설정</div></div>
-            <div class="card-body">
-              <div class="setting-row"><div class="setting-info"><div class="setting-label">크리티컬 이슈 즉시 알림</div><div class="setting-desc">크리티컬 이슈 감지 시 즉시 Push 발송</div></div><div class="sw" :class="{on:sw.critNotif}" @click="sw.critNotif=!sw.critNotif"><div class="sw-knob"></div></div></div>
-              <div class="setting-row"><div class="setting-info"><div class="setting-label">마감일 D-3 리마인더</div><div class="setting-desc">할일 마감 3일 전 자동 알림</div></div><div class="sw" :class="{on:sw.dueSoon}" @click="sw.dueSoon=!sw.dueSoon"><div class="sw-knob"></div></div></div>
-              <div class="setting-row"><div class="setting-info"><div class="setting-label">Teams 채널 알림</div><div class="setting-desc">Microsoft Teams 채널 연동 알림</div></div><div class="sw" :class="{on:sw.teamsNotif}" @click="sw.teamsNotif=!sw.teamsNotif"><div class="sw-knob"></div></div></div>
-              <div class="setting-row"><div class="setting-info"><div class="setting-label">이메일 일일 요약</div><div class="setting-desc">오전 8시 일일 이슈/할일 요약 발송</div></div><div class="sw" :class="{on:sw.dailySummary}" @click="sw.dailySummary=!sw.dailySummary"><div class="sw-knob"></div></div></div>
+          <div class="sg">
+            <div class="sg-h"><div class="sg-ht"><div class="sg-dot" style="background:var(--dn)"></div>높음 우선순위</div><span class="sg-cnt">{{ todos.filter(t=>t.pri==='high'&&!t.done).length }}건 미완료</span></div>
+            <div class="sg-b">
+              <div class="td2" :class="{done:t.done}" v-for="(t,i) in todos.filter(t=>t.pri==='high')" :key="i" @click="t.done=!t.done">
+                <div class="td2-chk"><span class="td2-ck">✓</span></div>
+                <div class="td2-body"><div class="td2-t" :class="{done:t.done}">{{ t.title }}</div><div class="td2-m"><span class="tag tr">{{ t.proj }}</span><span class="tag tgr">{{ t.who }}</span><span class="td2-due" :class="{late:t.late}">📅 {{ t.due }}</span></div></div>
+                <span class="td2-src" @click.stop="go('email')">원본</span>
+              </div>
             </div>
           </div>
         </div>
         <div>
-          <div class="card" style="margin-bottom:14px">
-            <div class="card-header"><div class="card-title">✉ 이메일 연동</div></div>
-            <div class="card-body">
-              <div class="f-row"><label class="f-label">이메일 서버 (Exchange/Outlook)</label><input class="f-input" value="exchange.doosan.com" /></div>
-              <div class="f-row"><label class="f-label">계정 이메일</label><input class="f-input" value="pm.park@doosan.com" /></div>
-              <div class="f-row"><label class="f-label">동기화 주기</label><select class="f-input f-select"><option>실시간 (Push)</option><option>5분마다</option><option>15분마다</option></select></div>
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--s-success-bg);border:1px solid var(--s-success-border);border-radius:8px;font-size:12.5px;font-family:&#39;Noto Sans KR&#39;,sans-serif"><span style="color:var(--s-success);font-weight:700">● 연결됨</span><span style="color:var(--text-2)">마지막 동기화: 방금 전</span><button class="tb-btn btn-ghost" style="padding:4px 10px;font-size:11.5px">재연결</button></div>
-            </div>
-          </div>
-          <div class="card" style="margin-bottom:14px">
-            <div class="card-header"><div class="card-title">🎨 화면 & 테마</div></div>
-            <div class="card-body">
-              <div class="setting-row"><div class="setting-info"><div class="setting-label">다크 모드</div><div class="setting-desc">현재: {{ isDark ? "다크 모드" : "라이트 모드" }}</div></div><div class="sw" :class="{on:isDark}" @click="toggleTheme"><div class="sw-knob"></div></div></div>
-              <div class="setting-row"><div class="setting-info"><div class="setting-label">언어</div></div><select class="f-input f-select" style="width:120px;padding:5px 10px"><option>한국어</option><option>English</option></select></div>
-              <div class="setting-row"><div class="setting-info"><div class="setting-label">날짜 형식</div></div><select class="f-input f-select" style="width:160px;padding:5px 10px"><option>YYYY-MM-DD</option><option>DD/MM/YYYY</option></select></div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-header"><div class="card-title">🔗 시스템 연동</div></div>
-            <div class="card-body">
-              <div v-for="sys in integrations" :key="sys.name" class="setting-row">
-                <div class="setting-info"><div class="setting-label">{{ sys.icon }} {{ sys.name }}</div><div class="setting-desc">{{ sys.desc }}</div></div>
-                <span class="pill" :class="sys.connected?&#39;pl-ok&#39;:&#39;pl-gray&#39;">{{ sys.connected?"연결됨":"미연결" }}</span>
+          <div cla
+          <div class="sg">
+            <div class="sg-h"><div class="sg-ht"><div class="sg-dot" style="background:var(--wa)"></div>보통 우선순위</div><span class="sg-cnt">{{ todos.filter(t=>t.pri==='med'&&!t.done).length }}건 미완료</span></div>
+            <div class="sg-b">
+              <div class="td2" :class="{done:t.done}" v-for="(t,i) in todos.filter(t=>t.pri==='med')" :key="i" @click="t.done=!t.done">
+                <div class="td2-chk"><span class="td2-ck">✓</span></div>
+                <div class="td2-body"><div class="td2-t" :class="{done:t.done}">{{ t.title }}</div><div class="td2-m"><span class="tag tb2">{{ t.proj }}</span><span class="tag tgr">{{ t.who }}</span><span class="td2-due" :class="{late:t.late}">📅 {{ t.due }}</span></div></div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KANBAN -->
+    <div v-if="pg==='kanban'" class="pe">
+      <div class="ph"><div><div class="ph-t">칸반 <em>보드</em></div></div></div>
+      <div class="kanban">
+        <div class="kbc" v-for="col in kanban" :key="col.id">
+          <div class="kbc-h"><div class="kbc-t"><div class="kbc-dt" :style="{background:col.color}"></div>{{ col.title }}</div><div class="kbc-n">{{ col.cards.length }}</div></div>
+          <div><div class="kbc-c" v-for="c in col.cards" :key="c.id" @click="modal=true"><div class="kbc-ct">{{ c.title }}</div><div style="display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap"><span class="tag" :class="c.tc">{{ c.tag }}</span><span v-if="c.urgent" class="tag tr">긴급</span></div><div class="kbc-ft"><div class="kbc-dt2">{{ c.due }}</div><div class="mav" :title="c.who">{{ c.who[0] }}</div></div></div></div>
+          <div class="kbc-add" @click="modal=true">＋ 추가</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div v-if="pg==='projects'" class="pe">
+      <div class="ph"><div><div class="ph-t">프로젝트 <em>현황</em></div></div></div>
+      <div class="card">
+        <table class="dt"><thead><tr><th>프로젝트명</th><th>코드</th><th>발주처</th><th>PM</th><th>공정률</th><th>이슈</th><th>공기 상태</th><th>리스크</th></tr></thead><tbody>
+          <tr v-for="p in allProjs" :key="p.nm">
+            <td class="tdb">{{ p.nm }}</td><td style="font-size:10.5px;color:var(--t3)">{{ p.code }}</td><td>{{ p.cl }}</td><td style="color:var(--pr);font-weight:700">{{ p.pm }}</td>
+            <td><div style="display:flex;align-items:center;gap:6px"><div class="prg" style="flex:1"><div class="prg-f" :style="{width:p.pct+'%',background:p.color}"></div></div><span style="font-size:11.5px;font-weight:800" :style="{color:p.color}">{{ p.pct }}%</span></div></td>
+            <td style="text-align:center"><span style="font-weight:800;font-size:13px" :style="{color:p.iss>3?'var(--dn)':'var(--wa)'}">{{ p.iss }}</span></td>
+            <td><span class="pill" :class="p.sc">{{ p.sched }}</span></td>
+            <td><div style="display:flex;gap:2px"><div v-for="r in 5" :key="r" style="width:9px;height:9px;border-radius:2px" :style="{background:r<=p.risk?'var(--pr)':'var(--sf2)',border:r<=p.risk?'none':'1px solid var(--bd)'}"></div></div></td>
+          </tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <!-- 요구사항 -->
+    <div v-if="pg==='req'" class="pe">
+      <div class="ph"><div><div class="ph-t">요구사항 <em>관리</em></div><div class="ph-s">고객사 16개 요구사항 · PoC/구축 구분 · V0.1</div></div></div>
+      <div class="card">
+        <div class="cb">
+          <div class="req-row" v-for="r in reqs" :key="r.id">
+            <div class="req-id">{{ r.id }}</div>
+            <div style="flex:1"><div class="req-txt">{{ r.req }}</div><div class="req-note" v-if="r.note">💬 {{ r.note }}</div></div>
+            <div class="req-st"><span class="pill" :class="r.poc?'pok':'pin'" style="white-space:nowrap">{{ r.poc?'✓ PoC':'구축 단계' }}</span></div>
           </div>
         </div>
       </div>
@@ -1164,203 +894,215 @@ html, body {
 </div>
 
 <!-- MODAL -->
-<div class="modal-overlay" v-if="modal" @click.self="modal=false">
+<div class="mov" v-if="modal" @click.self="modal=false">
   <div class="modal">
-    <div class="modal-header"><div class="modal-title">이슈 / 할일 등록</div><div class="modal-close" @click="modal=false">✕</div></div>
-    <div class="modal-body">
-      <div class="f-row"><div style="font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:5px">유형</div>
-        <div class="type-toggle"><button class="type-btn" :class="{active:mtype===&#39;issue&#39;}" @click="mtype=&#39;issue&#39;">⚠ 이슈</button><button class="type-btn" :class="{active:mtype===&#39;todo&#39;}" @click="mtype=&#39;todo&#39;">✅ 할일</button></div>
+    <div class="mh"><div class="mt">이슈 / 할일 신규 등록</div><div class="mcl" @click="modal=false">✕</div></div>
+    <div class="mb">
+      <div class="fr"><div class="fl">유형</div>
+        <div class="ttype"><button class="ttp" :class="{on:mtype==='issue'}" @click="mtype='issue'">⚠ 이슈</button><button class="ttp" :class="{on:mtype==='todo'}" @click="mtype='todo'">✅ 할일 (To-Do)</button></div>
       </div>
-      <div class="f-row"><label class="f-label">제목 *</label><input class="f-input" v-model="mtitle" placeholder="제목을 입력하세요" /></div>
-      <div class="f-2">
-        <div class="f-row"><label class="f-label">프로젝트</label><select class="f-input" style="appearance:none"><option v-for="p in pnames" :key="p">{{ p }}</option></select></div>
-        <div class="f-row"><label class="f-label">우선순위</label><select class="f-input" style="appearance:none"><option>🔴 크리티컬</option><option>🟠 높음</option><option>🟡 보통</option><option>🟢 낮음</option></select></div>
+      <div class="fr"><label class="fl">제목 *</label><input class="fi" v-model="mtitle" placeholder="이슈 또는 할일 제목" /></div>
+      <div class="f2">
+        <div class="fr"><label class="fl">프로젝트</label><select class="fi" style="appearance:none;cursor:pointer"><option>Doha RO (W16014)</option><option>Nairyah (W23015)</option><option>Sharqiyah IWP</option></select></div>
+        <div class="fr"><label class="fl">우선순위</label><select class="fi" style="appearance:none;cursor:pointer"><option>HIGH (즉시대응)</option><option>MED (통상대응)</option><option>LOW (참고)</option></select></div>
       </div>
-      <div class="f-2">
-        <div class="f-row"><label class="f-label">분야</label><select class="f-input" style="appearance:none"><option>설계</option><option>조달</option><option>시공</option><option>계약</option><option>기자재</option></select></div>
-        <div class="f-row"><label class="f-label">담당자</label><select class="f-input" style="appearance:none"><option>박성민</option><option>김민준</option><option>이수진</option><option>최현우</option></select></div>
+      <div class="f2">
+        <div class="fr"><label class="fl">카테고리</label><select class="fi" style="appearance:none;cursor:pointer"><option>안전</option><option>장애</option><option>계약변경</option><option>기타</option></select></div>
+        <div class="fr"><label class="fl">담당자</label><select class="fi" style="appearance:none;cursor:pointer"><option>조동인 (PM장)</option><option>이재범 (수석)</option><option>안수영 (수석)</option><option>이정용 (선임)</option></select></div>
       </div>
-      <div class="f-row"><label class="f-label">마감일</label><input type="date" class="f-input" value="2026-06-15" /></div>
-      <div class="f-row"><label class="f-label">상세 내용</label><textarea class="f-input" rows="3" placeholder="상세 내용을 입력하세요..." style="resize:vertical;line-height:1.6"></textarea></div>
-      <div class="ai-note">🤖 <strong>AI 어시스트:</strong> 관련 이메일 3건에서 유사 이슈 감지. <a @click="toast(&#39;✅&#39;,&#39;연결 완료&#39;,&#39;관련 이슈 자동 연결 완료&#39;)">자동 연결하기</a></div>
+      <div class="fr"><label class="fl">마감일</label><input type="date" class="fi" value="2025-12-31" /></div>
+      <div class="fr"><label class="fl">상세 내용</label><textarea class="fi" rows="3" placeholder="이슈 상세 내용 또는 AI 추출 근거 원문..." style="resize:vertical;line-height:1.6"></textarea></div>
+      <div class="ai-note">🤖 <strong>AI 어시스트:</strong> 관련 메일 스레드 3건에서 유사 이슈 감지. <a>자동 연결하기</a></div>
     </div>
-    <div class="modal-footer"><button class="tb-btn btn-ghost" @click="modal=false">취소</button><button class="tb-btn btn-primary" @click="saveModal">💾 저장 및 알림 발송</button></div>
+    <div class="mf"><button class="tbtn bg" @click="modal=false">취소</button><button class="tbtn bp" @click="saveModal">💾 EPIC에 등록</button></div>
   </div>
 </div>
 
-<div class="toast-wrap">
-  <div class="toast" v-for="t in toasts" :key="t.id">
-    <div><div class="toast-title">{{ t.ico }} {{ t.title }}</div><div class="toast-body">{{ t.body }}</div></div>
-  </div>
-</div>
+<div class="tw"><div class="toast" v-for="t in toasts" :key="t.id"><div><div class="tt">{{ t.ico }} {{ t.title }}</div><div class="tb_">{{ t.body }}</div></div></div></div>
 
 </div>
 <script>
 const { createApp, ref, reactive, computed, onMounted } = Vue;
 createApp({
   setup() {
-    const page = ref('dashboard');
+    const pg = ref('dash');
     const q = ref('');
     const modal = ref(false);
     const mtype = ref('issue');
     const mtitle = ref('');
     const itab = ref('all');
-    const selEmail = ref(null);
+    const ttab = ref('all');
+    const selE = ref(null);
+    const selI = ref(null);
     const toasts = ref([]);
-    const emailCnt = ref(12);
-    const isDark = ref(false);
+    const emailCnt = ref(8);
+    const hitlCnt = ref(12);
+    const isDark = ref(true);
+    const role = ref('member');
+    const today = '2025-12-11 (Wed) KST';
 
-    function toggleTheme() {
-      isDark.value = !isDark.value;
-      document.documentElement.setAttribute('data-theme', isDark.value ? 'dark' : 'light');
-    }
-
-    const pageMap = {
-      dashboard:{ parent:'EPC AI', name:'통합 대시보드' },
-      email:    { parent:'AI 분석', name:'이메일 AI 분석' },
-      issues:   { parent:'AI 분석', name:'이슈 관리' },
-      todos:    { parent:'AI 분석', name:'할일 To-Do' },
-      kanban:   { parent:'프로젝트', name:'칸반 보드' },
-      projects: { parent:'프로젝트', name:'프로젝트 현황' },
-      timeline: { parent:'리포트', name:'활동 타임라인' },
-      report:   { parent:'리포트', name:'분석 리포트' },
-      settings: { parent:'설정', name:'시스템 설정' },
+    const roleMap = {
+      member:{ user:'이정용 선임', title:'Plant EPC Water Warranty/O&M PM', av:'이' },
+      leader:{ user:'조동인 PM장', title:'Water Warranty/O&M PM팀', av:'조' },
+      exec:  { user:'김대우 상무', title:'EPC사업관리본부', av:'김' },
     };
-    const pageParent = computed(() => pageMap[page.value]?.parent || '');
-    const pageName   = computed(() => pageMap[page.value]?.name || '');
+    const roleUser  = computed(() => roleMap[role.value].user);
+    const roleTitle = computed(() => roleMap[role.value].title);
+    const roleAv    = computed(() => roleMap[role.value].av);
+    const pgMap = { dash:'통합 대시보드', email:'이메일 AI 분석', hitl:'HITL 검토 큐', issues:'이슈 목록', todos:'할일 To-Do', kanban:'칸반 보드', projects:'프로젝트 현황', req:'요구사항 관리' };
+    const pgName = computed(() => pgMap[pg.value] || '');
 
-    const bars = [
-      { l:'설계', n:12, pct:85, color:'var(--c1)' },
-      { l:'조달', n:9,  pct:62, color:'var(--c2)' },
-      { l:'시공', n:8,  pct:55, color:'var(--c3)' },
-      { l:'계약', n:6,  pct:42, color:'var(--s-purple)' },
-      { l:'기자재', n:7, pct:95, color:'var(--c5)' },
+    function toggleTheme() { isDark.value=!isDark.value; document.documentElement.setAttribute('data-theme',isDark.value?'dark':'light'); }
+    function setRole(r) { role.value=r; pg.value='dash'; }
+    function go(p) { pg.value=p; }
+
+    const issues = reactive([
+      { id:1, title:'Doha RO/O&M VISA Bond 2차 연장 기간 재조정 (6개월→1년)', pri:'crit', priority:'크리티컬', cat:'계약변경', tc:'tp', proj:'Doha RO', who:'조동인', due:'2025-12-31', status:'미조치', pc:'ppr', hl:'new', hlabel:'NEW', quote:'Beneficiary 요청 공문상 아래와 같이 1년 요청하여 보증서의 1년 연장을 해야할 것으로 판단됩니다.', linkedTodos:[{title:'VISA Bond 1년 연장 품의서 작성',who:'조동인',due:'2025-12-20',done:false}]},
+      { id:2, title:'Doha O&M PJT KWD 기성 수금 지연 (약 35억원)', pri:'crit', priority:'크리티컬', cat:'계약변경', tc:'tp', proj:'Doha RO', who:'안수영', due:'2025-12-31', status:'조치중', pc:'ppr', hl:'mod', hlabel:'수정', quote:'KWD는 전액 지연 중으로 원화 환산 시 약 35억원에 해당합니다.', linkedTodos:[{title:'MEW 수금 일정 재확인',who:'안수영',due:'2025-12-15',done:false}]},
+      { id:3, title:'계약서 Membrane 교체율 기준 불일치 (Vol.1 vs Vol.5)', pri:'high', priority:'높음', cat:'계약변경', tc:'tp', proj:'Doha RO', who:'이재범', due:'2026-01-10', status:'미조치', pc:'pwa', hl:'new', hlabel:'NEW', quote:'계약서 Vol.1에는 연 10% 규정, Vol.5 section 6에는 2nd pass 기준 8%로 상이하게 명시.', linkedTodos:[{title:'계약서 비교 검토 의견서 작성',who:'이정용',due:'2025-12-20',done:false}]},
+      { id:4, title:'Doha Cost Claim 제출 시 MEW 금액 고착화 리스크', pri:'high', priority:'높음', cat:'계약변경', tc:'tp', proj:'Doha RO', who:'이재범', due:'2026-01-15', status:'미조치', pc:'pwa', hl:'new', hlabel:'NEW', quote:'첨부 파일을 제출하면, 앞으로 추가해야 할 사항이 많은데 혹시라도 MEW에서 Claim을 금액을 확정해버리는거 아닌지 걱정이 됩니다.', linkedTodos:[{title:'Cost Claim 최종 금액 확정 검토',who:'조동인',due:'2025-12-20',done:false}]},
+      { id:5, title:'Doha RO Stage-1 Trip/Shutdown (2025-11-07) DWPS 운영미흡', pri:'high', priority:'높음', cat:'장애', tc:'tg2', proj:'Doha RO', who:'안수영', due:'2025-12-15', status:'조치중', pc:'pwa', hl:'app', hlabel:'승인', quote:'11월 7일 DAF/Autostrainer 오작동으로 DWPS Operator 대처 미흡, 전체 Plant Trip 발생.', linkedTodos:[{title:'DWPS 운영 매뉴얼 업데이트',who:'안수영',due:'2025-12-15',done:false}]},
+    ]);
+
+    const myIssues = computed(() => issues.filter(i=>i.who==='이재범'||i.who==='이정용').slice(0,3));
+
+    const todos = reactive([
+      { title:'TCC 기성청구 가능 여부 확인 (이정용→안수영)', proj:'Doha RO', who:'이정용', due:'2025-12-10', pri:'high', done:false, late:true },
+      { title:'VISA Bond 1년 연장 품의서 작성 및 결재', proj:'Doha RO', who:'조동인', due:'2025-12-20', pri:'high', done:false, late:false },
+      { title:'Membrane 교체율 계약서 비교 검토 의견서', proj:'Doha RO', who:'이재범', due:'2025-12-20', pri:'high', done:false, late:false },
+      { title:'Cost Claim 제출 전 최종 금액 확정 검토', proj:'Doha RO', who:'이재범', due:'2025-12-20', pri:'high', done:false, late:false },
+      { title:'Al Ansab STP ph.2 정산완료일 EWS 등록', proj:'Doha RO', who:'이상협', due:'2025-12-31', pri:'high', done:false, late:false },
+      { title:'Sharqiyah IWP 염소라인 컨설턴시 PO 발주 여부 결정', proj:'Sharqiyah IWP', who:'김근태', due:'2025-12-15', pri:'med', done:false, late:false },
+      { title:'25년 회계감사비용 O&M 예산 전환 사용 승인 요청', proj:'Doha RO', who:'조동인', due:'2025-12-15', pri:'med', done:false, late:false },
+      { title:'Doha 2026년 수금 840억 27년 이월 본사 승인', proj:'Doha RO', who:'조동인', due:'2025-12-15', pri:'med', done:false, late:false },
+      { title:'RO Membrane 교체 수량 DuPont 회신', proj:'Doha RO', who:'이재범', due:'2025-12-20', pri:'med', done:true, late:false },
+      { title:'귀임통보 처리 완료 (조동인 PM장)', proj:'Doha RO', who:'송민아', due:'2025-12-10', pri:'med', done:true, late:false },
+    ]);
+
+    const myTodos = computed(()=>todos.filter(t=>t.who==='이정용'||t.who==='이재범'));
+
+    const teamMembers = [
+      { name:'조동인', proj:'Doha RO', iss:5, todos:8, rate:70, hitl:76, late:2 },
+      { name:'이재범', proj:'Doha RO', iss:4, todos:6, rate:65, hitl:71, late:2 },
+      { name:'안수영', proj:'Doha RO', iss:3, todos:5, rate:82, hitl:85, late:0 },
+      { name:'이정용', proj:'Doha RO', iss:2, todos:4, rate:74, hitl:78, late:1 },
+      { name:'김근태', proj:'Sharqiyah IWP', iss:1, todos:3, rate:88, hitl:90, late:0 },
     ];
-    const tl = [
-      { time:'14:32', c:'red',    txt:'<strong>AI 감지:</strong> NGHI SON PJT 기자재 납기 리스크 분석 완료' },
-      { time:'13:15', c:'green',  txt:'<strong>이슈 해결:</strong> 김민준 — H2 설계 변경 승인 완료' },
-      { time:'11:08', c:'green',  txt:'<strong>할일 완료:</strong> 이수진 — 발주처 회의록 정리' },
-      { time:'09:44', c:'yellow', txt:'<strong>신규 이슈:</strong> Vendor 납기 지연 이메일 3건' },
-    ];
-    const allTl = [
-      ...tl,
-      { time:'어제 17:20', c:'blue',   txt:'<strong>AI 분석:</strong> 14건 이메일 자동 처리 완료' },
-      { time:'어제 15:11', c:'yellow', txt:'<strong>알림 발송:</strong> 최현우 — 시공 지연 D-1 경보' },
-      { time:'어제 10:00', c:'green',  txt:'<strong>주간 보고:</strong> AI 자동 요약 생성 완료' },
-    ];
-    const critIssues = [
-      { id:1, title:'기자재 납기 3주 지연 (Pump Set #3)', p:'critical', cat:'기자재', tc:'t-red',    due:'06/05', who:'김민준' },
-      { id:2, title:'H2 Reactor 설계 변경 미승인',        p:'critical', cat:'설계',   tc:'t-info',   due:'05/30', who:'이수진' },
-      { id:3, title:'발주처 변경 요청 미처리 (CR-047)',    p:'high',     cat:'계약',   tc:'t-yellow', due:'06/10', who:'최현우' },
-      { id:4, title:'시공 구간 C3 자재 부족 신고',         p:'high',     cat:'시공',   tc:'t-gray',   due:'06/03', who:'박성민' },
-    ];
-    const allIssues = [
-      { id:1, title:'기자재 납기 3주 지연 (Pump Set #3)', p:'critical', proj:'NGHI SON', cat:'기자재', tc:'t-red',    who:'김민준', due:'06/05', status:'조치중', sc:'pl-warn' },
-      { id:2, title:'H2 Reactor 설계 변경 미승인',        p:'critical', proj:'QAFAC',   cat:'설계',   tc:'t-info',   who:'이수진', due:'05/30', status:'미조치', sc:'pl-dn' },
-      { id:3, title:'CR-047 발주처 변경 미처리',           p:'high',     proj:'FEED PJT',cat:'계약',   tc:'t-yellow', who:'최현우', due:'06/10', status:'조치중', sc:'pl-warn' },
-      { id:4, title:'시공 C3 자재 부족',                   p:'high',     proj:'NGHI SON',cat:'시공',   tc:'t-gray',   who:'박성민', due:'06/03', status:'미조치', sc:'pl-dn' },
-      { id:5, title:'주간 보고 작성 지연',                 p:'medium',   proj:'QAFAC',   cat:'관리',   tc:'t-gray',   who:'김민준', due:'06/07', status:'완료',   sc:'pl-ok' },
-      { id:6, title:'Vendor 기술 검토 지연',               p:'medium',   proj:'FEED PJT',cat:'조달',   tc:'t-yellow', who:'이수진', due:'06/12', status:'조치중', sc:'pl-warn' },
-    ];
+
     const emails = reactive([
-      { id:1, from:'John Smith (Vendor)', subj:'Re: Pump Set Delivery Delay Notice', t:'14:32', done:true, color:'var(--primary)',
-        tags:[{l:'🚨 이슈',c:'t-red'},{l:'기자재',c:'t-yellow'}],
-        issues:[{t:'기자재 납기 3주 지연',d:'Pump Set #3 납기 6/26→7/17 변경. LD 리스크 발생.'}],
-        todos:[{txt:'납기 변경 영향도 분석 및 발주처 보고',who:'김민준',done:false},{txt:'대체 조달 방안 검토',who:'박성민',done:false}]},
-      { id:2, from:'QAFAC PMT', subj:'설계 변경 승인 요청 — H2 Reactor Rev.3', t:'13:15', done:true, color:'var(--s-info)',
-        tags:[{l:'✅ 할일',c:'t-info'}],
-        issues:[{t:'H2 Reactor 설계 변경 미승인',d:'Rev.3 도면 검토 후 5/30까지 승인 필요.'}],
-        todos:[{txt:'H2 Reactor Rev.3 도면 검토',who:'이수진',done:false}]},
-      { id:3, from:'이수진 (내부)', subj:'시공 C3 구간 자재 부족 보고', t:'11:08', done:false, color:'var(--s-warning)', tags:[{l:'대기 중',c:'t-gray'}], issues:[], todos:[] },
-      { id:4, from:'Procurement Team', subj:'MR-2024-08 자재 납품 일정 확인', t:'09:44', done:false, color:'var(--s-success)', tags:[{l:'대기 중',c:'t-gray'}], issues:[], todos:[] },
-      { id:5, from:'발주처 PMT', subj:'Monthly Progress Meeting 일정 조율', t:'어제', done:true, color:'var(--navy)', tags:[{l:'✅ 할일',c:'t-info'}], issues:[], todos:[{txt:'월간 진도 회의 참석 (6/3 10:00)',who:'박성민',done:false}]},
+      { id:1, from:'김진곤 수석 · 두산에너빌리티', subj:'RE: [Doha RO/O&M] VISA Bond 2차 연장 추진 보고', t:'2025-12-11', done:false, color:'var(--pr)', tags:[{l:'🚨 이슈',c:'tr'},{l:'계약변경',c:'tp'}], thread:'5 messages',
+        issues:[{t:'VISA Bond 2차 연장 기간 재조정 필요',d:'PAMP 발급 BG 만기 2025-12-31. 당초 6개월 보고했으나 Beneficiary 공문상 1년 요청.',q:'Beneficiary 요청 공문상 아래와 같이 1년 요청하여 보증서의 1년 연장을 해야할 것으로 판단됩니다.'}],
+        todos:[{txt:'VISA Bond 1년 연장 품의서 작성',who:'조동인',done:false},{txt:'발급은행 연장 가능 여부 확인',who:'이재범',done:false}]},
+      { id:2, from:'안수영 수석 · 두산에너빌리티', subj:'[Doha RO/O&M] 계약서 검토 - Membrane 교체', t:'2025-12-10', done:false, color:'var(--wa)', tags:[{l:'🚨 이슈',c:'tr'},{l:'계약변경',c:'tp'}], thread:'2 messages',
+        issues:[{t:'계약서 Membrane 교체율 기준 불일치',d:'Vol.1은 연 10%, Vol.5 section 6은 2nd pass 8%로 상이.',q:'계약서 Vol.1에는 Membrane 교체율은 연 10%를 넘지 말아야 한다는 규정을 확인했습니다.'}],
+        todos:[{txt:'계약서 Vol.1 vs Vol.5 비교 검토 의견서',who:'이재범',done:false}]},
+      { id:3, from:'이재범 수석 · 두산에너빌리티', subj:'RE: [Doha] 출장보고 11월30일 _ 정산 협상 보고', t:'2025-12-01', done:false, color:'var(--dn)', tags:[{l:'🚨 이슈',c:'tr'},{l:'HIGH',c:'tr'}], thread:'3 messages',
+        issues:[{t:'Doha Cost Claim MEW 금액 고착화 리스크',d:'Cost Claim 자료 제출 시 추가 반영 필요 사항 많으나 MEW가 최종 확정으로 간주할 우려.',q:'첨부 파일을 제출하면, 앞으로 추가해야 할 사항이 많은데 혹시라도 MEW에서 Claim을 금액을 확정해버리는거 아닌지 걱정이 됩니다.'}],
+        todos:[{txt:'Cost Claim 최종 금액 확정 전략 수립',who:'조동인',done:false}]},
+      { id:4, from:'안수영 수석 · 두산에너빌리티', subj:"FW: 중기 수금 검토 ('25.9월 연간전망)", t:'2025-09-29', done:true, color:'var(--in)', tags:[{l:'✅ 할일',c:'ti'}], thread:'1 message', issues:[], todos:[{txt:'840억 27년 이월 팀장 보고 후 상무 승인',who:'조동인',done:false}]},
+      { id:5, from:'dhi_swadmin@doosan.com', subj:'[Monthly] S/W컴플라이언스 리스크 대비 인하우스/업무프로그램 점검', t:'2025-07-30', done:true, color:'var(--wa)', tags:[{l:'🚨 이슈',c:'tr'},{l:'MED',c:'ty'}], thread:'시스템 발신',
+        issues:[{t:'조동인 PC 비인가 S/W(Win2PDF) 설치 확인',d:'PC(PL017089)에 Win2PDF(설치일 2025-06-01) 비인가 S/W 설치.',q:'비인가 S/W를 설치하신 경우 이로 인한 문제 발생 시 설치하신 임직원에게 책임이 부여됩니다.'}],
+        todos:[{txt:'Win2PDF 라이선스 증빙 또는 자진 삭제',who:'조동인',done:true}]},
     ]);
+
+    const hitlQueue = [
+      { no:1, msgId:'SL2P216MB1246...', subj:'RE: [Doha RO/O&M] VISA Bond 2차 연장 추진 보고', type:'이슈', summary:'VISA Bond 1년 연장 필요 (만기 12/31)', pri:'HIGH', who:'조동인' },
+      { no:2, msgId:'SEWP216MB2783...', subj:'[Doha RO/O&M] 계약서 검토 - Membrane 교체', type:'이슈', summary:'교체율 기준 불일치 Vol.1 vs Vol.5', pri:'MED', who:'이재범' },
+      { no:3, msgId:'SL2P216MB3129...', subj:'RE: [Doha] 출장보고 11월30일', type:'이슈', summary:'MEW Cost Claim 금액 고착화 리스크', pri:'HIGH', who:'조동인' },
+      { no:4, msgId:'SE1P216MB2348...', subj:"FW: 중기 수금 검토 ('25.9월)", type:'할일', summary:'840억 27년 이월 승인 요청', pri:'HIGH', who:'조동인' },
+      { no:5, msgId:'PUVP216MB3168...', subj:'FW: Re: RFQ, Consultancy Services at Sharqiyah IWP', type:'이슈', summary:'염소라인 누수 컨설턴시 발주 여부', pri:'MED', who:'김근태' },
+    ];
+
+    const execProjs = [
+      { nm:'Doha RO Stage-I', cl:'Kuwait MEW', pct:95, color:'var(--wa)', sched:'정산중', sc:'pwa', crit:5, high:6, rv:68, topIss:['KWD 기성 수금 35억 지연','VISA Bond 1년 연장 필요','Cost Claim MEW 고착화 리스크'] },
+      { nm:'Nairyah PJT', cl:'Saudi Aramco', pct:62, color:'var(--in)', sched:'진행중', sc:'pin', crit:2, high:4, rv:75, topIss:['배관 설계 변경 승인 대기','기자재 납기 일정 조율'] },
+      { nm:'Sharqiyah IWP', cl:'Oman Salalah Water', pct:88, color:'var(--ok)', sched:'O&M중', sc:'pok', crit:1, high:2, rv:85, topIss:['염소라인 누수 컨설턴시 발주'] },
+    ];
+
+    const teamRates = [
+      { nm:'Water/O&M팀', rate:74 },
+      { nm:'Nairyah PM팀', rate:65 },
+      { nm:'Sharqiyah팀', rate:88 },
+      { nm:'재무/계약팀', rate:82 },
+      { nm:'HSE팀', rate:91 },
+    ];
+
+    const donutD = [
+      { l:'계약변경', n:18, c:'#A78BFA' },
+      { l:'기타',     n:12, c:'var(--wa)' },
+      { l:'장애',     n:8,  c:'var(--ok)' },
+      { l:'안전',     n:4,  c:'var(--pr)' },
+    ];
+
+    const monthly = [
+      { mo:'7월', tot:28, crit:8, high:12, med:8 },
+      { mo:'8월', tot:34, crit:10, high:14, med:10 },
+      { mo:'9월', tot:31, crit:9, high:13, med:9 },
+      { mo:'10월', tot:38, crit:12, high:15, med:11 },
+      { mo:'11월', tot:42, crit:14, high:17, med:11 },
+      { mo:'12월', tot:14, crit:5, high:6, med:3 },
+    ];
+
+    const pocKpi = [
+      { l:'Issue/ToDo 추출 F1 ≥85%', v:'82% (진행)', color:'var(--wa)', ok:false },
+      { l:'담당자 매핑 정확도 ≥80%', v:'78% (진행)', color:'var(--wa)', ok:false },
+      { l:'우선순위 분류 정확도 ≥80%', v:'81%', color:'var(--ok)', ok:true },
+      { l:'분석 처리 속도 ≤20초/건', v:'14초', color:'var(--ok)', ok:true },
+      { l:'HITL 승인율 (참고지표)', v:'76%', color:'var(--in)', ok:true },
+    ];
+
+    const allProjs = [
+      { nm:'Doha RO Stage-I', code:'W16014', cl:'Kuwait MEW', pm:'조동인', pct:95, color:'var(--wa)', iss:11, sched:'정산중', sc:'pwa', risk:4 },
+      { nm:'Doha RO O&M Ph.1', code:'W16204', cl:'Kuwait DWPS', pm:'조동인', pct:100, color:'var(--ok)', iss:5, sched:'종료예정', sc:'pin', risk:3 },
+      { nm:'Nairyah RO PJT', code:'W23015', cl:'Saudi NWC', pm:'정준홍', pct:62, color:'var(--in)', iss:6, sched:'진행중', sc:'pin', risk:3 },
+      { nm:'Sharqiyah IWP O&M', code:'W21008', cl:'Oman Salalah', pm:'김근태', pct:88, color:'var(--ok)', iss:3, sched:'O&M중', sc:'pok', risk:2 },
+    ];
+
+    const reqs = [
+      { id:'REQ-001', req:'PST 파일 5명 (Nairyah 3 + Doha 2) · Email Pipeline 구성 (M365 실시간 수집)', note:'Doha 현장 철수로 신규 메일 없음. Nairyah 중심 검증, Doha는 축적분으로 정합성 검증 권장.', poc:true },
+      { id:'REQ-002', req:'화면: 팀원/팀장/임원 3-Tier Dashboard 구성', note:'KPI 카드 지표·산식 정의 필요. 권한별 지표 구분', poc:true },
+      { id:'REQ-003', req:'Issue, To-Do 추출·자동 분류, 담당자 매핑, 긴급도 판별', note:'분류 기준(안전/장애/계약변경/기타), 이슈 상태 워크플로우, 마감일 자동 추출 로직 확정', poc:true },
+      { id:'REQ-004', req:'권한관리: 3-Tier Role 기반 접근 제어 (SSO 제외)', note:null, poc:true },
+      { id:'REQ-005', req:'가동계 구성, 필요 시 Teams 서비스 제공', note:'필요 시 웹으로 구현', poc:true },
+      { id:'REQ-006', req:'수동 라벨링 200건 정량 평가 (F1 ≥85%)', note:'조동인_라벨링_AI초안.xlsx 기준 Ground Truth 작성 완료', poc:true },
+      { id:'REQ-007', req:'첨부파일(PDF/Excel/도면/공문) 본문 파싱하여 이슈/할일 추출 포함', note:'범위/우선순위 협의 필요', poc:false },
+      { id:'REQ-008', req:'영문 메일 자동 감지 및 정확도 별도 측정', note:'Doha/Nairyah 영문 메일 비중 높음 — 서비스 언어 협의 필요', poc:false },
+      { id:'REQ-009', req:'RE:/FW: 반복 스레드 dedup — Message-ID 기반 최신 스레드만 반영', note:'prev/next Message-ID를 metadata로 저장하여 서비스 활용 구현', poc:true },
+      { id:'REQ-010', req:'담당자 재지정, 오탐 제외, Issue/To-Do 재분류 등 HITL 보정 기능', note:'REQ-003 검토 이후 판단. 추후 협의', poc:false },
+      { id:'REQ-011', req:'긴급/신규 이슈 Email/Teams 알림 (긴급도, 마감임박 D+3)', note:'기한 임박 트리거 기준일, 휴무일 반영 여부 확인 필요', poc:true },
+      { id:'REQ-012', req:'마감일 자동 추출, 임박/초과 건 강조 및 리마인더 발송', note:'임박/초과 기준 및 리마인더 횟수 정의 필요', poc:false },
+      { id:'REQ-013', req:'프로젝트/담당자/긴급도/상태/기간별 필터 및 정렬', note:'프로젝트 구분 기준 확정 필요', poc:true },
+      { id:'REQ-014', req:'이슈/To-Do 상태 관리 및 변경 이력 추적 (처리 이력 반영)', note:null, poc:false },
+      { id:'REQ-015', req:'비업무 메일 필터링, 민감정보 마스킹, 접근 로그, PoC 종료 후 PST 파기', note:'내부자료 보안 협의 필요', poc:false },
+      { id:'REQ-016', req:'대시보드 데이터 Excel/PDF Export 및 주간보고 자동 초안 생성', note:'주간보고 템플릿 확인 필요', poc:true },
+    ];
+
     const kanban = [
-      { id:'todo',  title:'할일',   color:'var(--text-3)',   cards:[{id:1,title:'발주서 #1234 검토',tag:'설계',tc:'t-info',due:'~06/03',who:'김민준',urgent:false},{id:2,title:'설계 변경 요청 검토',tag:'조달',tc:'t-yellow',due:'~06/05',who:'이수진',urgent:true}]},
-      { id:'prog',  title:'진행 중',color:'var(--s-info)',   cards:[{id:4,title:'한달 검정 진행',tag:'시공',tc:'t-gray',due:'~05/31',who:'최현우',urgent:false},{id:5,title:'자재 납품 확인',tag:'조달',tc:'t-yellow',due:'~06/01',who:'김민준',urgent:true}]},
-      { id:'delay', title:'지연',   color:'var(--primary)',  cards:[{id:7,title:'기자재 납기 대응',tag:'기자재',tc:'t-red',due:'~05/28',who:'박성민',urgent:true}]},
-      { id:'done',  title:'완료',   color:'var(--s-success)',cards:[{id:9,title:'주간 보고 작성',tag:'관리',tc:'t-gray',due:'05/24',who:'김민준',urgent:false},{id:10,title:'회의록 정리',tag:'관리',tc:'t-gray',due:'05/23',who:'이수진',urgent:false}]},
-    ];
-    const projs = [
-      { name:'NGHI SON PJT',  owner:'베트남 발전',    pm:'박성민', pct:68, pc:'var(--s-warning)', iss:8,  sched:'2주 지연', sc:'pl-warn', risk:4 },
-      { name:'QAFAC PJT',     owner:'Qatar 석유',     pm:'김민준', pct:45, pc:'var(--s-danger)',   iss:12, sched:'1개월 지연',sc:'pl-dn',  risk:5 },
-      { name:'FEED PJT',      owner:'Saudi Aramco',   pm:'이수진', pct:82, pc:'var(--s-success)',  iss:3,  sched:'정상',     sc:'pl-ok',  risk:2 },
-      { name:'GAS TURBINE',   owner:'한국중부발전',    pm:'최현우', pct:91, pc:'var(--s-success)',  iss:2,  sched:'정상',     sc:'pl-ok',  risk:1 },
-      { name:'OFFSHORE PJT',  owner:'말레이시아 MISC', pm:'박성민', pct:33, pc:'var(--s-danger)',   iss:17, sched:'3주 지연', sc:'pl-dn',  risk:5 },
-    ];
-    const pnames = projs.map(p => p.name);
-    const hiTodos = ref([
-      { txt:'납기 변경 영향도 분석 및 발주처 보고', proj:'NGHI SON', due:'05/30', done:false },
-      { txt:'H2 Reactor Rev.3 설계 변경 승인',     proj:'QAFAC',   due:'05/30', done:false },
-      { txt:'CR-047 발주처 변경 요청 처리',         proj:'FEED PJT',due:'06/01', done:false },
-      { txt:'월간 진도 보고서 작성 및 제출',         proj:'NGHI SON',due:'06/03', done:false },
-    ]);
-    const medTodos = ref([
-      { txt:'주간 업무 보고 양식 업데이트',   proj:'QAFAC',   due:'06/07', done:false },
-      { txt:'Vendor 기술 검토 의견서 작성',  proj:'FEED PJT',due:'06/10', done:false },
-      { txt:'시공 현장 안전 점검 결과 정리', proj:'OFFSHORE', due:'06/05', done:true  },
-      { txt:'자재 재고 현황 파악',           proj:'NGHI SON',due:'06/08', done:false },
-    ]);
-
-    // Report
-    const monthlyData = [
-      { month:'12월', total:98,  crit:30, high:38, med:30 },
-      { month:'1월',  total:112, crit:35, high:42, med:35 },
-      { month:'2월',  total:105, crit:28, high:40, med:37 },
-      { month:'3월',  total:128, crit:42, high:48, med:38 },
-      { month:'4월',  total:135, crit:45, high:50, med:40 },
-      { month:'5월',  total:147, crit:52, high:55, med:40 },
-    ];
-    const projIssueStats = [
-      { name:'OFFSHORE PJT', cnt:17, pct:80, color:'var(--s-danger)' },
-      { name:'QAFAC PJT',    cnt:12, pct:57, color:'var(--primary)' },
-      { name:'NGHI SON PJT', cnt:8,  pct:38, color:'var(--s-warning)' },
-      { name:'FEED PJT',     cnt:3,  pct:14, color:'var(--s-info)' },
-      { name:'GAS TURBINE',  cnt:2,  pct:9,  color:'var(--s-success)' },
-    ];
-    const donutData = [
-      { l:'설계',   pct:35, c:'var(--c1)' },
-      { l:'조달',   pct:25, c:'var(--c2)' },
-      { l:'시공',   pct:20, c:'var(--c3)' },
-      { l:'계약',   pct:12, c:'var(--s-purple)' },
-      { l:'기자재', pct:8,  c:'var(--c5)' },
-    ];
-    const insights = [
-      { icon:'⚠️', title:'납기 지연 리스크 집중', desc:'기자재 관련 이슈 전월 대비 42% 증가. OFFSHORE PJT 조달 프로세스 점검 필요.' },
-      { icon:'📈', title:'AI 처리 효율 최고치', desc:'AI 자동 처리율 95%로 이달 최고치. 수동 처리 시간 월 320시간 절감.' },
-      { icon:'🎯', title:'해결률 목표 초과 달성', desc:'이슈 해결률 89%로 목표치 85% 초과. FEED PJT와 GAS TURBINE 우수 성과.' },
+      { id:'todo', title:'할일', color:'var(--t3)', cards:[{id:1,title:'VISA Bond 1년 연장 품의서 작성',tag:'계약변경',tc:'tp',due:'~12/20',who:'조동인',urgent:true},{id:2,title:'Membrane 교체율 계약서 검토',tag:'계약변경',tc:'tp',due:'~12/20',who:'이재범',urgent:false}]},
+      { id:'prog', title:'진행 중', color:'var(--in)', cards:[{id:4,title:'TCC 기성청구 확인',tag:'계약변경',tc:'tp',due:'~12/10',who:'이정용',urgent:true},{id:5,title:'Cost Claim 금액 전략 수립',tag:'계약변경',tc:'tp',due:'~12/20',who:'조동인',urgent:true}]},
+      { id:'delay', title:'지연', color:'var(--pr)', cards:[{id:7,title:'KWD 기성 수금 MEW 독촉',tag:'기타',tc:'tgr',due:'지연',who:'안수영',urgent:true}]},
+      { id:'done', title:'완료', color:'var(--ok)', cards:[{id:9,title:'귀임통보 처리 완료',tag:'기타',tc:'tgr',due:'12/08',who:'송민아',urgent:false},{id:10,title:'Win2PDF 삭제 처리',tag:'기타',tc:'tgr',due:'12/01',who:'조동인',urgent:false}]},
     ];
 
-    // Settings
-    const sw = reactive({ autoAnalysis:true, autoClassify:true, autoTodo:true, critNotif:true, dueSoon:true, teamsNotif:false, dailySummary:true });
-    const integrations = [
-      { name:'Microsoft Teams',  desc:'채널 알림 및 메시지 연동', connected:true,  icon:'💬' },
-      { name:'SharePoint',       desc:'문서 라이브러리 연동',      connected:true,  icon:'📁' },
-      { name:'SAP ERP',          desc:'프로젝트 데이터 동기화',    connected:false, icon:'🔧' },
-      { name:'Outlook Exchange', desc:'이메일 서버 연동',          connected:true,  icon:'📧' },
-      { name:'Power BI',         desc:'리포트 대시보드 연동',      connected:false, icon:'📊' },
-    ];
-
-    function go(p) { page.value = p; }
-    function saveModal() { modal.value = false; toast('✅','등록 완료','이슈 등록 완료. 담당자 알림 발송됩니다.'); }
+    function saveModal() { modal.value=false; toast('✅','EPIC 등록 완료','이슈/할일이 등록되었습니다.'); }
     function runAI() {
-      toast('🤖','AI 분석 시작','12건 이메일 분석 중...');
-      setTimeout(() => { emailCnt.value = 8; toast('✅','분석 완료','이슈 3건, 할일 7건 추출됨.'); }, 2000);
+      toast('🤖','AI 분석 시작','Doha RO PST 8건 분석 중...');
+      setTimeout(()=>{ emailCnt.value=5; toast('✅','분석 완료','이슈 3건, 할일 5건 추출됨. HITL 대기.'); },2000);
     }
-    let tid = 0;
-    function toast(ico, title, body) {
-      const id = ++tid;
-      toasts.value.push({ id, ico, title, body });
-      setTimeout(() => { toasts.value = toasts.value.filter(t => t.id !== id); }, 4000);
+    let tid=0;
+    function toast(ico,title,body){
+      const id=++tid; toasts.value.push({id,ico,title,body});
+      setTimeout(()=>{toasts.value=toasts.value.filter(t=>t.id!==id);},4500);
     }
-    onMounted(() => { setTimeout(() => toast('🤖','AI 분석 완료','오늘 이메일 12건 분석 완료. 이슈 3건, 할일 7건 추출됨.'), 800); });
+    onMounted(()=>{ setTimeout(()=>toast('🤖','EPIC AI 분석 완료','Doha RO 이메일 8건 분석. 이슈 3건(HIGH 2, MED 1) · 할일 5건 추출. HITL 검토 12건 대기.'),800); });
 
     return {
-      page, q, modal, mtype, mtitle, itab, selEmail, toasts, emailCnt, isDark,
-      pageParent, pageName, bars, tl, allTl, critIssues, allIssues,
-      emails, kanban, projs, pnames, hiTodos, medTodos,
-      monthlyData, projIssueStats, donutData, insights, sw, integrations,
-      go, saveModal, runAI, toast, toggleTheme,
+      pg,q,modal,mtype,mtitle,itab,ttab,selE,selI,toasts,emailCnt,hitlCnt,isDark,role,today,
+      roleUser,roleTitle,roleAv,pgName,
+      issues,myIssues,todos,myTodos,
+      teamMembers,execProjs,teamRates,donutD,monthly,pocKpi,
+      emails,hitlQueue,kanban,allProjs,reqs,
+      go,setRole,toggleTheme,saveModal,runAI,toast,
     };
   }
 }).mount('#app');
