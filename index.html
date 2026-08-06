@@ -107,6 +107,7 @@ html,body{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;background:v
 /* ── LAYOUT ── */
 .main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
 .page{flex:1;overflow-y:auto;padding:20px}
+.page.chat-page{overflow:hidden;padding:0;display:flex;flex-direction:column}
 .pe{animation:fu .18s ease}
 @keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
@@ -359,6 +360,71 @@ html,body{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;background:v
 .tt{font-size:12px;font-weight:800;margin-bottom:2px;color:var(--t1)}
 .tb_{font-size:11px;color:var(--t2);line-height:1.4;font-family:'Noto Sans KR',sans-serif}
 
+/* ── KPI COLLAPSE ── */
+.kpi-wrap{overflow:hidden;transition:max-height .3s ease,opacity .3s ease}
+.kpi-wrap.closed{max-height:0!important;opacity:0;margin:0}
+.kpi-wrap.open{opacity:1}
+.kpi-toggle-btn{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--t3);cursor:pointer;padding:3px 0;margin-bottom:12px;user-select:none;transition:color .12s}
+.kpi-toggle-btn:hover{color:var(--t1)}
+.kti-arrow{font-size:10px;transition:transform .3s ease;display:inline-block}
+.kti-arrow.closed{transform:rotate(-90deg)}
+
+/* ── AI CHAT ── */
+.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 120px);gap:0}
+.chat-top{display:flex;gap:12px;margin-bottom:14px;flex-shrink:0}
+.chat-ctx-card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:9px;cursor:pointer;transition:all .12s;flex:1}
+.chat-ctx-card:hover{border-color:var(--pr);box-shadow:var(--sh1)}
+.chat-ctx-card.active{border-color:var(--pr);background:var(--prl)}
+.chat-ctx-ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.chat-ctx-nm{font-size:12.5px;font-weight:700;color:var(--t1);font-family:'Noto Sans KR',sans-serif}
+.chat-ctx-cnt{font-size:10.5px;color:var(--t3);margin-top:1px}
+.chat-area{display:flex;gap:14px;flex:1;min-height:0}
+.chat-main{flex:1;display:flex;flex-direction:column;background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.chat-msgs{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.chat-msg{display:flex;gap:9px;align-items:flex-start;animation:fu .18s ease}
+.chat-msg.user{flex-direction:row-reverse}
+.chat-bubble{max-width:72%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.6;font-family:'Noto Sans KR',sans-serif}
+.chat-msg.ai .chat-bubble{background:var(--sf2);border:1px solid var(--bd);color:var(--t1);border-radius:4px 12px 12px 12px}
+.chat-msg.user .chat-bubble{background:var(--nv);color:#fff;border-radius:12px 4px 12px 12px}
+.chat-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;font-weight:800}
+.chat-av.ai{background:var(--sf2);border:1px solid var(--bd);font-size:15px}
+.chat-av.user{background:var(--nv);color:#fff;font-size:11px}
+.chat-time{font-size:10px;color:var(--t3);margin-top:4px;text-align:right}
+.chat-msg.ai .chat-time{text-align:left}
+/* 출처 태그 */
+.chat-src{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
+.chat-src-tag{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:4px;background:var(--inb);color:var(--in);border:1px solid var(--inbd);cursor:pointer}
+.chat-src-tag:hover{background:var(--in);color:#fff}
+/* typing indicator */
+.typing{display:flex;gap:4px;align-items:center;padding:12px 14px}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--t3);animation:blink 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+/* 입력창 */
+.chat-input-wrap{padding:12px 16px;border-top:1px solid var(--bd);background:var(--sf);flex-shrink:0}
+.chat-input-row{display:flex;gap:8px;align-items:flex-end}
+.chat-input{flex:1;background:var(--sf2);border:1.5px solid var(--bd);border-radius:10px;padding:10px 14px;font-family:'Noto Sans KR',sans-serif;font-size:13px;color:var(--t1);outline:none;resize:none;min-height:42px;max-height:120px;line-height:1.5;transition:border-color .12s}
+.chat-input:focus{border-color:var(--pr);box-shadow:0 0 0 3px var(--prl)}
+.chat-send-btn{width:40px;height:40px;border-radius:9px;background:var(--nv);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;transition:all .12s}
+.chat-send-btn:hover{background:#0d2d7a;transform:translateY(-1px)}
+.chat-send-btn:disabled{background:var(--sf2);color:var(--t3);cursor:not-allowed;transform:none}
+/* 우측 패널 */
+.chat-sidebar{width:250px;flex-shrink:0;display:flex;flex-direction:column;gap:10px}
+.chat-suggest{background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.chat-suggest-h{padding:10px 13px;background:var(--sf2);border-bottom:1px solid var(--bd);font-size:12px;font-weight:700;color:var(--t2)}
+.chat-suggest-b{padding:8px}
+.sq-btn{width:100%;text-align:left;padding:8px 10px;border-radius:7px;border:1px solid var(--bd);background:transparent;color:var(--t2);font-size:12px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;margin-bottom:5px;transition:all .12s;line-height:1.4}
+.sq-btn:hover{background:var(--prl);border-color:var(--pr);color:var(--pr)}
+.sq-btn:last-child{margin-bottom:0}
+/* RAG 상태 */
+.rag-status{background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.rag-status-h{padding:10px 13px;background:var(--sf2);border-bottom:1px solid var(--bd);font-size:12px;font-weight:700;color:var(--t2);display:flex;align-items:center;justify-content:space-between}
+.rag-row{display:flex;align-items:center;justify-content:space-between;padding:8px 13px;border-bottom:1px solid var(--bd);font-size:11.5px}
+.rag-row:last-child{border-bottom:none}
+.rag-l{color:var(--t3);font-family:'Noto Sans KR',sans-serif}
+.rag-v{color:var(--t1);font-weight:700}
+
 /* bar chart */
 .bc{display:flex;align-items:flex-end;gap:8px;height:90px;padding-top:6px}
 .bc-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
@@ -424,6 +490,7 @@ html,body{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;background:v
   <div class="sb-sec">
     <div class="sb-sec-l">프로젝트</div>
     <div class="si" :class="{on:pg==='projects'}" @click="go('projects')"><span class="si-ic">◉</span>프로젝트 현황</div>
+    <div class="si" :class="{on:pg==='aichat'}" @click="go('aichat')"><span class="si-ic">💬</span>AI 프로젝트 인사이트<span class="si-bdg" style="background:var(--ok);font-size:9px;padding:1px 5px">RAG</span></div>
   </div>
 
   <div class="sb-div"></div>
@@ -460,7 +527,7 @@ html,body{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;background:v
     <button class="tbtn bp" @click="modal=true">＋ 신규 등록</button>
   </header>
 
-  <div class="page">
+  <div :class="['page', pg==='aichat'?'chat-page':'']">
 
     <!-- ══ DASHBOARD ══ -->
     <div v-if="pg==='dash'" class="pe">
@@ -469,11 +536,18 @@ html,body{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;background:v
       <div v-if="role==='member'">
         <div class="ph"><div><div class="ph-t">나의 <em>업무 현황</em></div><div class="ph-s">이정용 선임 · Plant EPC Water Warranty/O&M PM · {{ today }}</div></div></div>
         <div class="alert"><div class="alert-ico">⚠</div><span><strong>마감 임박</strong>&nbsp; '[Doha RO] TCC 기성청구 가능 여부 확인' 오늘 마감입니다.</span><span class="alert-a" @click="go('todos')">할일 확인 →</span></div>
-        <div class="g4">
-          <div class="kc"><div class="kc-top"><div class="kci ir">⚠</div><div class="kct tb">↑ +1</div></div><div class="kv">3</div><div class="kl">나의 미해결 이슈</div></div>
-          <div class="kc"><div class="kc-top"><div class="kci ib">✓</div><div class="kct tb">오늘 2건</div></div><div class="kv">6</div><div class="kl">나의 미완료 할일</div></div>
-          <div class="kc"><div class="kc-top"><div class="kci iy">⏰</div><div class="kct tb">지연 1건</div></div><div class="kv">1</div><div class="kl">지연 중인 할일</div></div>
-          <div class="kc"><div class="kc-top"><div class="kci ig">✅</div><div class="kct tg">목표 80%</div></div><div class="kv">71<span>%</span></div><div class="kl">이번 달 완료율</div></div>
+        <div class="kpi-toggle-btn" @click="kpiOpen.member=!kpiOpen.member">
+          <span class="kti-arrow" :class="{closed:!kpiOpen.member}">▾</span>
+          <span>KPI 요약</span>
+          <span style="font-size:10.5px;color:var(--t4);font-weight:400;margin-left:2px">{{ kpiOpen.member ? '접기' : '펼치기' }}</span>
+        </div>
+        <div class="kpi-wrap" :class="kpiOpen.member?'open':'closed'" :style="kpiOpen.member?'max-height:200px':''">
+          <div class="g4">
+            <div class="kc"><div class="kc-top"><div class="kci ir">⚠</div><div class="kct tb">↑ +1</div></div><div class="kv">3</div><div class="kl">나의 미해결 이슈</div></div>
+            <div class="kc"><div class="kc-top"><div class="kci ib">✓</div><div class="kct tb">오늘 2건</div></div><div class="kv">6</div><div class="kl">나의 미완료 할일</div></div>
+            <div class="kc"><div class="kc-top"><div class="kci iy">⏰</div><div class="kct tb">지연 1건</div></div><div class="kv">1</div><div class="kl">지연 중인 할일</div></div>
+            <div class="kc"><div class="kc-top"><div class="kci ig">✅</div><div class="kct tg">목표 80%</div></div><div class="kv">71<span>%</span></div><div class="kl">이번 달 완료율</div></div>
+          </div>
         </div>
         <div class="g2">
           <div>
@@ -506,11 +580,18 @@ html,body{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;background:v
       <!-- LEADER -->
       <div v-if="role==='leader'">
         <div class="ph"><div><div class="ph-t">팀 <em>업무 현황</em></div><div class="ph-s">조동인 PM장 · Plant EPC Water Warranty/O&M PM팀 · {{ today }}</div></div></div>
-        <div class="g4">
-          <div class="kc"><div class="kc-top"><div class="kci ir">⚠</div><div class="kct tb">↑ +3</div></div><div class="kv">14</div><div class="kl">팀 미해결 이슈 (Doha RO)</div></div>
-          <div class="kc"><div class="kc-top"><div class="kci ib">📋</div><div class="kct tb">D+1 초과 5건</div></div><div class="kv">22</div><div class="kl">팀 미완료 할일</div></div>
-          <div class="kc"><div class="kc-top"><div class="kci iy">⏰</div><div class="kct tb">즉시 확인</div></div><div class="kv">3</div><div class="kl">HITL 검토 대기 (승인필요)</div></div>
-          <div class="kc"><div class="kc-top"><div class="kci ig">📊</div><div class="kct tg">↑ +4%</div></div><div class="kv">76<span>%</span></div><div class="kl">팀 HITL 승인율</div></div>
+        <div class="kpi-toggle-btn" @click="kpiOpen.leader=!kpiOpen.leader">
+          <span class="kti-arrow" :class="{closed:!kpiOpen.leader}">▾</span>
+          <span>KPI 요약</span>
+          <span style="font-size:10.5px;color:var(--t4);font-weight:400;margin-left:2px">{{ kpiOpen.leader ? '접기' : '펼치기' }}</span>
+        </div>
+        <div class="kpi-wrap" :class="kpiOpen.leader?'open':'closed'" :style="kpiOpen.leader?'max-height:200px':''">
+          <div class="g4">
+            <div class="kc"><div class="kc-top"><div class="kci ir">⚠</div><div class="kct tb">↑ +3</div></div><div class="kv">14</div><div class="kl">팀 미해결 이슈 (Doha RO)</div></div>
+            <div class="kc"><div class="kc-top"><div class="kci ib">📋</div><div class="kct tb">D+1 초과 5건</div></div><div class="kv">22</div><div class="kl">팀 미완료 할일</div></div>
+            <div class="kc"><div class="kc-top"><div class="kci iy">⏰</div><div class="kct tb">즉시 확인</div></div><div class="kv">3</div><div class="kl">HITL 검토 대기 (승인필요)</div></div>
+            <div class="kc"><div class="kc-top"><div class="kci ig">📊</div><div class="kct tg">↑ +4%</div></div><div class="kv">76<span>%</span></div><div class="kl">팀 HITL 승인율</div></div>
+          </div>
         </div>
         <div class="g32">
           <div class="card">
@@ -565,12 +646,19 @@ html,body{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;background:v
       <!-- EXEC -->
       <div v-if="role==='exec'">
         <div class="ph"><div><div class="ph-t">임원 <em>종합 대시보드</em></div><div class="ph-s">김대우 상무 · EPC사업관리본부 · {{ today }}</div></div><div class="ph-a"><button class="tbtn bg">📅 기간</button><button class="tbtn bg">📤 PDF</button></div></div>
+        <div class="kpi-toggle-btn" @click="kpiOpen.exec=!kpiOpen.exec">
+          <span class="kti-arrow" :class="{closed:!kpiOpen.exec}">▾</span>
+          <span>KPI 요약</span>
+          <span style="font-size:10.5px;color:var(--t4);font-weight:400;margin-left:2px">{{ kpiOpen.exec ? '접기' : '펼치기' }}</span>
+        </div>
+        <div class="kpi-wrap" :class="kpiOpen.exec?'open':'closed'" :style="kpiOpen.exec?'max-height:200px':''">
         <div class="g4">
           <div class="kc"><div class="kc-top"><div class="kci ir">🚨</div><div class="kct tb">↑ +5</div></div><div class="kv">14</div><div class="kl">전사 미해결 크리티컬 이슈</div><div class="ksp"><svg width="100%" height="22" viewBox="0 0 160 22"><path d="M0,19 C30,17 50,11 75,13 C100,15 120,3 140,2 C150,1 156,0 160,0" stroke="var(--pr)" opacity=".7"/></svg></div></div>
           <div class="kc"><div class="kc-top"><div class="kci iy">⏰</div><div class="kct tb">↑ +1</div></div><div class="kv">2</div><div class="kl">공기 지연 프로젝트 (3개 중)</div><div class="ksp"><svg width="100%" height="22" viewBox="0 0 160 22"><path d="M0,16 C25,14 40,18 60,14 C80,10 100,7 120,10 C140,13 150,8 160,5" stroke="var(--wa)" opacity=".7"/></svg></div></div>
           <div class="kc"><div class="kc-top"><div class="kci ib">📋</div><div class="kct tb">지연 7건</div></div><div class="kv">74<span>%</span></div><div class="kl">전사 To-Do 처리율</div><div class="prg" style="margin-top:8px"><div class="prg-f" style="width:74%;background:var(--wa)"></div></div></div>
           <div class="kc"><div class="kc-top"><div class="kci ig">🤖</div><div class="kct tg">HITL 76%</div></div><div class="kv">129</div><div class="kl">AI 분석 이메일 (이번 달)</div><div class="ksp"><svg width="100%" height="22" viewBox="0 0 160 22"><path d="M0,20 C30,18 55,16 75,11 C95,6 115,4 135,2 C148,1 155,1 160,0" stroke="var(--ok)" opacity=".7"/></svg></div></div>
         </div>
+        </div><!-- /kpi-wrap exec -->
 
         <!-- 프로젝트별 주요 이슈 -->
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
@@ -890,8 +978,112 @@ html,body{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;background:v
       </div>
     </div>
 
-  </div>
-</div>
+    <!-- ══ AI 프로젝트 인사이트 (RAG 채팅) ══ -->
+    <div v-if="pg==='aichat'" class="pe" style="display:flex;flex-direction:column;height:100%;padding:0">
+      <!-- 헤더 -->
+      <div style="padding:16px 20px 0;flex-shrink:0">
+        <div class="ph">
+          <div>
+            <div class="ph-t">AI <em>프로젝트 인사이트</em></div>
+            <div class="ph-s">RAG 기반 · 이메일/이슈/할일 벡터DB 조회 · Claude Sonnet 4</div>
+          </div>
+          <div class="ph-a">
+            <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ok)">
+              <div style="width:7px;height:7px;border-radius:50%;background:var(--ok);animation:lp 1.5s infinite"></div>
+              벡터DB 연결됨
+            </div>
+            <button class="tbtn bg" @click="chatMsgs=[...initMsgs]">🗑 초기화</button>
+          </div>
+        </div>
+        <!-- 컨텍스트 선택 -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px">
+          <div class="chat-ctx-card" :class="{active:chatCtx==='all'}" @click="chatCtx='all'">
+            <div class="chat-ctx-ico" style="background:var(--sf2);font-size:14px">🔍</div>
+            <div><div class="chat-ctx-nm">전체 프로젝트</div><div class="chat-ctx-cnt">이메일 129건 · 이슈 42건</div></div>
+          </div>
+          <div class="chat-ctx-card" :class="{active:chatCtx==='doha'}" @click="chatCtx='doha'">
+            <div class="chat-ctx-ico" style="background:var(--wab);font-size:14px">💧</div>
+            <div><div class="chat-ctx-nm">Doha RO (W16014)</div><div class="chat-ctx-cnt">이메일 87건 · 이슈 11건</div></div>
+          </div>
+          <div class="chat-ctx-card" :class="{active:chatCtx==='nairyah'}" @click="chatCtx='nairyah'">
+            <div class="chat-ctx-ico" style="background:var(--inb);font-size:14px">🏗</div>
+            <div><div class="chat-ctx-nm">Nairyah (W23015)</div><div class="chat-ctx-cnt">이메일 28건 · 이슈 6건</div></div>
+          </div>
+          <div class="chat-ctx-card" :class="{active:chatCtx==='sharq'}" @click="chatCtx='sharq'">
+            <div class="chat-ctx-ico" style="background:var(--okb);font-size:14px">🌊</div>
+            <div><div class="chat-ctx-nm">Sharqiyah IWP</div><div class="chat-ctx-cnt">이메일 14건 · 이슈 3건</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 채팅 본체 -->
+      <div style="display:flex;gap:12px;flex:1;min-height:0;padding:0 20px 20px">
+        <!-- 메인 채팅창 -->
+        <div style="flex:1;display:flex;flex-direction:column;background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden;min-width:0">
+          <!-- 메시지 목록 -->
+          <div id="chatScroll" style="flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+            <div class="chat-msg" :class="m.role" v-for="(m,i) in chatMsgs" :key="i">
+              <div class="chat-av" :class="m.role">{{ m.role==='ai'?'🤖':roleAv }}</div>
+              <div style="min-width:0;max-width:72%">
+                <div class="chat-bubble" v-html="m.text"></div>
+                <div class="chat-src" v-if="m.sources&&m.sources.length">
+                  <span class="chat-src-tag" v-for="s in m.sources" :key="s" @click="toast('📄','출처 확인',s)">📎 {{ s }}</span>
+                </div>
+                <div class="chat-time">{{ m.time }}</div>
+              </div>
+            </div>
+            <!-- 타이핑 인디케이터 -->
+            <div class="chat-msg ai" v-if="isTyping">
+              <div class="chat-av ai">🤖</div>
+              <div class="chat-bubble" style="padding:4px 14px"><div class="typing"><span></span><span></span><span></span></div></div>
+            </div>
+          </div>
+          <!-- 입력창 -->
+          <div style="padding:10px 14px;border-top:1px solid var(--bd);background:var(--sf)">
+            <div style="font-size:10.5px;color:var(--t3);margin-bottom:6px;font-family:'Noto Sans KR',sans-serif">
+              🔗 범위: <strong style="color:var(--t2)">{{ chatCtx==='all'?'전체 프로젝트':chatCtx==='doha'?'Doha RO (W16014)':chatCtx==='nairyah'?'Nairyah (W23015)':'Sharqiyah IWP' }}</strong>
+              &nbsp;·&nbsp;OpenSearch Hybrid BM25+KNN Top-5&nbsp;·&nbsp;Claude Sonnet 4
+            </div>
+            <div style="display:flex;gap:8px;align-items:flex-end">
+              <textarea class="chat-input" v-model="chatInput"
+                placeholder="프로젝트 이슈, 수금 현황, 계약 리스크 등 무엇이든 질문하세요..."
+                rows="2"
+                @keydown.enter.exact.prevent="sendChat"
+                @keydown.enter.shift.exact="chatInput+='\n'"></textarea>
+              <button class="chat-send-btn" @click="sendChat" :disabled="!chatInput.trim()||isTyping">➤</button>
+            </div>
+            <div style="font-size:10px;color:var(--t4);margin-top:4px">Enter 전송 · Shift+Enter 줄바꿈</div>
+          </div>
+        </div>
+
+        <!-- 우측 패널 -->
+        <div style="width:240px;flex-shrink:0;display:flex;flex-direction:column;gap:10px;overflow-y:auto">
+          <!-- 추천 질문 -->
+          <div class="chat-suggest">
+            <div class="chat-suggest-h">💡 추천 질문</div>
+            <div class="chat-suggest-b">
+              <button class="sq-btn" v-for="sq in (suggestQs[chatCtx]||suggestQs.all)" :key="sq" @click="chatInput=sq">{{ sq }}</button>
+            </div>
+          </div>
+          <!-- RAG 상태 -->
+          <div class="rag-status">
+            <div class="rag-status-h">
+              <span>🗄 RAG 인덱스 현황</span>
+              <div style="width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--okb)"></div>
+            </div>
+            <div class="rag-row"><span class="rag-l">임베딩 모델</span><span class="rag-v" style="font-size:11px">Amazon Titan v2</span></div>
+            <div class="rag-row"><span class="rag-l">벡터 차원</span><span class="rag-v">1,024 dim</span></div>
+            <div class="rag-row"><span class="rag-l">총 청크 수</span><span class="rag-v">1,847건</span></div>
+            <div class="rag-row"><span class="rag-l">마지막 동기화</span><span class="rag-v" style="color:var(--ok)">방금 전</span></div>
+            <div class="rag-row"><span class="rag-l">검색 방식</span><span class="rag-v" style="font-size:11px">Hybrid BM25+KNN</span></div>
+            <div class="rag-row"><span class="rag-l">LLM 모델</span><span class="rag-v" style="font-size:11px">Claude Sonnet 4</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /page -->
+</div><!-- /main -->
 
 <!-- MODAL -->
 <div class="mov" v-if="modal" @click.self="modal=false">
@@ -941,6 +1133,82 @@ createApp({
     const role = ref('member');
     const today = '2025-12-11 (Wed) KST';
 
+    // KPI 접기/펼치기 상태
+    const kpiOpen = reactive({ member:true, leader:true, exec:true });
+
+    // AI 채팅
+    const chatCtx = ref('all');
+    const chatInput = ref('');
+    const isTyping = ref(false);
+
+    const initMsgs = [
+      { role:'ai', text:'안녕하세요! EPIC AI 인사이트입니다. 👋<br><br>이메일 · 이슈 · 할일 데이터를 벡터DB에서 검색하여 프로젝트 현황을 분석해드립니다.<br>궁금한 내용을 자유롭게 질문해 주세요.', sources:[], time:'14:32' },
+    ];
+    const chatMsgs = ref([...initMsgs]);
+
+    const suggestQs = {
+      all:[
+        'Doha RO 프로젝트 현재 크리티컬 이슈 요약해줘',
+        '이번 달 미해결 이슈 중 마감일이 가장 임박한 건은?',
+        '수금 지연 관련 이슈를 모두 찾아줘',
+        '계약 변경 관련 이슈 및 할일 현황은?',
+        'HITL 미승인 건 중 HIGH 우선순위만 보여줘',
+      ],
+      doha:[
+        'VISA Bond 연장 관련 최신 이메일 내용 요약해줘',
+        'KWD 수금 지연 경위와 현재 조치 상황은?',
+        'Membrane 교체율 계약서 불일치 내용 설명해줘',
+        'Cost Claim MEW 리스크 구체적으로 어떤 내용이야?',
+        'Plant Trip 장애 원인과 후속 조치 현황은?',
+      ],
+      nairyah:[
+        'Nairyah 프로젝트 현재 미해결 이슈 목록은?',
+        '배관 설계 변경 승인 진행 상황은?',
+        '기자재 납기 관련 이슈 있어?',
+      ],
+      sharq:[
+        'Sharqiyah 염소라인 누수 컨설턴시 발주 현황은?',
+        'Sharqiyah O&M 현재 상태 요약해줘',
+      ],
+    };
+
+    const aiResponses = {
+      'visa': { text:'📋 <strong>VISA Bond 2차 연장 현황</strong><br><br>2025-12-11 수신 이메일(김진곤 수석)에 따르면, PAMP 발급 Bank Guarantee 만기가 <strong>2025-12-31</strong>으로 임박했습니다.<br><br>• 당초 계획: 6개월 연장<br>• Beneficiary 요청: <strong>1년 연장</strong>으로 변경 요청<br>• 현재 상태: 품의서 작성 대기 (조동인 PM장)<br><br>⚠️ 만기까지 20일 남았습니다. 즉시 품의서 결재 필요.',
+        sources:['[메일] RE: VISA Bond 2차 연장 추진 보고 (2025-12-11)','[이슈#1] VISA Bond 2차 연장 기간 재조정','[할일] VISA Bond 1년 연장 품의서 작성'] },
+      'kwd': { text:'💰 <strong>KWD 기성 수금 지연 현황</strong><br><br>안수영 수석 보고에 따르면 KWD 기성 전액이 현재 지연 중입니다.<br><br>• 지연 금액: KWD 전액 (원화 환산 <strong>약 35억원</strong>)<br>• 지연 사유: MEW 내부 승인 절차 지연<br>• 현재 조치: MEW 수금 일정 재확인 요청 발송<br><br>📊 2026년 수금 계획 900억 중 840억이 2027년 이월 예정으로 본사 승인이 필요합니다.',
+        sources:['[이슈#2] Doha O&M KWD 기성 수금 지연','[메일] FW: 중기 수금 검토 (2025-09-29)','[할일] 840억 27년 이월 본사 승인'] },
+      'membrane': { text:'📄 <strong>Membrane 교체율 계약서 불일치 분석</strong><br><br>계약서 내 동일 사항에 대해 두 Volume 간 기준이 상이하게 명시되어 있습니다.<br><br>• <strong>Vol.1</strong>: 연 10% 초과 불가<br>• <strong>Vol.5 Section 6</strong>: 2nd pass 기준 8%<br><br>실제 교체 필요 수량이 두 기준을 모두 충족해야 하는지 여부가 불명확합니다. DuPont 회신 결과와 함께 계약서 해석 의견서 작성이 필요합니다.',
+        sources:['[이슈#3] Membrane 교체율 기준 불일치','[메일] 계약서 검토 - Membrane 교체 (2025-12-10)','[할일] Vol.1 vs Vol.5 비교 검토 의견서'] },
+      'default': { text:'현재 수집된 이메일 및 이슈 데이터를 기반으로 답변드리겠습니다.<br><br>가장 최근 크리티컬 이슈는 다음과 같습니다:<br><br>1️⃣ <strong>VISA Bond 2차 연장</strong> — 만기 2025-12-31, 즉시 조치 필요<br>2️⃣ <strong>KWD 수금 35억 지연</strong> — MEW 진행 중<br>3️⃣ <strong>Membrane 교체율 불일치</strong> — 계약서 검토 중<br><br>더 자세한 내용은 특정 이슈나 프로젝트를 지정해서 질문해 주세요.',
+        sources:['[이슈 목록] 전체 크리티컬 이슈 (2025-12-11 기준)'] },
+    };
+
+    function getAiResponse(q) {
+      const lq = q.toLowerCase();
+      if (lq.includes('visa') || lq.includes('bond') || lq.includes('연장')) return aiResponses.visa;
+      if (lq.includes('kwd') || lq.includes('수금') || lq.includes('지연')) return aiResponses.kwd;
+      if (lq.includes('membrane') || lq.includes('교체') || lq.includes('계약서')) return aiResponses.membrane;
+      return aiResponses.default;
+    }
+
+    function sendChat() {
+      if (!chatInput.value.trim() || isTyping.value) return;
+      const now = new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+      chatMsgs.value.push({ role:'user', text:chatInput.value.replace(/\n/g,'<br>'), sources:[], time:now });
+      const q = chatInput.value;
+      chatInput.value = '';
+      isTyping.value = true;
+      setTimeout(() => {
+        const resp = getAiResponse(q);
+        chatMsgs.value.push({ role:'ai', text:resp.text, sources:resp.sources, time:new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}) });
+        isTyping.value = false;
+        setTimeout(() => {
+          const el = document.getElementById('chatScroll');
+          if (el) el.scrollTop = el.scrollHeight;
+        }, 50);
+      }, 1400 + Math.random()*600);
+    }
+
     const roleMap = {
       member:{ user:'이정용 선임', title:'Plant EPC Water Warranty/O&M PM', av:'이' },
       leader:{ user:'조동인 PM장', title:'Water Warranty/O&M PM팀', av:'조' },
@@ -949,7 +1217,7 @@ createApp({
     const roleUser  = computed(() => roleMap[role.value].user);
     const roleTitle = computed(() => roleMap[role.value].title);
     const roleAv    = computed(() => roleMap[role.value].av);
-    const pgMap = { dash:'통합 대시보드', email:'이메일 AI 분석', hitl:'HITL 검토 큐', issues:'이슈 목록', todos:'할일 To-Do', kanban:'칸반 보드', projects:'프로젝트 현황', req:'요구사항 관리' };
+    const pgMap = { dash:'통합 대시보드', email:'이메일 AI 분석', hitl:'HITL 검토 큐', issues:'이슈 목록', todos:'할일 To-Do', kanban:'칸반 보드', projects:'프로젝트 현황', aichat:'AI 프로젝트 인사이트', req:'요구사항 관리' };
     const pgName = computed(() => pgMap[pg.value] || '');
 
     function toggleTheme() { isDark.value=!isDark.value; document.documentElement.setAttribute('data-theme',isDark.value?'dark':'light'); }
@@ -1103,6 +1371,8 @@ createApp({
       teamMembers,execProjs,teamRates,donutD,monthly,pocKpi,
       emails,hitlQueue,kanban,allProjs,reqs,
       go,setRole,toggleTheme,saveModal,runAI,toast,
+      kpiOpen,
+      chatCtx,chatInput,chatMsgs,initMsgs,isTyping,suggestQs,sendChat,
     };
   }
 }).mount('#app');
