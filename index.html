@@ -1,8 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="ko" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 캐시 방지 -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>EPIC — EPC Project Intelligence Center · Doosan Enerbility</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -922,7 +927,6 @@ html,body{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;background:v
           </div>
         </div>
         <div>
-          <div cla
           <div class="sg">
             <div class="sg-h"><div class="sg-ht"><div class="sg-dot" style="background:var(--wa)"></div>보통 우선순위</div><span class="sg-cnt">{{ todos.filter(t=>t.pri==='med'&&!t.done).length }}건 미완료</span></div>
             <div class="sg-b">
@@ -1115,7 +1119,7 @@ html,body{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;background:v
 </div>
 <script>
 const { createApp, ref, reactive, computed, onMounted } = Vue;
-createApp({
+const app = createApp({
   setup() {
     const pg = ref('dash');
     const q = ref('');
@@ -1375,7 +1379,11 @@ createApp({
       chatCtx,chatInput,chatMsgs,initMsgs,isTyping,suggestQs,sendChat,
     };
   }
-}).mount('#app');
+});
+app.config.errorHandler = (err, instance, info) => {
+  console.error('[EPIC] Vue 렌더링 오류:', err, info);
+};
+app.mount('#app');
 </script>
 </body>
 </html>
