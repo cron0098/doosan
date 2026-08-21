@@ -8,12 +8,12 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>EPIC — EPC Project Intelligence Center · Doosan Enerbility</title>
+<title>DooPick — Doosan EPC Project Intelligence Pick · Doosan Enerbility</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ══════════════════════════════════════════════════════
-   EPIC  ·  EPC Project Intelligence Center
+   DooPick  ·  Doosan EPC AI Issue & To-Do Pick
    Doosan Enerbility PoC  ·  실데이터 기반 목업
    Snow UI × Doosan Brand  ·  Light/Dark
 ══════════════════════════════════════════════════════ */
@@ -468,7 +468,7 @@ html,body{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;background:v
 <aside class="sb">
   <div class="sb-logo">
     <div class="sb-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="white" opacity=".9"/></svg></div>
-    <div><div class="sb-nm">EPIC<span>EPC Project Intelligence Center</span></div></div>
+    <div><div class="sb-nm">DooPick<span>Doosan EPC AI Issue &amp; To-Do Pick</span></div></div>
   </div>
 
   <div class="sb-sec">
@@ -520,7 +520,7 @@ html,body{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;background:v
   <!-- TOPBAR -->
   <header class="topbar">
     <div class="tbb">
-      <span class="tbb-p">EPIC</span><span class="tbb-s">›</span><span class="tbb-c">{{ pgName }}</span>
+      <span class="tbb-p">DooPick</span><span class="tbb-s">›</span><span class="tbb-c">{{ pgName }}</span>
     </div>
     <div class="rb-pill" :class="'rp-'+role">
       <span>{{ role==='member'?'👤 팀원':role==='leader'?'👥 팀장':'🏢 임원' }}</span>{{ roleUser }}
@@ -1110,7 +1110,7 @@ html,body{font-family:'Plus Jakarta Sans','Noto Sans KR',sans-serif;background:v
       <div class="fr"><label class="fl">상세 내용</label><textarea class="fi" rows="3" placeholder="이슈 상세 내용 또는 AI 추출 근거 원문..." style="resize:vertical;line-height:1.6"></textarea></div>
       <div class="ai-note">🤖 <strong>AI 어시스트:</strong> 관련 메일 스레드 3건에서 유사 이슈 감지. <a>자동 연결하기</a></div>
     </div>
-    <div class="mf"><button class="tbtn bg" @click="modal=false">취소</button><button class="tbtn bp" @click="saveModal">💾 EPIC에 등록</button></div>
+    <div class="mf"><button class="tbtn bg" @click="modal=false">취소</button><button class="tbtn bp" @click="saveModal">💾 DooPick에 등록</button></div>
   </div>
 </div>
 
@@ -1146,7 +1146,7 @@ const app = createApp({
     const isTyping = ref(false);
 
     const initMsgs = [
-      { role:'ai', text:'안녕하세요! EPIC AI 인사이트입니다. 👋<br><br>이메일 · 이슈 · 할일 데이터를 벡터DB에서 검색하여 프로젝트 현황을 분석해드립니다.<br>궁금한 내용을 자유롭게 질문해 주세요.', sources:[], time:'14:32' },
+      { role:'ai', text:'안녕하세요! DooPick AI 인사이트입니다. 👋<br><br>이메일 · 이슈 · 할일 데이터를 벡터DB에서 검색하여 프로젝트 현황을 분석해드립니다.<br>궁금한 내용을 자유롭게 질문해 주세요.', sources:[], time:'14:32' },
     ];
     const chatMsgs = ref([...initMsgs]);
 
@@ -1356,7 +1356,7 @@ const app = createApp({
       { id:'done', title:'완료', color:'var(--ok)', cards:[{id:9,title:'귀임통보 처리 완료',tag:'기타',tc:'tgr',due:'12/08',who:'송민아',urgent:false},{id:10,title:'Win2PDF 삭제 처리',tag:'기타',tc:'tgr',due:'12/01',who:'조동인',urgent:false}]},
     ];
 
-    function saveModal() { modal.value=false; toast('✅','EPIC 등록 완료','이슈/할일이 등록되었습니다.'); }
+    function saveModal() { modal.value=false; toast('✅','DooPick 등록 완료','이슈/할일이 DooPick에 등록되었습니다.'); }
     function runAI() {
       toast('🤖','AI 분석 시작','Doha RO PST 8건 분석 중...');
       setTimeout(()=>{ emailCnt.value=5; toast('✅','분석 완료','이슈 3건, 할일 5건 추출됨. HITL 대기.'); },2000);
@@ -1366,7 +1366,7 @@ const app = createApp({
       const id=++tid; toasts.value.push({id,ico,title,body});
       setTimeout(()=>{toasts.value=toasts.value.filter(t=>t.id!==id);},4500);
     }
-    onMounted(()=>{ setTimeout(()=>toast('🤖','EPIC AI 분석 완료','Doha RO 이메일 8건 분석. 이슈 3건(HIGH 2, MED 1) · 할일 5건 추출. HITL 검토 12건 대기.'),800); });
+    onMounted(()=>{ setTimeout(()=>toast('🤖','DooPick AI 분석 완료','Doha RO 이메일 8건 분석. 이슈 3건(HIGH 2, MED 1) · 할일 5건 추출. HITL 검토 12건 대기.'),800); });
 
     return {
       pg,q,modal,mtype,mtitle,itab,ttab,selE,selI,toasts,emailCnt,hitlCnt,isDark,role,today,
@@ -1381,7 +1381,7 @@ const app = createApp({
   }
 });
 app.config.errorHandler = (err, instance, info) => {
-  console.error('[EPIC] Vue 렌더링 오류:', err, info);
+  console.error('[DooPick] Vue 렌더링 오류:', err, info);
 };
 app.mount('#app');
 </script>
